@@ -1,6 +1,6 @@
 This document contains the API for the `list-toolkit` library.
 
-# List API
+# Concepts
 
 The `list-toolkit` works with circular lists. It can convert NT (`null`-terminated) lists to circular lists and back. The toolkit provides the following types of lists:
 
@@ -38,7 +38,7 @@ The legend:
   * *O(n)* - linear time on the length of the list
   * *O(k)* - linear time on the number of nodes specified by an argument
 
-## Generic inspection API
+# Generic inspection API
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -57,7 +57,7 @@ The legend:
 | `ptrRange` | get the pointer range of the list | *O(1)* | | ✔ |
 | `getLength()` | get the length of the list | *O(n)* | ✔ | ✔ |
 
-## Helper methods API
+# Helper methods API
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -67,7 +67,7 @@ The legend:
 | `normalizePtrRange(range)` | normalize a pointer range | *O(1)* | | ✔ |
 | `syncLast()` | synchronize the reference of the last node | *O(n)* | | ✔ |
 
-## Manipulation API
+# Manipulation API
 
 Both `List` and `SList` work with nodes, not values. All value-specific methods are aliased
 to respective node-specific methods. If you want to work with
@@ -87,16 +87,16 @@ to respective node-specific methods. If you want to work with
 | `popBack()` | remove and return the last value | *O(1)* | ✔ | ✔ |
 | `appendFront(list)` | add a list to the front | *O(1)* | ✔ | ✔ |
 | `appendBack(list)` | add a list to the back | *O(1)* | ✔ | ✔ |
-| `moveToFront(node)` | move a node to the front | *O(1)* | ✔ | ✔ |
-| `moveToBack(node)` | move a node to the back | *O(1)* | ✔ | ✔ |
+| `moveToFront(node)` | move a node to the front | *O(1)* | ✔ | ✔* |
+| `moveToBack(node)` | move a node to the back | *O(1)* | ✔ | ✔* |
 | `clear(drop)` | clear the list | | ✔ | ✔ |
 | `clear(false)` | clear the list | *O(1)* | ✔ | ✔ |
 | `clear(true)` | clear the list and isolate nodes | *O(n)* | ✔ | ✔ |
-| `removeNode(node)` | remove a node | *O(1)* | ✔ | ✔ |
-| `removeRange(range, drop)` | remove a range | | ✔ | ✔ |
-| `removeRange(range, false)` | remove a range | *O(1)* | ✔ | ✔ |
-| `removeRange(range, true)` | remove a range and isolate nodes | *O(k)* | ✔ | ✔ |
-| `extractRange(range)` | extract a range | *O(1)* | ✔ | ✔ |
+| `removeNode(node)` | remove a node | *O(1)* | ✔ | ✔* |
+| `removeRange(range, drop)` | remove a range | | ✔ | ✔* |
+| `removeRange(range, false)` | remove a range | *O(1)* | ✔ | ✔* |
+| `removeRange(range, true)` | remove a range and isolate nodes | *O(k)* | ✔ | ✔* |
+| `extractRange(range)` | extract a range | *O(1)* | ✔ | ✔* |
 | `extractBy(condition)` | extract nodes by a condition | *O(n)* | ✔ | ✔ |
 | `reverse()` | reverse the list | *O(n)* | ✔ | ✔ |
 | `sort(lessFn)` | sort the list | *O(n log n)* | ✔ | ✔ |
@@ -126,7 +126,7 @@ Some methods are aliases:
 | `removeRange(range, drop)` | `removeRange(ptrRange, drop)` |
 | `extractRange(range)` | `extractRange(ptrRange)` |
 
-## Iteration API
+# Iteration API
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -147,7 +147,7 @@ Some methods are aliases:
 | `getIterator(range)` | `getNodeIterator(range)` |
 | `getReverseIterator(range)` | `getReverseNodeIterator(range)` |
 
-## Meta helpers API
+# Meta helpers API
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -156,7 +156,7 @@ Some methods are aliases:
 | `makeFrom(values)` | make a new compatible list from an iterable | *O(n)* | ✔ | ✔ |
 | `makeFromRange(range)` | make a new compatible list from a range | *O(1)* | ✔ | ✔ |
 
-## Static helpers API
+# Static helpers API
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
