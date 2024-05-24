@@ -140,6 +140,9 @@ Some methods are aliases:
 | `getReverseNodeIterator(range = {})` | get a reverse node iterator | *O(1)* | ✔ | |
 | `getReversePtrIterator(range = {})` | get a reverse pointer iterator | *O(1)* | ✔ | |
 
+All complexities reflect the creation of an iterator. Obviously iterating over a range or the whole list
+will be linear on a number of nodes.
+
 Some methods are aliases:
 
 | Method | Alias |
