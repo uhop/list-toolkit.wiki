@@ -1,15 +1,5 @@
 This document contains the API for the `list-toolkit` library.
 
-# Table of contents <!-- omit in toc -->
-
-- [Concepts](#concepts)
-- [Generic inspection API](#generic-inspection-api)
-- [Helper methods API](#helper-methods-api)
-- [Manipulation API](#manipulation-api)
-- [Iteration API](#iteration-api)
-- [Meta helpers API](#meta-helpers-api)
-- [Static helpers API](#static-helpers-api)
-
 # Concepts
 
 The `list-toolkit` works with circular lists. It can convert NT (`null`-terminated) lists to circular lists and back. The toolkit provides the following types of lists:
