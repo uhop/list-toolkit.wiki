@@ -4,7 +4,7 @@ This document contains the API for the `list-toolkit` library.
 
 Lists are simple linear data structures that are used to store an ordered sequence of nodes
 that can hold values or represent such values. It is one of the simplest possible
-abstract data structure. See the Wikipedia article on [Lists](https://en.wikipedia.org/wiki/List_(abstract_data_type)).
+abstract data types. See the Wikipedia article on [Lists](https://en.wikipedia.org/wiki/List_(abstract_data_type)).
 
 
 The list can be empty or not. If it is empty, it has no value nodes.
