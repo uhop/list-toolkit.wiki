@@ -8,11 +8,11 @@ Unlike `List` or `SList`, they do not have a header node. Essentially `ExtList`,
 their value-based versions are similar to pointers and can point to any node in the list.
 
 It is possible to have several external lists pointing to the same list, even the same node. Of course,
-it is subject of possible invalidation rules similar to pointers. See [Pointers](./Concepts:-pointers) for details.
+it is subject of possible invalidation rules similar to pointers. See [Concepts: pointers](./Concepts:-pointers) for details.
 
 # Generic inspection API
 
-This API is modelled after the corresponding [List API](./Concepts:-list-API).
+This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | ExtList | ExtSList |
 |--------|-------------|:----------:|:-------:|:--------:|
@@ -46,7 +46,7 @@ The external list is empty if `head` is `null`. Otherwise, the external list is 
 
 Helper methods
 
-This API is modelled after the corresponding [List API](./Concepts:-list-API).
+This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | ExtList | ExtSList |
 |--------|-------------|:----------:|:-------:|:--------:|
@@ -61,7 +61,7 @@ This API is modelled after the corresponding [List API](./Concepts:-list-API).
 
 # Pointer-like API
 
-This API is modelled after the corresponding [Pointers](./Concepts:-pointers).
+This API is modelled after the corresponding [Concepts: pointers](./Concepts:-pointers).
 
 | Method | Description | Complexity | ExtList | ExtSList |
 |--------|-------------|:----------:|:-------:|:--------:|
@@ -87,7 +87,7 @@ This API is modelled after the corresponding [Pointers](./Concepts:-pointers).
 
 # List-like API
 
-This API is modelled after the corresponding [List API](./Concepts:-list-API).
+This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | ExtList | ExtSList |
 |--------|-------------|:----------:|:-------:|:--------:|
@@ -105,7 +105,7 @@ This API is modelled after the corresponding [List API](./Concepts:-list-API).
 
 # Iteration API
 
-This API is modelled after the corresponding [List API](./Concepts:-list-API).
+This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -121,7 +121,7 @@ This API is modelled after the corresponding [List API](./Concepts:-list-API).
 
 # Meta helpers API
 
-This API is modeled after the corresponding [List API](./Concepts:-list-API).
+This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
@@ -132,7 +132,7 @@ This API is modeled after the corresponding [List API](./Concepts:-list-API).
 
 # Static helpers API
 
-This API is modeled after the corresponding [List API](./Concepts:-list-API).
+This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
