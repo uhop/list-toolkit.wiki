@@ -23,7 +23,7 @@ Both `from` and `to` can be specified as nodes or pointers.
 There are two types of ranges: `range` (node range) and `ptrRange` (pointer range).
 A node range is defined by two nodes, while a pointer range is defined by
 a pointer as `from` and a node as `to`. The initial `from` pointer should have a valid previous node
-(see [Pointers](./Pointers) for more information). Pointer ranges are used with
+(see [Pointers](./Concepts:-pointers) for more information). Pointer ranges are used with
 singly linked lists only.
 
 If `from` is missing in a pointer range usually `fromPtr` is assumed by most methods.
