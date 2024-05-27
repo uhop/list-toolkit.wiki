@@ -38,9 +38,9 @@ All value lists use the following methods:
 | Method | Description | Complexity | `ValueList` | `ValueSList` | `ExtValueList` | `ExtValueSList` |
 |--------|-------------|:----------:|:-----------:|:------------:|:--------------:|:---------------:|
 | `adoptValue(value)` | adopt a value by creating a value node | *O(1)* | ✔ | ✔ | ✔ | ✔ |
-| `[Symbol.iterator]()` | create a value iterator | *O(n)* | ✔ | ✔ | ✔ | ✔ |
-| `getValueIterator()` | create a value iterator | *O(n)* | ✔ | ✔ | ✔ | ✔ |
-| `getReverseValueIterator()` | create a reversed value iterator | *O(n)* | ✔ | | ✔ | |
+| `[Symbol.iterator]()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
+| `getValueIterator()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
+| `getReverseValueIterator()` | create a reversed value iterator | *O(1)* | ✔ | | ✔ | |
 
 Short methods names are aliased to the corresponding value methods:
 
