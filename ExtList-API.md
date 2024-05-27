@@ -8,7 +8,7 @@ Unlike `List` or `SList`, they do not have a header node. Essentially `ExtList`,
 their value-based versions are similar to pointers and can point to any node in the list.
 
 It is possible to have several external lists pointing to the same list, even the same node. Of course,
-it is subject of possible invalidation rules similar to pointers. See [Pointer API](./Pointer-API) for details.
+it is subject of possible invalidation rules similar to pointers. See [Pointers](./Pointers) for details.
 
 # Generic inspection API
 
@@ -61,7 +61,7 @@ This API is modelled after the corresponding [List API](./List-API).
 
 # Pointer-like API
 
-This API is modelled after the corresponding [Pointer API](./Pointer-API).
+This API is modelled after the corresponding [Pointers](./Pointers).
 
 | Method | Description | Complexity | ExtList | ExtSList |
 |--------|-------------|:----------:|:-------:|:--------:|
