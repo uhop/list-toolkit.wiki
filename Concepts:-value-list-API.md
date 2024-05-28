@@ -33,7 +33,7 @@ The external lists use the following special methods:
 | `addBack(value)` | add a new node before the current head | *O(1)* | ✔ | |
 | `addAfter(value)` | add a new node after the current head | *O(1)* | ✔ | ✔ |
 
-All value lists use the following methods:
+Value lists provide the following methods:
 
 | Method | Description | Complexity | `ValueList` | `ValueSList` | `ExtValueList` | `ExtValueSList` |
 |--------|-------------|:----------:|:-----------:|:------------:|:--------------:|:---------------:|
@@ -41,6 +41,8 @@ All value lists use the following methods:
 | `[Symbol.iterator]()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
 | `getValueIterator()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
 | `getReverseValueIterator()` | create a reversed value iterator | *O(1)* | ✔ | | ✔ | |
+
+
 
 Short methods names are aliased to the corresponding value methods:
 
