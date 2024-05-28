@@ -35,14 +35,14 @@ The external lists use the following special methods:
 
 Value lists provide the following methods:
 
-| Method | Description | Complexity | `ValueList` | `ValueSList` | `ExtValueList` | `ExtValueSList` |
-|--------|-------------|:----------:|:-----------:|:------------:|:--------------:|:---------------:|
-| `adoptValue(value)` | adopt a value by creating a value node | *O(1)* | ✔ | ✔ | ✔ | ✔ |
-| `[Symbol.iterator]()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
-| `getValueIterator()` | create a value iterator | *O(1)* | ✔ | ✔ | ✔ | ✔ |
-| `getReverseValueIterator()` | create a reversed value iterator | *O(1)* | ✔ | | ✔ | |
+| Method | Description | Complexity |
+|--------|-------------|:----------:|
+| `adoptValue(value)` | adopt a value by creating a value node | *O(1)* |
+| `[Symbol.iterator]()` | create a value iterator | *O(1)* |
+| `getValueIterator()` | create a value iterator | *O(1)* |
+| `getReverseValueIterator()` | create a reversed value iterator | *O(1)* |
 
-
+`ValueSList` and `ExtValueSList` don't support `getReverseValueIterator()`.
 
 Short methods names are aliased to the corresponding value methods:
 
