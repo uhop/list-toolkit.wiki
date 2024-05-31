@@ -14,8 +14,8 @@ Conceptually the non-empty list supports the following set of axioms:
 * The list is arbitrary ordered. The order is preserved unless the list is modified.
 * There are the first node and the last node, which can be the same.
 * A node should include a link/pointer to the next node.
-  * Singly linked lists have only a "next" link and can be efficiently traversed in one direction only.
-  * Doubly linked lists have another link/pointer to the previous node.
+  * Singly linked lists (SLL) have only a "next" link and can be efficiently traversed in one direction only.
+  * Doubly linked lists (DLL) have another link/pointer to the previous node.
   They can be efficiently traversed in both directions.
 * Nodes can be removed from the list.
 * New nodes can be added to the list.
