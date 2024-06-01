@@ -2,7 +2,8 @@ This document describes the foundational classes and methods of the implementati
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first.
 
-Legend for tables:
+<p><details>
+<summary>Legend for tables</summary>
 
 * `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
 * `node` - a node object in the list
@@ -12,6 +13,8 @@ Legend for tables:
 * `range` - a range of nodes in the list
 * `nodeOrPtr` - a node or a pointer to a node
 * `value` - a value
+
+</details></p>
 
 # [list/nodes.js](https://github.com/uhop/list-toolkit/blob/master/src/list/nodes.js)
 
