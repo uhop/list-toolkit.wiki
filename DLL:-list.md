@@ -15,6 +15,7 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 * `nodeOrPtr` - a node or a pointer to a node
 * `value` - a value
 * `values` - an iterable that provides values
+* `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
 
 </details></p>
 
@@ -147,13 +148,13 @@ Iterators:
 
 | Member | Return Value | Description | *O* |
 |------|-----------|-----|:-----:|
-| `[Symbol.iterator]()` | the default node iterator for the whole list | *O(1)* |
-| `getIterator(range)` | an alias of `getNodeIterator(range)` | *O(1)* |
-| `getNodeIterator(range)` | create a node iterator with an optional range | *O(1)* |
-| `getPtrIterator(range)` | create a pointer iterator with an optional range | *O(1)* |
-| `getReverseIterator(range)` | an alias of `getReverseNodeIterator(range)` | *O(1)* |
-| `getReverseNodeIterator(range)` | create a reverse node iterator with an optional range | *O(1)* |
-| `getReversePtrIterator(range)` | create a reverse pointer iterator with an optional range | *O(1)* |
+| `[Symbol.iterator]()` | iterator | the default node iterator for the whole list | *O(1)* |
+| `getIterator(range)` | iterator | an alias of `getNodeIterator(range)` | *O(1)* |
+| `getNodeIterator(range)` | iterator | create a node iterator with an optional range | *O(1)* |
+| `getPtrIterator(range)` | iterator | create a pointer iterator with an optional range | *O(1)* |
+| `getReverseIterator(range)` | iterator | an alias of `getReverseNodeIterator(range)` | *O(1)* |
+| `getReverseNodeIterator(range)` | iterator | create a reverse node iterator with an optional range | *O(1)* |
+| `getReversePtrIterator(range)` | iterator | create a reverse pointer iterator with an optional range | *O(1)* |
 
 Meta helpers:
 
@@ -243,11 +244,11 @@ On top of `List`, `ValueList` provides/overrides the following:
 | `popFront()` | value | remove and return the first node value or `undefined` if the list is empty | *O(1)* |
 | `popBack()` | value | remove and return the last node value or `undefined` if the list is empty | *O(1)* |
 | `adoptValue(value)` | node | converts a value to a node | *O(1)* |
-| `[Symbol.iterator]()` | the default value iterator for the whole list | *O(1)* |
-| `getIterator(range)` | an alias of `getValueIterator(range)` | *O(1)* |
-| `getValueIterator(range)` | create a value iterator with an optional range | *O(1)* |
-| `getReverseIterator(range)` | an alias of `getReverseValueIterator(range)` | *O(1)* |
-| `getReverseValueIterator(range)` | create a reverse value iterator with an optional range | *O(1)* |
+| `[Symbol.iterator]()` | iterator | the default value iterator for the whole list | *O(1)* |
+| `getIterator(range)` | iterator| an alias of `getValueIterator(range)` | *O(1)* |
+| `getValueIterator(range)` | iterator| create a value iterator with an optional range | *O(1)* |
+| `getReverseIterator(range)` | iterator| an alias of `getReverseValueIterator(range)` | *O(1)* |
+| `getReverseValueIterator(range)` | iterator| create a reverse value iterator with an optional range | *O(1)* |
 | `clone()` | a copy of the list | *O(n)* |
 | `make()` | a new compatible empty list | *O(1)* |
 | `makeFrom(values)` | a new compatible list with the specified values | *O(n)* |
