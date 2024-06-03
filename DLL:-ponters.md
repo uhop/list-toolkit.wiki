@@ -75,6 +75,8 @@ by the list methods, which are described in the [Concepts: list API](./Concepts:
 
 ### Notes on properties and methods
 
+`removeCurrent()` removes the current node and moves to the next node.
+
 All `addXXX()` methods return a new pointer to the newly added node.
 
 All `insertXXX()` methods return a new pointer to the first node of the inserted list.
