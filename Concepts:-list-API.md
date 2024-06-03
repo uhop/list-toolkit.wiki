@@ -70,13 +70,14 @@ The legend:
 # Manipulation API
 
 Both `List` and `SList` work with nodes, not values. All value-specific methods are aliased
-to respective node-specific methods. If you want to work with
+to respective node-specific methods. If you want to work with lists as containers consider using
+`ValueList`, `ValueSList` or similar value-based lists.
 
 | Method | Description | Complexity | List | SList |
 |--------|-------------|:----------:|:----:|:-----:|
 | `frontPtr` | get the front pointer | *O(1)* | ✔ | ✔ |
 | `backPtr` | get the back pointer | *O(1)* | ✔ | |
-| `makePtr(node)` | create a new pointer from a pointer | *O(1)* | ✔ | ✔* |
+| `makePtr(node)` | create a new pointer from a node | *O(1)* | ✔ | ✔* |
 | `pushFrontNode(node)` | add a node to the front | *O(1)* | ✔ | ✔ |
 | `pushBackNode(node)` | add a node to the back | *O(1)* | ✔ | ✔ |
 | `pushFront(value)` | add a value to the front | *O(1)* | ✔ | ✔ |
