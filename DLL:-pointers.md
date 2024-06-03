@@ -1,3 +1,7 @@
+Pointers point to nodes and provide some operations using their node as an anchor point.
+Additionally, pointers can be used to organize a sophisticated traversal of the list
+if range-based iterators were deemed insufficient.
+
 This document describes the foundational classes and methods of the implementation of doubly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first. Facilities that described here are used by lists

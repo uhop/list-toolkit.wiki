@@ -1,4 +1,7 @@
-This document describes the foundational classes and methods of the implementation of doubly linked lists.
+The external lists are used mostly to inspect and manipulate externally defined circular lists.
+It is assumed that all external nodes are heterogeneous.
+
+This document describes the implementation of external (headless) doubly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first. Facilities that described here are built on top of the
 [DLL: foundation](./DLL:-foundation) document.

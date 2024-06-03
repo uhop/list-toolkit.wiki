@@ -1,3 +1,11 @@
+Simple hosted doubly linked lists are a main feature of the toolkit. They are simple to use
+yet versatile and efficient. `List` is used to link external objects in a list. It is possible
+to have the same object as a member of several lists with non-intersecting link names.
+In this scenario objects play role of nodes in the list and can be used to manipulate the list
+directly, e.g., define ranges, iterate, add/remove nodes, etc.
+
+A value list can be used as an ordered container for arbitrary values.
+
 This document describes the foundational classes and methods of the implementation of doubly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first. Facilities that described here are built on top of the
