@@ -40,7 +40,7 @@ constructing a pointer and updated with some operations, but in some cases it is
 In this case some operations will throw an error.
 
 There is a getter that returns a boolean value indicating whether the previous node is available:
-`isPreviousNodValid`.
+`isPreviousNodeValid`.
 
 If the previous node is invalid we cannot move backwards, insert nodes before the current, access the previous node, etc.
 
