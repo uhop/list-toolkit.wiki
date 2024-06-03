@@ -11,7 +11,7 @@ described in the [DLL: lists](./DLL:-foundation) document.
     * Only doubly linked lists use `prevName`.
   * `node` - a node object in the list
   * `head` - a node in the external list
-  * `list` - a list object
+  * `list` - a list object of the same type as the current list
   * `ptr` - a pointer to a node in the list
   * `range` - a range of nodes in the list
   * `nodeOrPtr` - a node or a pointer to a node
