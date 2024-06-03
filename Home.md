@@ -1,11 +1,14 @@
-Welcome to the `list-toolkit` wiki!
+# `list-toolkit`
+
+After implementing list-based structures countless times, I finally decided to write them down
+as an open source project.
 
 The toolkit deals with lists, related data structures and their practical applications.
 
-After implementing list-based structures in several projects, I finally decided to write it down as an open source project.
+## Concepts
 
-A list is a simple yet versatile data structure with a lot of possible design decisions. I suggest to skim over the wiki
-in the following order:
+A list is a simple yet versatile data structure with a lot of possible design decisions.
+I suggest to skim over the wiki in the following order:
 
 * [Backgrounder](./Backgrounder) &mdash; general concepts, their analysis and design decisions. **A must read!**
 * [Concepts: list API](./Concepts:-list-API) &mdash; a conceptual API for singly and doubly linked lists. **A must read!**
@@ -13,3 +16,18 @@ in the following order:
 * [Concepts: ranges](./Concepts:-ranges) &mdash; a concept of node ranges.
 * [Concepts: external list API](./Concepts:-external-list-API) &mdash; external (headless) lists and their uses.
 * [Concepts: value list API](./Concepts:-value-list-API) &mdash; value lists.
+
+## DLL: double linked lists
+
+A doubly linked list is the most flexible data structure. The API is described in the following documents:
+
+* [Foundation](./DLL:-foundation) &mdash; the foundational classes and methods of the implementation.
+* [Lists](./DLL:-lists) &mdash; the hosted list classes and methods.
+* [Pointers](./DLL:-pointers) &mdash; the pointers API for doubly-linked lists.
+* [External lists](./DLL:-external-lists) &mdash; the external headless lists API.
+
+## SLL: singly linked lists
+
+## Caches
+
+## Heaps

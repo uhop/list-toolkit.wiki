@@ -5,14 +5,23 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 <p><details>
 <summary>Legend for tables</summary>
 
-* `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
-* `node` - a node object in the list
-* `head` - a node in the external list
-* `list` - a list object
-* `ptr` - a pointer to a node in the list
-* `range` - a range of nodes in the list
-* `nodeOrPtr` - a node or a pointer to a node
-* `value` - a value
+* **API**
+  * `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
+    * Only doubly linked lists use `prevName`.
+  * `node` - a node object in the list
+  * `head` - a node in the external list
+  * `list` - a list object
+  * `ptr` - a pointer to a node in the list
+  * `range` - a range of nodes in the list
+  * `nodeOrPtr` - a node or a pointer to a node
+  * `value` - a value
+  * `values` - an iterable that provides values
+  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+* **Complexity**
+  * *O* - complexity of an operation
+  * *O(1)* - constant time
+  * *O(n)* - linear time proportional to the list size
+  * *O(k)* - linear time proportional to the list/range argument size
 
 </details></p>
 

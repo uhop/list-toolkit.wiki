@@ -6,16 +6,23 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 <p><details>
 <summary>Legend for tables</summary>
 
-* `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
-* `node` - a node object in the list
-* `head` - a node in the external list
-* `list` - a list object
-* `ptr` - a pointer to a node in the list
-* `range` - a range of nodes in the list
-* `nodeOrPtr` - a node or a pointer to a node
-* `value` - a value
-* `values` - an iterable that provides values
-* `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+* **API**
+  * `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
+    * Only doubly linked lists use `prevName`.
+  * `node` - a node object in the list
+  * `head` - a node in the external list
+  * `list` - a list object
+  * `ptr` - a pointer to a node in the list
+  * `range` - a range of nodes in the list
+  * `nodeOrPtr` - a node or a pointer to a node
+  * `value` - a value
+  * `values` - an iterable that provides values
+  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+* **Complexity**
+  * *O* - complexity of an operation
+  * *O(1)* - constant time
+  * *O(n)* - linear time proportional to the list size
+  * *O(k)* - linear time proportional to the list/range argument size
 
 </details></p>
 
@@ -160,7 +167,6 @@ Meta helpers:
 
 | Member | Return Value | Description | *O* |
 |------|-----------|-----|:-----:|
-| `clone()` | list | clone the list | *O(n)* |
 | `make()` | list | create a compatible empty list | *O(1)* |
 | `makeFrom(values)` | list | create a compatible list from an iterable | *O(k)* |
 | `makeFromRange(range)` | list | create a compatible list and append the range | *O(1)* |
@@ -198,9 +204,6 @@ usable with compatible lists, but requires a linear time.
 and returns the first node of a circular list. That list can be used by `ExtList` later.
 Additionally, it can be used by different libraries if necessary. If you want to convert it
 to a `null`-terminated list, you can use `makeNTListFromList()`.
-
-`clone()` is a helper method that clones a list. It doesn't work with node-based lists.
-It should be used `ValueList` only.
 
 `makeFromRange()` is a helper method that creates a list and appends the range.
 The range must be compatible with the list. The range will be removed from its source list
@@ -259,7 +262,7 @@ On top of `List`, `ValueList` provides/overrides the following:
 using [ValueNode](./DLL:-foundation#class-valuenode). If the value is already a `ValueNode`
 instance, it will try to reuse it, e.g., it should be stand-alone.
 
-`clone()` actually creates new value nodes and appends them to the new list.
+`clone()` creates new value nodes and appends them to the new list.
 
 ## Exports
 
