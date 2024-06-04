@@ -35,7 +35,7 @@ described in the [DLL: lists](./DLL:-foundation) document.
 This module contains the implementation of pointer objects used with the hosted doubly linked list.
 
 ```js
-import Ptr from 'list-toolkit/list/core/ptr.js';
+import Ptr from 'list-toolkit/list/ptr.js';
 ```
 
 The same class is exported by [List](./DLL:-lists#class-list) module and as `List.Ptr`.
