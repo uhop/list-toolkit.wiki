@@ -178,9 +178,9 @@ Static methods:
 
 | Member | Return Value | Description | *O* |
 |------|-----------|-----|:-----:|
-| `List.from(values, options)` | list | create a list from an iterable | *O(k)* |
-| `List.fromPtrRange(ptrRange, options)` | list | create a list and append the range | *O(1)* |
-| `List.fromExtList(extList)` | list | create a compatible list from a circular list | *O(1)* |
+| `SList.from(values, options)` | list | create a list from an iterable | *O(k)* |
+| `SList.fromPtrRange(ptrRange, options)` | list | create a list and append the range | *O(1)* |
+| `SList.fromExtList(extList)` | list | create a compatible list from a circular list | *O(1)* |
 
 ### Notes on properties and methods
 
@@ -212,7 +212,7 @@ to a `null`-terminated list, you can use `makeNTListFromSList()`.
 The range must be compatible with the list. The range will be removed from its source list
 and moved to the new list.
 
-`List.fromExtList()` is a helper method that creates a compatible list from a circular list.
+`SList.fromExtList()` is a helper method that creates a compatible list from a circular list.
 The source list will be cleared.
 
 ## Exports
