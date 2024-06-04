@@ -28,6 +28,14 @@ A doubly linked list is the most flexible data structure. The API is described i
 
 ## SLL: singly linked lists
 
+A singly linked list is the minimalist data structure yet the most performant.
+The API is described in the following documents:
+
+* [Foundation](./SLL:-foundation) &mdash; the foundational classes and methods of the implementation.
+* [Lists](./SLL:-lists) &mdash; the hosted list classes and methods.
+* [Pointers](./SLL:-pointers) &mdash; the pointers API for singly-linked lists.
+* [External lists](./SLL:-external-lists) &mdash; the external headless lists API.
+
 ## Caches
 
 ## Heaps
