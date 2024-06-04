@@ -137,7 +137,7 @@ to represent external doubly linked lists. Many methods are the same as in `Head
 | `constructor(head, options)` | `this` | Create a new listing optionally pointing to an external list. | *O(1)* |
 | `nextName` | string/symbol | The name of the next property. | *O(1)* |
 | `prevName` | string/symbol | The name of the previous property. | *O(1)* |
-| `head` | node | The external list it points to or `null` if the list is empty. | *O(1)* |
+| `head` | node or `null` | The external list it points to or `null` if the list is empty. | *O(1)* |
 | `isNodeLike(node)` | truthy/falsy | Checks if `node` is a node-like object. | *O(1)* |
 | `isCompatibleNames(options)` | truthy/falsy | Checks if `options` have the same link names. | *O(1)* |
 | `isCompatible(list)` | truthy/falsy | Checks if `list` is compatible with the list. | *O(1)* |

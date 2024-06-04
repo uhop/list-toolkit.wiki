@@ -224,8 +224,7 @@ The source list will be cleared.
 
 `List` is exported as `List` and as the default export.
 
-Its pointer class is exported as `Ptr` and assigned as a static property, which can be accessed
-as `List.Ptr`.
+Its pointer class is exported as `Ptr` and it can be accessed as `List.Ptr`.
 
 # [value-list.js](https://github.com/uhop/list-toolkit/blob/master/src/value-list.js)
 
@@ -276,3 +275,5 @@ instance, it will try to reuse it, e.g., it should be stand-alone.
 
 `ValueList` is exported as `ValueList` and as the default export. It exports `Ptr` the same way as `List`.
 See details above.
+
+Additionally, it exports `ValueNode` and it can be accessed as `ValueList.ValueNode`
