@@ -1,4 +1,4 @@
-Simple hosted doubly linked lists are a main feature of the toolkit. They are simple to use
+Simple hosted doubly linked lists are the main feature of the toolkit. They are simple to use
 yet versatile and efficient. `List` is used to link external objects in a list. It is possible
 to have the same object as a member of several lists with non-intersecting link names.
 In this scenario objects play role of nodes in the list and can be used to manipulate the list

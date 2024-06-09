@@ -38,4 +38,27 @@ The API is described in the following documents:
 
 ## Caches
 
+Caches are data structures based on lists. The toolkit provides the following caches:
+
+* [CacheLRU](./Caches#class-cachelru) &mdash; a least recently used (LRU) cache.
+* [CacheFIFO](./Caches#class-cachefifo) &mdash; a first in, first out (FIFO) cache.
+* [CacheLFU](./Caches#class-cachelfu) &mdash; a least frequently used (LFU) cache.
+* [CacheRandom](./Caches#class-cacherandom) &mdash; a cache with randomly removed items.
+
+All caches have the same API but may have different options. The API is described in
+this document: [Caches](./Caches).
+
+Additionally it provides a decorator to cache results of a function/method/getter call based on
+the first argument: [Cache decorator](./Caches#cachedecoratorjs).
+
+If you want a more complex caching schema for your functions you can easily create more complex decorator.
+
 ## Heaps
+
+Heaps are data structures used to track min/max elements efficiently. The toolkit provides
+the following heaps:
+
+* [MinHeap](./Heaps:-MinHeap) &mdash; a min-heap. See [Wiki's Heap](https://en.wikipedia.org/wiki/Heap_(data_structure)) for more details.
+
+Strictly speaking heaps are tree-like data structures, which are not usually based on lists.
+But they are frequently used together, so we decided to provide them as well.
