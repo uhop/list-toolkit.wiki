@@ -128,6 +128,7 @@ flowchart LR
   d((d))
   head --> a --> b --> d --> null
   p --> b
+  removed --> c
 ```
 
 While doing that we can efficiently maintain the `last` pointer:
