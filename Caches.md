@@ -16,6 +16,9 @@ which is described at the end of this document.
   * `key` - a key
   * `value` - a value
   * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+  * `object` - an object to be decorated
+  * `prop` - a property of `object`, either a string or a symbol.
+  * `fn` - a function
 * **Complexity**
   * *O* - complexity of an operation
   * *O(1)* - constant time
