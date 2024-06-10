@@ -46,7 +46,7 @@ This class provides the following methods:
 
 | Member | Return type | Description | *O* |
 |------|-----------|-----|:-----:|
-| `constructor(options, ...args)` | `this` | create a new heap |  |
+| `constructor(options = null, ...args)` | `this` | create a new heap |  |
 | `length` | number | the heap's size | *O(1)* |
 | `isEmpty` | truthy/falsy | checks if the heap is empty | *O(1)* |
 | `top` | any | the heap's top element | *O(1)* |
@@ -70,6 +70,15 @@ This class provides the following methods:
 | `clone()` | `this` | create a copy of the heap | *O(n)* |
 
 ### Notes on properties and methods
+
+An `options` object can be passed to the constructor. Its `less` and `equal` properties are optional.
+The defaults are:
+
+* `less = (a, b) => a < b`
+* `equal = (a, b) => a === b`
+
+Most likely you will need to change `less` suitably for your objects. In some cases, you may want
+to redefine `equal`.
 
 Methods that take `...args` use them to add to the heap. `args` can be either other heaps or arrays.
 Such methods have complexity *O(k log k)*. If `args` are not supplied, the method has complexity *O(1)*.
