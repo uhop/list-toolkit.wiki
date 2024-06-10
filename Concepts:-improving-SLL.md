@@ -142,6 +142,38 @@ add a new node before it, and add a new node after it.
 One of the problems with this approach is that there is no previous node for the front node.
 It can be solved with circular lists.
 
+## Extracting a range of nodes
+
+This is a generalization of removing a node in the middle of the list. The range is defined
+by a previous node of the first node of the range (`prevFrom`) and the last node of the range (`to`):
+
+```mermaid
+flowchart LR
+  a((a))
+  b((b))
+  c((c))
+  d((d))
+  head --> a --> b --> c --> d --> null
+  prevNode --> a
+  to --> c
+```
+
+Extracting them will take *O(1)* time:
+
+```mermaid
+flowchart LR
+  a((a))
+  b((b))
+  c((c))
+  d((d))
+  head --> a --> d --> null
+  last --> d
+  extractedHead --> b --> c --> null
+  extractedTail --> c
+```
+
+This operation can maintain the `last` pointer in the constant time.
+
 # Circular lists
 
 The last node's next pointer points to the first node:
@@ -222,6 +254,27 @@ const pop = prev => {
 ```
 
 This function extracts the node and returns the rest of the list. It takes *O(1)* time.
+
+## `extract()`
+
+This operation is generalization of `pop()` above. It takes *O(1)* time:
+
+```js
+const extract = ({prevFrom, to = prevFrom.next}) => {
+  const node = prevFrom.next,
+    next = to.next;
+
+  // exclude the range
+  prevFrom.next = to.next;
+
+  // circle the range
+  to.next = node;
+
+  return {extracted: {prevFrom: to, to}, rest: next === node ? null : next};
+};
+```
+
+We can see that `pop(prev) === extract({prevFrom: prev})`.
 
 ## `splice()`
 
