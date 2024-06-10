@@ -119,6 +119,9 @@ Singly linked lists can support the following operations efficiently in *O(1)* t
 
 The forward traversal is trivial and can be done efficiently in *O(n)* time.
 
+Visual representation of singly linked lists, operations on them, their problems,
+and some ways to solves them presented in this document: [Improving SLL](./Concepts:-improving-SLL).
+
 ## Popping a node
 
 Removal of an arbitrary node can be done in *O(1)* time, if we know its previous node in the list:
