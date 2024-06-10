@@ -11,6 +11,7 @@ A list is a simple yet versatile data structure with a lot of possible design de
 I suggest to skim over the wiki in the following order:
 
 * [Backgrounder](./Backgrounder) &mdash; general concepts, their analysis and design decisions. **A must read!**
+  * [Improving SLL](./Concepts:-improving-SLL) &mdash; a visual representation of lists operations and analysis of ways to solve the potential problems.
 * [Concepts: list API](./Concepts:-list-API) &mdash; a conceptual API for singly and doubly linked lists. **A must read!**
 * [Concepts: pointers](./Concepts:-pointers) &mdash; a concept of pointers to list nodes and why they are needed.
 * [Concepts: ranges](./Concepts:-ranges) &mdash; a concept of node ranges.
@@ -35,6 +36,13 @@ The API is described in the following documents:
 * [Lists](./SLL:-lists) &mdash; the hosted list classes and methods.
 * [Pointers](./SLL:-pointers) &mdash; the pointers API for singly-linked lists.
 * [External lists](./SLL:-external-lists) &mdash; the external headless lists API.
+
+## List utilities
+
+The toolkit provides the following list utilities:
+
+* [List utilities](./Utilities:-lists) &mdash; helpful utilities for working with lists.
+* [NT list utilities](./Utilities:-NT-lists) &mdash; utilities for working with `null`-terminated lists.
 
 ## Caches
 
@@ -62,3 +70,5 @@ the following heaps:
 
 Strictly speaking heaps are tree-like data structures, which are not usually based on lists.
 But they are frequently used together, so we decided to provide them as well.
+
+## Queue
