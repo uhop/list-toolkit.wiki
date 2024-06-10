@@ -263,7 +263,7 @@ for (let node = list; node !== list; node = node.next) {
 }
 ```
 
-A range:
+An inclusive range (from `fromNode` to `toNode`):
 
 ```js
 for (let node = fromNode;; node = node.next) {
