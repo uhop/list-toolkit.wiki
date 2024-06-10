@@ -119,9 +119,6 @@ Singly linked lists can support the following operations efficiently in *O(1)* t
 
 The forward traversal is trivial and can be done efficiently in *O(n)* time.
 
-Visual representation of singly linked lists, operations on them, their problems,
-and some ways to solves them presented in this document: [Improving SLL](./Concepts:-improving-SLL).
-
 ## Popping a node
 
 Removal of an arbitrary node can be done in *O(1)* time, if we know its previous node in the list:
@@ -393,11 +390,15 @@ To support such algorithms, we can introduce a notion of a pointer, which keeps 
 the previous node. Such pointer can be used to add nodes before and after the current node and
 it can be efficiently iterated forward.
 
+A visual representation of the problem can be found in this document: [Improving SLL](./Concepts:-improving-SLL).
+
 ### The last node problem
 
 Singly linked lists have a special last node. It is used to support important operations at
 the back of the list. It can be calculated in *O(n)* time. Given that the last node should be
 tracked by the list itself so it is available in *O(1)* time.
+
+A visual representation of the problem can be found in this document: [Improving SLL](./Concepts:-improving-SLL).
 
 ## Hosted lists vs. headless lists
 
