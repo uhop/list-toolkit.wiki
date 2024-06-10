@@ -72,3 +72,7 @@ Strictly speaking heaps are tree-like data structures, which are not usually bas
 But they are frequently used together, so we decided to provide them as well.
 
 ## Queue
+
+Queue is a classic data structure. See [Wiki's Queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)) for more details. The toolkit provides the following queue:
+
+* [Queue](./Queue) &mdash; an adapter for lists.
