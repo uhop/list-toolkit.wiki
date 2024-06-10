@@ -64,7 +64,7 @@ This class provides the following methods:
 | `updateTop()` | `this` | update the heap after modifying the top element | *O(log n)* |
 | `updateByIndex(index, isDecreased)` | `this` | update the heap after modifying an element | *O(log n)* |
 | `clear()` | `this` | remove all elements | *O(1)* |
-| `releaseSorted()` | array | remove all elements and return them in a reverse sorted order | *O(n)* |
+| `releaseSorted()` | array | remove all elements and return them in a reverse sorted order | *O(n log n)* |
 | `merge(...args)` | `this` | add other heaps or arrays to the heap | *O(k log k)* |
 | `make(...args)` | `this` | create a heap with the same options and add other heaps or arrays |  |
 | `clone()` | `this` | create a copy of the heap | *O(n)* |
@@ -107,9 +107,6 @@ heap.updateTop();
 
 `updateByIndex(index, isDecreased)` is used when an element should be modified. It is very similar to
 `updateTop()`, except that it works on an element by index instead of on the top element.
-
-`releaseSorted()` removes all elements from the heap and returns them as an array in a reverse sorted order.
-This is a very efficient implementation with complexity *O(n)*.
 
 ## Exports
 
