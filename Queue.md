@@ -6,10 +6,10 @@ article for more information.
 <summary>Legend for tables</summary>
 
 * **API**
-  * `options` - an object with optional properties: `less` and `equal`:
-    * `less(a, b)` - a function prototyped as `a < b` (the default)
-    * `equal(a, b)` - a function prototyped as `a === b` (the default)
-  * `value` - the value to be stored in the heap
+  * `value` - the value to be stored in the queue
+  * `values` - an iterable that provides values
+  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+
 * **Complexity**
   * *O* - complexity of an operation
   * *O(1)* - constant time
@@ -50,5 +50,18 @@ The following properties are available:
 | `addValues(values)` | `this` | add an array of elements to the queue | *O(k)* |
 | `clear()` | `this` | remove all elements from the queue | *O(1)* |
 | `[Symbol.iterator]()` | iterator | return the default iterator starting from the first element | *O(1)* |
-| `getReverseIterator()` | iterator | return the reverse iterator starting from the last element | *O(1)* |
+| `getReverseIterator()` | iterator or `undefined` | return the reverse iterator starting from the last element | *O(1)* |
 
+`constructor(underlyingList)` takes any list (DLL or SLL) as an argument. `Queue` assumes that nodes
+of the list have `value` property, which exposes values. Both [ValueList](./DLL:-lists#class-valuelist)
+and [ValueSList](./SLL:-lists#class-valueslist) are compatible with these requirements. By default,
+it uses `ValueList`.
+
+`underlyingList` can be non-empty. In this case it will be traversed to initialize `size`, which is
+an *O(n)* operation.
+
+If the underlying list is SLL, `getReverseIterator()` will return `undefined`.
+
+## Exports
+
+`Queue` is exported as `Queue` and as the default export.
