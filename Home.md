@@ -56,7 +56,7 @@ Caches are data structures based on lists. The toolkit provides the following ca
 All caches have the same API but may have different options. The API is described in
 this document: [Caches](./Caches).
 
-Additionally it provides a decorator to cache results of a function/method/getter call based on
+Additionally it provides a decorator to cache results of a function/method call based on
 the first argument: [Cache decorator](./Caches#cachedecoratorjs).
 
 If you want a more complex caching schema for your functions you can easily create more complex decorator.

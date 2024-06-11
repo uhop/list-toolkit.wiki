@@ -4,7 +4,7 @@ access heuristics and can be used in many different situations. For example,
 it can be used as a way to speed up some functions, methods, or getters.
 
 This document describes the API of caches and their individual implementations.
-The toolkit provide a decorator to help you cache results of a function/method/getter call,
+The toolkit provide a decorator to help you cache results of a function/method call,
 which is described at the end of this document.
 
 <p><details>
@@ -19,6 +19,7 @@ which is described at the end of this document.
   * `object` - an object to be decorated
   * `prop` - a property of `object`, either a string or a symbol.
   * `fn` - a function
+  * `cache` - a cache object
 * **Complexity**
   * *O* - complexity of an operation
   * *O(1)* - constant time
@@ -49,7 +50,7 @@ class ComplexCalculations {
   }
 };
 
-cacheDecorator(ComplexCalculations, 'factorial', Cache, 100);
+cacheDecorator(ComplexCalculations, 'factorial', new Cache(100));
 cacheDecorator(ComplexCalculations, 'fibonacci');
 ```
 
@@ -208,9 +209,9 @@ The module exports the following functions:
 
 | Function | Return type | Description | *O* |
 |------|-----------|-----|:-----:|
-| `decorateFn(fn, Cache, ...args)` | function | decorate a function | *O(1)* |
-| `decorateMethod(object, prop, Cache, ...args)` | function | decorate a method | *O(1)* |
-| `decorate(object, prop, Cache, ...args)` | function | decorate a property | *O(1)* |
+| `decorateFn(fn, cache)` | function | decorate a function | *O(1)* |
+| `decorateMethod(object, prop, cache)` | function | decorate a method | *O(1)* |
+| `decorate(object, prop, cache)` | function | decorate a property | *O(1)* |
 | `getCache(object, prop)` | cache or `undefined` | get the cache of a property | *O(1)* |
 
 All `decorateXXX()` functions return a wrapped function that caches the result of the original.
@@ -219,18 +220,15 @@ The wrapped function has two additional properties:
 * `fn` - the original function
 * `cache` - the cache object
 
-The cache object is created by the `Cache` class with `...args` passed to it.
-
 `decorateFn()` is used to wrap stand alone functions. Its returned value should be used instead.
 
 `decorateMethod()` is a simple helper to decorate a function value defined on an object.
 
 `decorate()` is a simple helper to decorate a property value defined on an object. It will decorate
-a function value or a getter.
+a function value.
 
-`getCache()` is a helper to get the cache object from the wrapped property,
-either a function value or a getter. It returns `undefined` if the property is not decorated
-and throws an error if the property is not defined.
+`getCache()` is a helper to get the cache object from the wrapped property.
+It returns `undefined` if the property is not decorated and throws an error if the property is not defined.
 
 ## Exports
 
