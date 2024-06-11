@@ -76,3 +76,90 @@ But they are frequently used together, so we decided to provide them as well.
 Queue is a classic data structure. See [Wiki's Queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)) for more details. The toolkit provides the following queue:
 
 * [Queue](./Queue) &mdash; an adapter for lists.
+
+## Direct links
+
+<details>
+<summary>Direct links to files</summary>
+
+* Caches:
+  * [cache.js](./Caches#cachejs) &mdash; the main user-facing module.
+  * [cache/cache-lru.js](./Caches#cachecache-lrujs) &mdash; the LRU cache.
+  * [cache/cache-fifo.js](./Caches#cachecache-fifojs) &mdash; the FIFO cache.
+  * [cache/cache-lfu.js](./Caches#cachecache-lfujs) &mdash; the LFU cache.
+  * [cache/cache-random.js](./Caches#cachecache-randomjs) &mdash; the random cache.
+  * [cache/decorator.js](./Caches#cachedecoratorjs) &mdash; the cache decorator.
+* DLL:
+  * [list/nodes.js](./DLL:-foundation#listnodesjs) &mdash; the foundational module that provides base classes.
+  * Hosted node-based DLL:
+    * [list.js](./DLL:-lists#listjs) &mdash; the main user-facing module for doubly linked lists.
+    * [list/core.js](./DLL:-lists#listcorejs) &mdash; the implementation.
+  * Hosted value-based DLL:
+    * [value-list.js](./DLL:-lists#value-listjs) &mdash; the main user-facing module.
+    * [list/value.js](./DLL:-lists#listvaluejs) &mdash; the implementation.
+  * External headless node-based DLL:
+    * [ext-list.js](./DLL:-external-lists#ext-listjs) &mdash; the main user-facing module.
+    * [list/ext.js](./DLL:-external-lists#listextjs) &mdash; the implementation.
+  * External headless value-based DLL:
+    * [ext-value-list.js](./DLL:-external-lists#ext-value-listjs) &mdash; the main user-facing module.
+    * [list/ext-value.js](./DLL:-external-lists#listext-valuejs) &mdash; the implementation.
+  * [list/ptr.js](./DLL:-pointers#listptrjs) &mdash; the pointer module used by hosted DLL.
+* SLL:
+  * [slist/nodes.js](./SLL:-foundation#slistnodesjs) &mdash; the foundational module that provides base classes.
+  * Hosted node-based SLL:
+    * [slist.js](./SLL:-lists#slistjs) &mdash; the main user-facing module for singly linked lists.
+    * [slist/core.js](./SLL:-lists#slistcorejs) &mdash; the implementation.
+  * Hosted value-based SLL:
+    * [value-slist.js](./SLL:-lists#valueslistjs) &mdash; the main user-facing module.
+    * [slist/value.js](./SLL:-lists#slistvaluejs) &mdash; the implementation.
+  * External headless node-based SLL:
+    * [ext-slist.js](./SLL:-external-lists#ext-slistjs) &mdash; the main user-facing module.
+    * [slist/ext.js](./SLL:-external-lists#slistextjs) &mdash; the implementation.
+  * External headless value-based SLL:
+    * [ext-value-slist.js](./SLL:-external-lists#ext-valueslistjs) &mdash; the main user-facing module.
+    * [slist/ext-value.js](./SLL:-external-lists#slistext-valuejs) &mdash; the implementation.
+  * [slist/ptr.js](./SLL:-pointers#slistptrjs) &mdash; the pointer module used by hosted SLL.
+* Heaps:
+  * [heap.js](./Heaps:-MinHeap#heapjs) &mdash; the main user-facing module for heaps.
+  * [heap/min-heap.js](./Heaps:-MinHeap#heapmin-heapjs) &mdash; the implementation.
+* Queue:
+  * [queue.js](./Queue#queuejs) &mdash; the main user-facing module for queues.
+
+</details>
+
+<details>
+<summary>Direct links to classes</summary>
+
+* Caches:
+  * [CacheLRU](./Caches#class-cachelru) &mdash; the LRU cache.
+  * [CacheFIFO](./Caches#class-cachefifo) &mdash; the FIFO cache.
+  * [CacheLFU](./Caches#class-cachelfu) &mdash; the LFU cache.
+  * [CacheRandom](./Caches#class-cacherandom) &mdash; the random cache.
+* DLL:
+  * [Node](./DLL:-foundation#class-node) &mdash; the foundational node class.
+  * [HeadNode](./DLL:-foundation#class-headnode) &mdash; the class used by hosted DLL as the head node.
+  * [ValueNode](./DLL:-foundation#class-valuenode) &mdash; the class used by value-based DLL as the value node.
+  * [PtrBase](./DLL:-foundation#class-ptrbase) &mdash; the base class for DLL pointers.
+  * [ExtListBase](./DLL:-foundation#class-extlistbase) &mdash; the base class for DLL external lists.
+  * [List](./DLL:-lists#class-list) &mdash; the list class that implements node-based DLL.
+  * [ValueList](./DLL:-lists#class-valuelist) &mdash; the list class that implements value-based DLL.
+  * [ExtList](./DLL:-external-lists#class-extlist) &mdash; the list class that implements an external headless node-based DLL.
+  * [ExtValueList](./DLL:-external-lists#class-extvaluelist) &mdash; the list class that implements an external headless value-based DLL.
+  * [Ptr](./DLL:-pointers#class-ptr) &mdash; the pointer class used by hosted DLL.
+* SLL:
+  * [Node](./SLL:-foundation#class-node) &mdash; the foundational node class.
+  * [HeadNode](./SLL:-foundation#class-headnode) &mdash; the class used by hosted SLL as the head node.
+  * [ValueNode](./SLL:-foundation#class-valuenode) &mdash; the class used by value-based SLL as the value node.
+  * [PtrBase](./SLL:-foundation#class-ptrbase) &mdash; the base class for SLL pointers.
+  * [ExtListBase](./SLL:-foundation#class-extlistbase) &mdash; the base class for SLL external lists.
+  * [SList](./SLL:-lists#class-slist) &mdash; the list class that implements node-based SLL.
+  * [ValueSList](./SLL:-lists#class-valueslist) &mdash; the list class that implements value-based SLL.
+  * [ExtSList](./SLL:-external-lists#class-extslist) &mdash; the list class that implements an external headless node-based SLL.
+  * [ExtValueSList](./SLL:-external-lists#class-extvalueslist) &mdash; the list class that implements an external headless value-based SLL.
+  * [Ptr](./SLL:-pointers#class-ptr) &mdash; the pointer class used by hosted SLL.
+* Heaps:
+  * [MinHeap](./Heaps:-MinHeap#class-minheap) &mdash; the min heap class.
+* Queues:
+  * [Queue](./Queue#class-queue) &mdash; the queue adapter class.
+
+</details>

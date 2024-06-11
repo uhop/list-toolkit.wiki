@@ -30,6 +30,8 @@ import Queue from 'list-toolkit/queue.js';
 const queue = new Queue();
 ```
 
+## Class `Queue`
+
 The following properties are available:
 
 | Member | Return type | Description | *O* |
