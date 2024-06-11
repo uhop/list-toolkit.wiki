@@ -39,6 +39,7 @@ The following properties are available:
 | `constructor(underlyingList = new ValueList())` | `this` | constructs a new `Queue` | *O(k)* |
 | `isEmpty()` | boolean | checks if the queue is empty | *O(1)* |
 | `size` | number | the queue's size | *O(1)* |
+| `list` | list | the underlying list | *O(1)* |
 | `top` | value or `undefined` | the queue's top element | *O(1)* |
 | `peek()` | value or `undefined` | the queue's top element | *O(1)* |
 | `add(value)` | `this` | add an element to the queue | *O(1)* |
@@ -54,15 +55,32 @@ The following properties are available:
 | `[Symbol.iterator]()` | iterator | return the default iterator starting from the first element | *O(1)* |
 | `getReverseIterator()` | iterator or `undefined` | return the reverse iterator starting from the last element | *O(1)* |
 
-`constructor(underlyingList)` takes any list (DLL or SLL) as an argument. `Queue` assumes that nodes
-of the list have `value` property, which exposes values. Both [ValueList](./DLL:-lists#class-valuelist)
-and [ValueSList](./SLL:-lists#class-valueslist) are compatible with these requirements. By default,
-it uses `ValueList`.
+`constructor(underlyingList)` takes any list (DLL or SLL) as an argument. By default,
+it uses [ValueList](./DLL:-lists#class-valuelist).
 
 `underlyingList` can be non-empty. In this case it will be traversed to initialize `size`, which is
 an *O(n)* operation.
 
+`top` and `peek()` is the same code packaged as a getter and as a argument-less function.
+They both assume that a front node has the `value` property, which is returned as a result.
+All value-based lists satisfy this requirement. If your nodes don't have `value`,
+you can always access the node directly with `list.front`.
+
+`add()` and `remove()` use `popFront()` and `pushBack()` respectively. It means that for
+value-based lists they operate with values, not nodes. For node-based lists they operate
+with nodes.
+
 If the underlying list is SLL, `getReverseIterator()` will return `undefined`.
+
+The implementation supports several traditional queue operation schemas:
+
+* `top` and `peek()`
+* `add()` and `remove()`
+* `push()` and `pop()`
+* `pushBack()` and `popFront()`
+* `enqueue()` and `dequeue()`
+
+They are implemented as aliases and do not impose a penalty of thunks.
 
 ## Exports
 
