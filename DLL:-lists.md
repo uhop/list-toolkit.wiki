@@ -153,11 +153,13 @@ Specialized in-place algorithms:
 | `reverse()` | `this` | Reverse the list. | *O(n)* |
 | `sort(lessFn)` | `this` | Sort the list. | *O(n * log(n))* |
 
-Raw lists:
+Lists and ranges:
 
 | Member | Return Value | Description | *O* |
 |------|-----------|-----|:-----:|
 | `releaseRawList()` | node | Release the list as a headless list and return its first node. | *O(1)* |
+| `releaseNTList()` | `{head, tail}` | Release the list as a `null`-terminated list and return its head and tail. | *O(1)* |
+| `validateRange(range)` | boolean | Validate a range. | *O(1)* |
 
 Iterators:
 
@@ -210,8 +212,14 @@ usable with compatible lists, but requires a linear time.
 
 `releaseRawList()` is a helper method that removes the head node (making the list empty)
 and returns the first node of a circular list. That list can be used by `ExtList` later.
-Additionally, it can be used by different libraries if necessary. If you want to convert it
-to a `null`-terminated list, you can use `makeNTListFromList()`.
+Additionally, it can be used by different libraries if necessary.
+
+`releaseNTList()` is a helper method that removes the head node (making the list empty)
+and returns the rest as a `null`-terminated list. The list is returned as the `{head, tail}` pair
+with the first node as `head` and the last node as `tail`.
+
+`validateRange()` is a helper method that checks if the range is compatible with the list
+and does not include the head of the list.
 
 `makeFromRange()` is a helper method that creates a list and appends the range.
 The range must be compatible with the list. The range will be removed from its source list

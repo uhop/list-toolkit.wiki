@@ -69,8 +69,8 @@ or they can be converted to hosted lists by `List.fromExtList()`
 
 All `makeNTListFromXXX()` functions create NT lists from external headless DLL and SLL lists.
 They do not attempt to exclude a host node from the list nor exclude nodes from the existing lists
-nor update a possible list object in any way. If you want to convert the existing list to
-an external headless list, use `releaseRawList()` first.
+nor update a possible list object in any way. If you want to convert the existing `List` or `SList` to
+an NT list use their method `releaseNTList()` instead.
 
 `makeNTListFromSListFast()` is a faster version of `makeNTListFromSList()` (*O(1)* vs. *O(n)*).
 But it creates a different list: the first node of the circular list is used as the last node
