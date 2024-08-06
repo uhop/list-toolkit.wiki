@@ -71,21 +71,40 @@ This class provides the following methods:
 
 ### Notes on properties and methods
 
-An `options` object can be passed to the constructor. Its `less` and `equal` properties are optional.
-The defaults are:
+An `options` object can be passed to the constructor. Its `less`, `equal` and `compare` properties
+are optional. The defaults are:
 
 * `less = (a, b) => a < b`
 * `equal = (a, b) => a === b`
+* `compare = null`
 
 Most likely you will need to change `less` suitably for your objects. In some cases, you may want
 to redefine `equal`.
+
+`compare` is a standard JavaScript comparison function (see [Array.prototype.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) for more info). If it is
+specified, it is used to define `less` and `equal` overwriting their values.
 
 Methods that take `...args` use them to add to the heap. `args` can be either other heaps or arrays.
 Such methods have complexity *O(k log k)*. If `args` are not supplied, the method has complexity *O(1)*.
 
 `pushPop(value)` is a combination of `push(value)` and `pop()`. `replaceTop(value)` is a combination of
-`pop()` and `push(value)`. They provided because `push()` and `pop()` are often used together and
+`pop()` and `push(value)`. They are provided because `push()` and `pop()` are often used together and
 these methods can be implemented more efficiently than calling `push()` and `pop()` separately.
+
+```js
+// less efficient:
+const value = heap.push(newValue).pop();
+
+// more efficient:
+const value = heap.pushPop(newValue);
+
+// less efficient:
+const value = heap.pop();
+heap.push(newValue);
+
+// more efficient:
+const value = heap.replaceTop(newValue);
+```
 
 `updateTop()` is used when the top element should be modified. It breaks internal consistency of the heap.
 The method rearranges the heap to make it consistent again. Logically this is a more efficient
