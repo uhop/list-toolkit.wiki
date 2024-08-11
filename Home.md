@@ -77,6 +77,12 @@ Queue is a classic data structure. See [Wiki's Queue](https://en.wikipedia.org/w
 
 * [Queue](./Queue) &mdash; an adapter for lists.
 
+## Trees
+
+The toolkit provides the following tree implementations:
+
+* [SplayTree](./Trees:-SplayTree) &mdash; a splay tree. See [Wiki's Splay tree](https://en.wikipedia.org/wiki/Splay_tree) for more details.
+
 ## Direct links
 
 <details>
