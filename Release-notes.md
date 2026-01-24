@@ -1,5 +1,6 @@
 # The current version: 2.x
 
+* 2.2.3 *Updated dev dependencies.*
 * 2.2.2 *Updated dev dependencies.*
 * 2.2.1 *Technical release: updated deps, added more tests.*
 * 2.2.0 *Added leftist and skew heaps.*
