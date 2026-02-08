@@ -1,5 +1,6 @@
 # The current version: 2.x
 
+* 2.2.6 *Updated dev dependencies.*
 * 2.2.5 *Updated dev dependencies.*
 * 2.2.4 *Updated dev dependencies.*
 * 2.2.3 *Updated dev dependencies.*
