@@ -75,8 +75,8 @@ This class is used as a foundational class for other caches. It provides the fol
 | `isEmpty`                    | `boolean`           | true if the cache is empty                                   | _O(1)_ |
 | `size`                       | `number`            | number of elements in the cache                              | _O(1)_ |
 | `has(key)`                   | `boolean`           | true if the cache contains an element with the specified key | _O(1)_ |
-| `find(key)`                  | node or `undefined` | a `ValueNode` of the element with the specified key          | _O(1)_ |
-| `get(key)`                   | node or `undefined` | alias for `find(key)`                                        | _O(1)_ |
+| `find(key)`                  | value or `undefined` | look up a value by key (marks as recently used)             | _O(1)_ |
+| `get(key)`                   | value or `undefined` | alias for `find(key)`                                       | _O(1)_ |
 | `remove(key)`                | `this`              | remove an element with the specified key                     | _O(1)_ |
 | `delete(key)`                | `this`              | alias for `remove(key)`                                      | _O(1)_ |
 | `register(key, value)`       | `this`              | register a value with the specified key                      | _O(1)_ |
@@ -93,9 +93,8 @@ Internally `CacheLRU` uses doubly linked value lists and a map to store referenc
 When a cache reaches its capacity, the least recently used element is removed from the cache and
 the new one is added.
 
-`find(key)` returns the `ValueNode` of the element with the specified key. It marks the element
-as the most recently used. The `value` property of the returned node is an object with two properties:
-`{key, value}`, which can be used to access the value and the associated key.
+`find(key)` returns the value associated with the specified key and marks the element
+as the most recently used. Returns `undefined` if the key is not found.
 
 `has(key)` returns true if the cache contains an element with the specified key. It does not update
 the LRU status of the element.

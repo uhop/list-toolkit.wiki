@@ -37,7 +37,7 @@ The following properties are available:
 | Member                                          | Return type             | Description                                                 |  _O_   |
 | ----------------------------------------------- | ----------------------- | ----------------------------------------------------------- | :----: |
 | `constructor(underlyingList = new ValueList())` | `this`                  | constructs a new `Queue`                                    | _O(k)_ |
-| `isEmpty()`                                     | boolean                 | checks if the queue is empty                                | _O(1)_ |
+| `isEmpty`                                       | boolean                 | checks if the queue is empty                                | _O(1)_ |
 | `size`                                          | number                  | the queue's size                                            | _O(1)_ |
 | `list`                                          | list                    | the underlying list                                         | _O(1)_ |
 | `top`                                           | value or `undefined`    | the queue's top element                                     | _O(1)_ |
