@@ -18,7 +18,7 @@ I suggest to skim over the wiki in the following order:
 * [Concepts: external list API](./Concepts:-external-list-API) &mdash; external (headless) lists and their uses.
 * [Concepts: value list API](./Concepts:-value-list-API) &mdash; value lists.
 
-## DLL: double linked lists
+## DLL: doubly linked lists
 
 A doubly linked list is the most flexible data structure. The API is described in the following documents:
 
@@ -59,23 +59,26 @@ this document: [Caches](./Caches).
 Additionally it provides a decorator to cache results of a function/method call based on
 the first argument: [Cache decorator](./Caches#cachedecoratorjs).
 
-If you want a more complex caching schema for your functions you can easily create more complex decorator.
+If you want a more complex caching schema for your functions, you can easily create a more complex decorator.
 
 ## Heaps
 
 Heaps are data structures used to track min/max elements efficiently. The toolkit provides
 the following heaps:
 
-* [MinHeap](./Heaps:-MinHeap) &mdash; a min-heap. See [Wiki's Heap](https://en.wikipedia.org/wiki/Heap_(data_structure)) for more details.
+* [MinHeap](./Heaps:-MinHeap) &mdash; an array-based min-heap. See [Wiki's Heap](https://en.wikipedia.org/wiki/Heap_(data_structure)) for more details.
+* [LeftistHeap](./Heaps:-LeftistHeap) &mdash; a merge-based leftist heap. See [Wiki's Leftist tree](https://en.wikipedia.org/wiki/Leftist_tree) for more details.
+* [SkewHeap](./Heaps:-SkewHeap) &mdash; a merge-based skew heap. See [Wiki's Skew heap](https://en.wikipedia.org/wiki/Skew_heap) for more details.
 
-Strictly speaking heaps are tree-like data structures, which are not usually based on lists.
+Strictly speaking, heaps are tree-like data structures, which are not usually based on lists.
 But they are frequently used together, so we decided to provide them as well.
 
-## Queue
+## Queue and Stack
 
-Queue is a classic data structure. See [Wiki's Queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)) for more details. The toolkit provides the following queue:
+Queue and Stack are classic data structures. The toolkit provides adapters for lists:
 
-* [Queue](./Queue) &mdash; an adapter for lists.
+* [Queue](./Queue) &mdash; a FIFO queue adapter. See [Wiki's Queue](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)) for more details.
+* [Stack](./Stack) &mdash; a LIFO stack adapter. See [Wiki's Stack](https://en.wikipedia.org/wiki/Stack_(abstract_data_type)) for more details.
 
 ## Trees
 
@@ -127,9 +130,15 @@ The toolkit provides the following tree implementations:
   * [slist/ptr.js](./SLL:-pointers#slistptrjs) &mdash; the pointer module used by hosted SLL.
 * Heaps:
   * [heap.js](./Heaps:-MinHeap#heapjs) &mdash; the main user-facing module for heaps.
-  * [heap/min-heap.js](./Heaps:-MinHeap#heapmin-heapjs) &mdash; the implementation.
+  * [heap/min-heap.js](./Heaps:-MinHeap#heapmin-heapjs) &mdash; the MinHeap implementation.
+  * [heap/leftist-heap.js](./Heaps:-LeftistHeap#heapleftist-heapjs) &mdash; the LeftistHeap implementation.
+  * [heap/skew-heap.js](./Heaps:-SkewHeap#heapskew-heapjs) &mdash; the SkewHeap implementation.
 * Queue:
   * [queue.js](./Queue#queuejs) &mdash; the main user-facing module for queues.
+* Stack:
+  * [stack.js](./Stack#stackjs) &mdash; the main user-facing module for stacks.
+* Trees:
+  * [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
 
 </details>
 
@@ -164,8 +173,15 @@ The toolkit provides the following tree implementations:
   * [ExtValueSList](./SLL:-external-lists#class-extvalueslist) &mdash; the list class that implements an external headless value-based SLL.
   * [Ptr](./SLL:-pointers#class-ptr) &mdash; the pointer class used by hosted SLL.
 * Heaps:
-  * [MinHeap](./Heaps:-MinHeap#class-minheap) &mdash; the min heap class.
+  * [MinHeap](./Heaps:-MinHeap#class-minheap) &mdash; the array-based min heap class.
+  * [LeftistHeap](./Heaps:-LeftistHeap#class-leftistheap) &mdash; the merge-based leftist heap class.
+  * [SkewHeap](./Heaps:-SkewHeap#class-skewheap) &mdash; the merge-based skew heap class.
 * Queues:
   * [Queue](./Queue#class-queue) &mdash; the queue adapter class.
+* Stacks:
+  * [Stack](./Stack#class-stack) &mdash; the stack adapter class.
+* Trees:
+  * [SplayTree](./Trees:-SplayTree#class-splaytree) &mdash; the splay tree class.
+  * [SplayTreeNode](./Trees:-SplayTree#class-splaytreenode) &mdash; the splay tree node class.
 
 </details>

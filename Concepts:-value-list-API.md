@@ -1,4 +1,4 @@
-This document contains the API for the `list-toolkit` library.
+This document describes the conceptual API for value lists in the `list-toolkit` library.
 
 # Concepts
 

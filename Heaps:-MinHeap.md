@@ -2,7 +2,9 @@ Heap is a data structure, which can be used to implement a priority queue effici
 See the [Wikipedia's Heap](https://en.wikipedia.org/wiki/Heap_(data_structure)) article for more details.
 The toolkit provides an implementation of a [Binary Heap](https://en.wikipedia.org/wiki/Binary_heap).
 
-This document describes the API of heaps and their individual implementations.
+This document describes the API of `MinHeap`.
+
+See also: [LeftistHeap](./Heaps:-LeftistHeap) and [SkewHeap](./Heaps:-SkewHeap) for merge-based heap alternatives.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -15,7 +17,7 @@ This document describes the API of heaps and their individual implementations.
 * **Complexity**
   * *O* - complexity of an operation
   * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the cache size
+  * *O(n)* - linear time proportional to the heap size
   * *O(log n)* - logarithmic time
   * *O(k)* - linear time proportional to the argument size
 

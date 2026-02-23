@@ -1,4 +1,4 @@
-This document contains the API for the `list-toolkit` library.
+This document describes the general concepts, their analysis, and design decisions behind the `list-toolkit` library.
 
 # Concepts
 
@@ -382,7 +382,7 @@ Value-based lists should support special operations as a convenience:
 
 ### The previous node problem
 
-Singly linked lists appears to be more efficient but less flexible. Some important algorithms
+Singly linked lists appear to be more efficient but less flexible. Some important algorithms
 require a knowledge of the previous node, which is difficult to calculate from a given node
 (generally in *O(n)* time).
 
@@ -435,7 +435,7 @@ the list object serves as a head node.
 This way it solves a problem of a previous node for the front node in *O(1)* time. Additionally,
 it can keep a track of the last node as the `last` property.
 
-### Hosted doubly linked lists with
+### Hosted doubly linked lists
 
 Doubly linked lists are efficient with and without a head node, but having a list object
 as a head node simplifies traversing the list for users. A trivial `for` loop suffices.

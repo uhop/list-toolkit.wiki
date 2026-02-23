@@ -18,7 +18,7 @@ This document describes the API of splay trees and their individual implementati
 * **Complexity**
   * *O* - complexity of an operation
   * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the cache size
+  * *O(n)* - linear time proportional to the tree size
   * *O(log n)* - logarithmic time
   * *O(k)* - linear time proportional to the argument size
 

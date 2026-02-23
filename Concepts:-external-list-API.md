@@ -1,4 +1,4 @@
-This document contains the API for the `list-toolkit` library.
+This document describes the conceptual API for external (headless) lists in the `list-toolkit` library.
 
 # Concepts
 
@@ -107,8 +107,8 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 
 This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
-| Method | Description | Complexity | List | SList |
-|--------|-------------|:----------:|:----:|:-----:|
+| Method | Description | Complexity | ExtList | ExtSList |
+|--------|-------------|:----------:|:-------:|:--------:|
 | `[Symbol.iterator]()` | get a default iterator | *O(1)* | ✔ | ✔ |
 | `getIterator(range = {})` | get an iterator | *O(1)* | ✔ | ✔ |
 | `getValueIterator(range = {})` | get a value iterator | *O(1)* | ✔ | ✔ |
@@ -123,8 +123,8 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 
 This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
-| Method | Description | Complexity | List | SList |
-|--------|-------------|:----------:|:----:|:-----:|
+| Method | Description | Complexity | ExtList | ExtSList |
+|--------|-------------|:----------:|:-------:|:--------:|
 | `clone()` | clone the list | *O(n)* | ✔ | ✔ |
 | `make()` | make a new compatible list | *O(1)* | ✔ | ✔ |
 | `makeFrom(values)` | make a new compatible list from an iterable | *O(n)* | ✔ | ✔ |
@@ -134,7 +134,7 @@ This API is modeled after the corresponding [Concepts: list API](./Concepts:-lis
 
 This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
 
-| Method | Description | Complexity | List | SList |
-|--------|-------------|:----------:|:----:|:-----:|
+| Method | Description | Complexity | ExtList | ExtSList |
+|--------|-------------|:----------:|:-------:|:--------:|
 | `from(values, options)` | make a new list from an iterable | *O(n)* | ✔ | ✔ |
 | `fromRange(range, options)` | make a new list from a range | *O(1)* | ✔ | ✔ |

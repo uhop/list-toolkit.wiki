@@ -6,10 +6,10 @@ directly, e.g., define ranges, iterate, add/remove nodes, etc.
 
 A value list can be used as an ordered container for arbitrary values.
 
-This document describes the foundational classes and methods of the implementation of doubly linked lists.
+This document describes the classes and methods of the implementation of singly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first. Facilities that described here are built on top of the
-[DLL: foundation](./DLL:-foundation) document.
+[Concepts: list API](./Concepts:-list-API) first. Facilities described here are built on top of the
+[SLL: foundation](./SLL:-foundation) document.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -150,7 +150,7 @@ Specialized in-place algorithms:
 | `reverse()` | `this` | Reverse the list. | *O(n)* |
 | `sort(lessFn)` | `this` | Sort the list. | *O(n * log(n))* |
 
-Lists nad ranges:
+Lists and ranges:
 
 | Member | Return Value | Description | *O* |
 |------|-----------|-----|:-----:|

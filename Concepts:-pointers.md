@@ -1,8 +1,8 @@
-This document contains the API for the `list-toolkit` library.
+This document describes the concept of pointers in the `list-toolkit` library.
 
 # Concepts
 
-Pointers are used to manipulate nodes they point to: remove a node, insert nodes before/after it, move the pointer forward/backward, etc.
+Pointers are used to manipulate the nodes they point to: remove a node, insert nodes before/after it, move the pointer forward/backward, etc.
 
 These pointers are essentially an API build around a node. A pointer can be constructed from a node.
 

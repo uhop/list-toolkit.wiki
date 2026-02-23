@@ -5,7 +5,7 @@ if range-based iterators were deemed insufficient.
 This document describes the foundational classes and methods of the implementation of doubly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first. Facilities that described here are used by lists
-described in the [DLL: lists](./DLL:-foundation) document.
+described in the [DLL: lists](./DLL:-lists) document.
 
 <p><details>
 <summary>Legend for tables</summary>

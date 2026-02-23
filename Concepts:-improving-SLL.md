@@ -70,7 +70,7 @@ flowchart LR
   last --> d
 ```
 
-Now adding a new node to the back will take *Q(1)* time &mdash; the same as to the front:
+Now adding a new node to the back will take *O(1)* time &mdash; the same as to the front:
 
 ```mermaid
 flowchart LR
@@ -311,7 +311,7 @@ do {
 Hosted circular lists:
 
 ```js
-for (let node = list; node !== list; node = node.next) {
+for (let node = list.next; node !== list; node = node.next) {
   // do something with the node
 }
 ```

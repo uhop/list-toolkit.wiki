@@ -1,7 +1,7 @@
 This module provides utilities to inspect `null`-terminated (NT) lists and convert them
 to circular lists compatible with this toolkit and back.
 
-Utilities will work with doubly linked lists (DLL) ans singly linked lists (SLL).
+Utilities will work with doubly linked lists (DLL) and singly linked lists (SLL).
 
 <p><details>
 <summary>Legend for tables</summary>

@@ -5,7 +5,7 @@ required for many *O(1)* operations.
 This document describes the foundational classes and methods of the implementation of singly linked lists.
 Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 [Concepts: list API](./Concepts:-list-API) first. Facilities that described here are used by lists
-described in the [SLL: lists](./SLL:-foundation) document.
+described in the [SLL: lists](./SLL:-lists) document.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -37,7 +37,7 @@ This module contains the implementation of pointer objects used with the hosted 
 import Ptr from 'list-toolkit/slist/ptr.js';
 ```
 
-The same class is exported by [SList](./LL:-lists#class-list) module and as `SList.Ptr`.
+The same class is exported by [SList](./SLL:-lists#class-slist) module and as `SList.Ptr`.
 In most cases users do not need to use this module directly. Usually, pointers are created
 by the list methods, which are described in the [Concepts: list API](./Concepts:-list-API) document.
 
