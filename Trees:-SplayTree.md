@@ -9,18 +9,18 @@ This document describes the API of splay trees and their individual implementati
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `options` - an object with optional properties: `less` and `compare`:
-    * `less(a, b)` - a function prototyped as `a < b` (the default)
-    * `compare(a, b)` - a function prototyped as `a - b`. See [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) for more info. Default: `null`.
-      * If specified, it overrides `less`.
-  * `value` - the value to be stored in the tree
-* **Complexity**
-  * *O* - complexity of an operation
-  * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the tree size
-  * *O(log n)* - logarithmic time
-  * *O(k)* - linear time proportional to the argument size
+- **API**
+  - `options` - an object with optional properties: `less` and `compare`:
+    - `less(a, b)` - a function prototyped as `a < b` (the default)
+    - `compare(a, b)` - a function prototyped as `a - b`. See [Array.prototype.sort()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) for more info. Default: `null`.
+      - If specified, it overrides `less`.
+  - `value` - the value to be stored in the tree
+- **Complexity**
+  - _O_ - complexity of an operation
+  - _O(1)_ - constant time
+  - _O(n)_ - linear time proportional to the tree size
+  - _O(log n)_ - logarithmic time
+  - _O(k)_ - linear time proportional to the argument size
 
 </details></p>
 
@@ -36,51 +36,51 @@ import SplayTree from 'list-toolkit/tree/splay-tree.js';
 
 `SplayTreeNode` is used to represent nodes in the splay tree. It defines the following properties:
 
-* `value` &mdash; the value of the node
-* `left` &mdash; the left child of the node
-* `right` &mdash; the right child of the node
-* `parent` &mdash; the parent of the node
+- `value` &mdash; the value of the node
+- `left` &mdash; the left child of the node
+- `right` &mdash; the right child of the node
+- `parent` &mdash; the parent of the node
 
 And the following methods:
 
-* `getMin()` &mdash; get the minimum node in the subtree
-* `getMax()` &mdash; get the maximum node in the subtree
+- `getMin()` &mdash; get the minimum node in the subtree
+- `getMax()` &mdash; get the maximum node in the subtree
 
 ## Class `SplayTree`
 
 This class represents a splay tree. It provides the following methods:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(options)` | `SplayTree` | Create a new splay tree. | *O(1)* |
-| `root` | `SplayTreeNode` | The root of the splay tree. | *O(1)* |
-| `size` | number | The number of nodes in the splay tree. | *O(1)* |
-| `isEmpty` | truthy/falsy | Checks if the splay tree is empty. | *O(1)* |
-| `length` | number | The number of nodes in the splay tree. An alias of `size`. | *O(1)* |
-| `getMin()` | `SplayTreeNode` | Get the minimum node in the splay tree. | *O(log n)* |
-| `getMax()` | `SplayTreeNode` | Get the maximum node in the splay tree. | *O(log n)* |
-| `find(value)` | `SplayTreeNode` or `null` | Find the node in the splay tree with the specified value. | *O(log n)* |
-| `promote(value)` | `SplayTreeNode` or `null`| Find and promote the node in the splay tree with the specified value. | *O(log n)* |
-| `splay(node)` | `this` | Splay the specified node in the splay tree to the top. | *O(log n)* |
-| `insert(value)` | `this` | Insert the specified value into the splay tree. | *O(log n)* |
-| `remove(value)` | `this` | Remove the specified value from the splay tree. | *O(log n)* |
-| `clear()` | `this` | Clear the splay tree. | *O(1)* |
-| `splitMaxTree(value)` | `SplayTree` | Split the splay tree at the maximum node with the specified value. | *O(log n)* |
-| `join(tree)` | `this` | Join the specified splay tree with the splay tree. | *O(log n)* |
-| `[Symbol.iterator]()` | iterator | Get an iterator for the splay tree. | *O(1)* |
-| `getReverseIterator()` | iterator | Get an iterator for the splay tree in reverse order. | *O(1)* |
+| Member                 | Return type               | Description                                                           |    _O_     |
+| ---------------------- | ------------------------- | --------------------------------------------------------------------- | :--------: |
+| `constructor(options)` | `SplayTree`               | Create a new splay tree.                                              |   _O(1)_   |
+| `root`                 | `SplayTreeNode`           | The root of the splay tree.                                           |   _O(1)_   |
+| `size`                 | number                    | The number of nodes in the splay tree.                                |   _O(1)_   |
+| `isEmpty`              | truthy/falsy              | Checks if the splay tree is empty.                                    |   _O(1)_   |
+| `length`               | number                    | The number of nodes in the splay tree. An alias of `size`.            |   _O(1)_   |
+| `getMin()`             | `SplayTreeNode`           | Get the minimum node in the splay tree.                               | _O(log n)_ |
+| `getMax()`             | `SplayTreeNode`           | Get the maximum node in the splay tree.                               | _O(log n)_ |
+| `find(value)`          | `SplayTreeNode` or `null` | Find the node in the splay tree with the specified value.             | _O(log n)_ |
+| `promote(value)`       | `SplayTreeNode` or `null` | Find and promote the node in the splay tree with the specified value. | _O(log n)_ |
+| `splay(node)`          | `this`                    | Splay the specified node in the splay tree to the top.                | _O(log n)_ |
+| `insert(value)`        | `this`                    | Insert the specified value into the splay tree.                       | _O(log n)_ |
+| `remove(value)`        | `this`                    | Remove the specified value from the splay tree.                       | _O(log n)_ |
+| `clear()`              | `this`                    | Clear the splay tree.                                                 |   _O(1)_   |
+| `splitMaxTree(value)`  | `SplayTree`               | Split the splay tree at the maximum node with the specified value.    | _O(log n)_ |
+| `join(tree)`           | `this`                    | Join the specified splay tree with the splay tree.                    | _O(log n)_ |
+| `[Symbol.iterator]()`  | iterator                  | Get an iterator for the splay tree.                                   |   _O(1)_   |
+| `getReverseIterator()` | iterator                  | Get an iterator for the splay tree in reverse order.                  |   _O(1)_   |
 
 As a convenience, the following static methods are also available:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `from(values, options)` | `SplayTree` | Create a splay tree from an iterable. | *O(k)* |
+| Member                  | Return type | Description                           |  _O_   |
+| ----------------------- | ----------- | ------------------------------------- | :----: |
+| `from(values, options)` | `SplayTree` | Create a splay tree from an iterable. | _O(k)_ |
 
 ### Notes on properties and methods
 
 In general, a splay tree is a self-balancing binary search tree. But it doesn't enforce
-any balancing factor. In some cases it can be a linear structure with *O(n)* complexity.
-Yet its amortized complexity is *O(log n)*.
+any balancing factor. In some cases it can be a linear structure with _O(n)_ complexity.
+Yet its amortized complexity is _O(log n)_.
 
 `splay()` makes its argument the root of the splay tree.
 

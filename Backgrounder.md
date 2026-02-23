@@ -4,36 +4,35 @@ This document describes the general concepts, their analysis, and design decisio
 
 Lists are simple linear data structures that are used to store an ordered sequence of nodes
 that can hold values or represent such values. It is one of the simplest possible
-abstract data types. See the Wikipedia article on [Lists](https://en.wikipedia.org/wiki/List_(abstract_data_type)).
-
+abstract data types. See the Wikipedia article on [Lists](<https://en.wikipedia.org/wiki/List_(abstract_data_type)>).
 
 The list can be empty or not. If it is empty, it has no value nodes.
 
 Conceptually the non-empty list supports the following set of axioms:
 
-* The list is arbitrary ordered. The order is preserved unless the list is modified.
-* There are the first node and the last node, which can be the same.
-* A node should include a link/pointer to the next node.
-  * Singly linked lists (SLL) have only a "next" link and can be efficiently traversed in one direction only.
-  * Doubly linked lists (DLL) have another link/pointer to the previous node.
-  They can be efficiently traversed in both directions.
-* Nodes can be removed from the list.
-* New nodes can be added to the list.
-* The list is circular or not.
-  * In circular lists the last node points to the first one.
-  * Non-circular lists are usually `null`-terminated to indicate that there is no next/previous node.
+- The list is arbitrary ordered. The order is preserved unless the list is modified.
+- There are the first node and the last node, which can be the same.
+- A node should include a link/pointer to the next node.
+  - Singly linked lists (SLL) have only a "next" link and can be efficiently traversed in one direction only.
+  - Doubly linked lists (DLL) have another link/pointer to the previous node.
+    They can be efficiently traversed in both directions.
+- Nodes can be removed from the list.
+- New nodes can be added to the list.
+- The list is circular or not.
+  - In circular lists the last node points to the first one.
+  - Non-circular lists are usually `null`-terminated to indicate that there is no next/previous node.
 
 Let's assume that we have the following definitions:
 
-* `list` - a doubly linked list
-* `slist` - a singly linked list
-* Lists have the following properties:
-  * `front` - the first node
-  * `back` - the last node
-* Nodes are represented as objects with the following properties:
-  * `next` - the next node
-  * `prev` - the previous node in doubly linked lists
-* `node` - a node in the list of type `Node`
+- `list` - a doubly linked list
+- `slist` - a singly linked list
+- Lists have the following properties:
+  - `front` - the first node
+  - `back` - the last node
+- Nodes are represented as objects with the following properties:
+  - `next` - the next node
+  - `prev` - the previous node in doubly linked lists
+- `node` - a node in the list of type `Node`
 
 In this case for `null`-terminated lists we have the following axioms:
 
@@ -110,18 +109,18 @@ in their operations.
 
 # Singly linked lists
 
-Singly linked lists can support the following operations efficiently in *O(1)* time:
+Singly linked lists can support the following operations efficiently in _O(1)_ time:
 
-* Create a list.
-* Add a node to the front.
-* Add a node to the back (providing that the list maintains the explicit link to the last node).
-* Remove a node from the front.
+- Create a list.
+- Add a node to the front.
+- Add a node to the back (providing that the list maintains the explicit link to the last node).
+- Remove a node from the front.
 
-The forward traversal is trivial and can be done efficiently in *O(n)* time.
+The forward traversal is trivial and can be done efficiently in _O(n)_ time.
 
 ## Popping a node
 
-Removal of an arbitrary node can be done in *O(1)* time, if we know its previous node in the list:
+Removal of an arbitrary node can be done in _O(1)_ time, if we know its previous node in the list:
 
 ```js
 // for null-terminated lists:
@@ -145,7 +144,7 @@ const pop = prev => {
 
 ## Appending a range
 
-Appending a range of nodes to a node can be done in *O(1)* time if we know its previous node in the list:
+Appending a range of nodes to a node can be done in _O(1)_ time if we know its previous node in the list:
 
 ```js
 // for null-terminated lists:
@@ -185,7 +184,7 @@ tracked somehow because there is no efficient way to get it from the node itself
 ## Appending a list
 
 Assuming that a list can be represented as a range `{from, to}`, which is already properly terminated,
-appending a list to a list can be done in *O(1)* time:
+appending a list to a list can be done in _O(1)_ time:
 
 ```js
 // for null-terminated lists:
@@ -210,7 +209,7 @@ const appendListBack = ({from: targetFrom, to: targetTo}, {from, to}) => {
   targetTo.next = from;
   to.next = targetFrom;
   return {from: targetFrom, to};
-}
+};
 ```
 
 No need for the knowledge of the previous node.
@@ -219,14 +218,14 @@ No need for the knowledge of the previous node.
 
 Doubly linked lists support efficiently the same operations as singly linked lists and more:
 
-* Add a node to the back.
-* Remove a node from the back.
+- Add a node to the back.
+- Remove a node from the back.
 
-Both forward and backward traversals are trivial and can be done efficiently in *O(n)* time.
+Both forward and backward traversals are trivial and can be done efficiently in _O(n)_ time.
 
 ## Popping a node
 
-Removal of an arbitrary node can be always done in *O(1)* time:
+Removal of an arbitrary node can be always done in _O(1)_ time:
 
 ```js
 // for null-terminated lists:
@@ -253,7 +252,7 @@ const pop = node => {
 
 ## Appending a range
 
-Appending a range is always done in *O(1)* time:
+Appending a range is always done in _O(1)_ time:
 
 ```js
 // for null-terminated lists:
@@ -293,7 +292,7 @@ const appendRange = (target, from, to) => {
 ## Appending a list
 
 Assuming that a list can be represented as a range `{from, to}`, which is already properly terminated,
-appending a list to a list can be done in *O(1)* time:
+appending a list to a list can be done in _O(1)_ time:
 
 ```js
 // for null-terminated lists:
@@ -346,8 +345,8 @@ the `next` and `prev` properties.
 
 Typically lists accept names when constructed as an options object:
 
-* `nextName` - a string a or symbol to link to the next node.
-* `prevName` - a string a or symbol to link to the previous node. It is used only in doubly linked lists.
+- `nextName` - a string a or symbol to link to the next node.
+- `prevName` - a string a or symbol to link to the previous node. It is used only in doubly linked lists.
 
 The same properties are exposed as properties of list objects:
 
@@ -375,8 +374,8 @@ the `value` property that is an actual value of the node.
 
 Value-based lists should support special operations as a convenience:
 
-* Adding values to a list.
-* Iterating over values in a list.
+- Adding values to a list.
+- Iterating over values in a list.
 
 ## Doubly linked lists vs. singly linked lists
 
@@ -384,7 +383,7 @@ Value-based lists should support special operations as a convenience:
 
 Singly linked lists appear to be more efficient but less flexible. Some important algorithms
 require a knowledge of the previous node, which is difficult to calculate from a given node
-(generally in *O(n)* time).
+(generally in _O(n)_ time).
 
 To support such algorithms, we can introduce a notion of a pointer, which keeps track of
 the previous node. Such pointer can be used to add nodes before and after the current node and
@@ -395,8 +394,8 @@ A visual representation of the problem can be found in this document: [Improving
 ### The last node problem
 
 Singly linked lists have a special last node. It is used to support important operations at
-the back of the list. It can be calculated in *O(n)* time. Given that the last node should be
-tracked by the list itself so it is available in *O(1)* time.
+the back of the list. It can be calculated in _O(n)_ time. Given that the last node should be
+tracked by the list itself so it is available in _O(1)_ time.
 
 A visual representation of the problem can be found in this document: [Improving SLL](./Concepts:-improving-SLL).
 
@@ -417,7 +416,7 @@ Headless singly linked lists cannot track the last node because it is
 an extra-band knowledge, which is not kept in the list itself.
 
 The same goes for previous nodes of singly linked lists. For example, we cannot provide
-the previous node of the first node in the list in *O(1)* time. It will take *O(n)* time.
+the previous node of the first node in the list in _O(1)_ time. It will take _O(n)_ time.
 
 Given all that we restrict operations of headless singly linked lists only to efficient
 operations and modify a semantics of some algorithms such as a list appending.
@@ -432,7 +431,7 @@ to use circular lists instead of `null`-terminated lists.
 
 Singly linked lists can be efficiently implemented as a circular list where
 the list object serves as a head node.
-This way it solves a problem of a previous node for the front node in *O(1)* time. Additionally,
+This way it solves a problem of a previous node for the front node in _O(1)_ time. Additionally,
 it can keep a track of the last node as the `last` property.
 
 ### Hosted doubly linked lists
@@ -444,32 +443,32 @@ as a head node simplifies traversing the list for users. A trivial `for` loop su
 
 The `list-toolkit` provides the following lists:
 
-* Doubly linked lists:
-  * `List` - a hosted list.
-  * `ValueList` - a hosted list with support for values.
-  * `ExtList` - a headless list.
-  * `ExtValueList` - a headless list with support for values.
-* Singly linked lists:
-  * `SList` - a hosted list.
-  * `ValueSList` - a hosted list with support for values.
-  * `ExtSList` - a headless list.
-  * `ExtValueSList` - a headless list with support for values.
+- Doubly linked lists:
+  - `List` - a hosted list.
+  - `ValueList` - a hosted list with support for values.
+  - `ExtList` - a headless list.
+  - `ExtValueList` - a headless list with support for values.
+- Singly linked lists:
+  - `SList` - a hosted list.
+  - `ValueSList` - a hosted list with support for values.
+  - `ExtSList` - a headless list.
+  - `ExtValueSList` - a headless list with support for values.
 
 We can classify them along the "node vs. value" lists:
 
-* Node-based lists: `List`, `SList`, `ExtList`, `ExtSList`.
-* Value-based (container) lists: `ValueList`, `ValueSList`, `ExtValueList`, `ExtValueSList`.
+- Node-based lists: `List`, `SList`, `ExtList`, `ExtSList`.
+- Value-based (container) lists: `ValueList`, `ValueSList`, `ExtValueList`, `ExtValueSList`.
 
 We can classify them as hosted vs. headless lists:
 
-* Hosted lists: `List`, `SList`, `ValueList`, `ValueSList`.
-* Headless lists: `ExtList`, `ExtSList`, `ExtValueList`, `ExtValueSList`.
+- Hosted lists: `List`, `SList`, `ValueList`, `ValueSList`.
+- Headless lists: `ExtList`, `ExtSList`, `ExtValueList`, `ExtValueSList`.
 
 ## Pointers
 
 All lists support pointers.
 
-Hosted lists have rich pointers that support various operations in *O(1)* time.
+Hosted lists have rich pointers that support various operations in _O(1)_ time.
 
 Headless lists are pointers themselves. So their pointers are used mostly for iterating
 and for keeping track of nodes. All operations should be done through their lists.
@@ -478,11 +477,11 @@ and for keeping track of nodes. All operations should be done through their list
 
 All lists support ranges. Ranges are naked objects with the following properties:
 
-* `from` - the first node in the range
-* `to` - the last node in the range
-* `list` - the list that contains the range (optional)
+- `from` - the first node in the range
+- `to` - the last node in the range
+- `list` - the list that contains the range (optional)
 
-All ranges are iterable and should be traversed in *O(k)* time, where *k* is the number
+All ranges are iterable and should be traversed in _O(k)_ time, where _k_ is the number
 of nodes in the range.
 
 ## Algorithms
@@ -491,26 +490,26 @@ All lists support a rich set of efficient algorithms.
 
 On top of already mentioned manipulations hosted lists provide the following algorithms:
 
-* Frequently used operations:
-  * Moving a node to the front of the list in *O(1)* time. Effectively it is removing a node
-  from the list and pushing it to the front.
-  * Moving a node to the back of the list in *O(1)* time.
-* Removals:
-  * Extracting a range of nodes in *O(1)* time.
-  * Removing a range of nodes in *O(1)* time. Effectively it is the same as extracting and
-  dropping the result.
-    * Optionally making them disconnected in *O(k)* time.
-  * Clearing the list in *O(1)* time.
-    * Optionally making all nodes disconnected in *O(n)* time.
-* Complex algorithms:
-  * Reversing in *O(n)* time.
-  * Sorting in *O(n log n)* time.
+- Frequently used operations:
+  - Moving a node to the front of the list in _O(1)_ time. Effectively it is removing a node
+    from the list and pushing it to the front.
+  - Moving a node to the back of the list in _O(1)_ time.
+- Removals:
+  - Extracting a range of nodes in _O(1)_ time.
+  - Removing a range of nodes in _O(1)_ time. Effectively it is the same as extracting and
+    dropping the result.
+    - Optionally making them disconnected in _O(k)_ time.
+  - Clearing the list in _O(1)_ time.
+    - Optionally making all nodes disconnected in _O(n)_ time.
+- Complex algorithms:
+  - Reversing in _O(n)_ time.
+  - Sorting in _O(n log n)_ time.
 
 # Auxiliary classes
 
 The `list-toolkit` provides the following auxiliary classes:
 
-* `Cache` - a class that stores a value in a cache based on the [LRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU) policy.
-  * Implemented using `List`.
-* `MinHeap` - a class that stores a value in a [heap](https://en.wikipedia.org/wiki/Heap_(data_structure)).
-It implements a min-heap variant of a binary heap.
+- `Cache` - a class that stores a value in a cache based on the [LRU](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU) policy.
+  - Implemented using `List`.
+- `MinHeap` - a class that stores a value in a [heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>).
+  It implements a min-heap variant of a binary heap.

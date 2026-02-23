@@ -1,20 +1,20 @@
 This module provides an adapter for a list so it can be used with a stack-like interface.
-See the [Wikipedia's Stack](https://en.wikipedia.org/wiki/Stack_(abstract_data_type))
+See the [Wikipedia's Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>)
 article for more information.
 
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `value` - the value to be stored in the stack
-  * `values` - an iterable that provides values
-  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+- **API**
+  - `value` - the value to be stored in the stack
+  - `values` - an iterable that provides values
+  - `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
 
-* **Complexity**
-  * *O* - complexity of an operation
-  * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the stack size
-  * *O(k)* - linear time proportional to the argument size
+- **Complexity**
+  - _O_ - complexity of an operation
+  - _O(1)_ - constant time
+  - _O(n)_ - linear time proportional to the stack size
+  - _O(k)_ - linear time proportional to the argument size
 
 </details></p>
 
@@ -33,21 +33,21 @@ const stack = new Stack();
 
 The following properties are available:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(UnderlyingList = ValueList)` | `this` | constructs a new `Stack` | *O(1)* |
-| `isEmpty` | boolean | checks if the stack is empty | *O(1)* |
-| `size` | number | the stack's size | *O(1)* |
-| `list` | list | the underlying list | *O(1)* |
-| `top` | value or `undefined` | the stack's top element | *O(1)* |
-| `peek()` | value or `undefined` | the stack's top element | *O(1)* |
-| `push(value)` | `this` | push an element onto the stack | *O(1)* |
-| `pushFront(value)` | `this` | an alias for `push(value)` | *O(1)* |
-| `pop()` | value or `undefined` | remove and return the stack's top element | *O(1)* |
-| `pushValues(values)` | `this` | push values onto the stack sequentially | *O(k)* |
-| `clear()` | `this` | remove all elements from the stack | *O(1)* |
-| `[Symbol.iterator]()` | iterator | return the default iterator starting from the top element | *O(1)* |
-| `getReverseIterator()` | iterator or `undefined` | return the reverse iterator starting from the bottom element | *O(1)* |
+| Member                                    | Return type             | Description                                                  |  _O_   |
+| ----------------------------------------- | ----------------------- | ------------------------------------------------------------ | :----: |
+| `constructor(UnderlyingList = ValueList)` | `this`                  | constructs a new `Stack`                                     | _O(1)_ |
+| `isEmpty`                                 | boolean                 | checks if the stack is empty                                 | _O(1)_ |
+| `size`                                    | number                  | the stack's size                                             | _O(1)_ |
+| `list`                                    | list                    | the underlying list                                          | _O(1)_ |
+| `top`                                     | value or `undefined`    | the stack's top element                                      | _O(1)_ |
+| `peek()`                                  | value or `undefined`    | the stack's top element                                      | _O(1)_ |
+| `push(value)`                             | `this`                  | push an element onto the stack                               | _O(1)_ |
+| `pushFront(value)`                        | `this`                  | an alias for `push(value)`                                   | _O(1)_ |
+| `pop()`                                   | value or `undefined`    | remove and return the stack's top element                    | _O(1)_ |
+| `pushValues(values)`                      | `this`                  | push values onto the stack sequentially                      | _O(k)_ |
+| `clear()`                                 | `this`                  | remove all elements from the stack                           | _O(1)_ |
+| `[Symbol.iterator]()`                     | iterator                | return the default iterator starting from the top element    | _O(1)_ |
+| `getReverseIterator()`                    | iterator or `undefined` | return the reverse iterator starting from the bottom element | _O(1)_ |
 
 ### Notes on properties and methods
 

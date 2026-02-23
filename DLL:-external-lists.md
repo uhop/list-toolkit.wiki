@@ -9,23 +9,23 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
-    * Only doubly linked lists use `prevName`.
-  * `node` - a node object in the list
-  * `head` - a node in the external list
-  * `list` - a list object of the same type as the current list
-  * `ptr` - a pointer to a node in the list
-  * `range` - a range of nodes in the list
-  * `nodeOrPtr` - a node or a pointer to a node
-  * `value` - a value
-  * `values` - an iterable that provides values
-  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
-* **Complexity**
-  * *O* - complexity of an operation
-  * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the list size
-  * *O(k)* - linear time proportional to the list/range argument size
+- **API**
+  - `options` - options object, which contains `nextName` and `prevName` link names with default values `"next"` and `"prev"`.
+    - Only doubly linked lists use `prevName`.
+  - `node` - a node object in the list
+  - `head` - a node in the external list
+  - `list` - a list object of the same type as the current list
+  - `ptr` - a pointer to a node in the list
+  - `range` - a range of nodes in the list
+  - `nodeOrPtr` - a node or a pointer to a node
+  - `value` - a value
+  - `values` - an iterable that provides values
+  - `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+- **Complexity**
+  - _O_ - complexity of an operation
+  - _O(1)_ - constant time
+  - _O(n)_ - linear time proportional to the list size
+  - _O(k)_ - linear time proportional to the list/range argument size
 
 </details></p>
 
@@ -54,25 +54,25 @@ It is the minimal implementation of a pointer on top of [PtrBase](./DLL:-foundat
 <p><details>
 <summary><code>PtrBase</code> reference</summary>
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(list, node, ListClass)` | `this` | Create a new pointer to a node. | *O(1)* |
-| `list` | list | The list it belongs to. | *O(1)* |
-| `node` | node | The node it points to. | *O(1)* |
-| `nextNode` | node | The next node. | *O(1)* |
-| `prevNode` | node | The previous node. | *O(1)* |
-| `isPrevNodeValid()` | truthy/falsy | Checks if `prevNode` is valid. | *O(1)* |
-| `next()` | `this` | Move the pointer to the next node. | *O(1)* |
-| `prev()` | `this` | Move the pointer to the previous node. | *O(1)* |
+| Member                               | Return Value | Description                            |  _O_   |
+| ------------------------------------ | ------------ | -------------------------------------- | :----: |
+| `constructor(list, node, ListClass)` | `this`       | Create a new pointer to a node.        | _O(1)_ |
+| `list`                               | list         | The list it belongs to.                | _O(1)_ |
+| `node`                               | node         | The node it points to.                 | _O(1)_ |
+| `nextNode`                           | node         | The next node.                         | _O(1)_ |
+| `prevNode`                           | node         | The previous node.                     | _O(1)_ |
+| `isPrevNodeValid()`                  | truthy/falsy | Checks if `prevNode` is valid.         | _O(1)_ |
+| `next()`                             | `this`       | Move the pointer to the next node.     | _O(1)_ |
+| `prev()`                             | `this`       | Move the pointer to the previous node. | _O(1)_ |
 
 </details></p>
 
 It inherits all properties and methods from `PtrBase` and implements the following methods:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(list, node)` | `this` | Create a new pointer to a node. | *O(1)* |
-| `clone()` | `this` | Clone the pointer. | *O(1)* |
+| Member                    | Return Value | Description                     |  _O_   |
+| ------------------------- | ------------ | ------------------------------- | :----: |
+| `constructor(list, node)` | `this`       | Create a new pointer to a node. | _O(1)_ |
+| `clone()`                 | `this`       | Clone the pointer.              | _O(1)_ |
 
 ## Class `ExtList`
 
@@ -82,115 +82,115 @@ and inherits all their properties and methods.
 <p><details>
 <summary><code>ExtListBase</code> reference</summary>
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(head, options)` | `this` | Create a new listing optionally pointing to an external list. | *O(1)* |
-| `nextName` | string/symbol | The name of the next property. | *O(1)* |
-| `prevName` | string/symbol | The name of the previous property. | *O(1)* |
-| `head` | node | The external list it points to or `null` if the list is empty. | *O(1)* |
-| `isNodeLike(node)` | truthy/falsy | Checks if `node` is a node-like object. | *O(1)* |
-| `isCompatibleNames(options)` | truthy/falsy | Checks if `options` have the same link names. | *O(1)* |
-| `isCompatible(list)` | truthy/falsy | Checks if `list` is compatible with the list. | *O(1)* |
-| `isCompatiblePtr(ptr)` | truthy/falsy | Checks if `ptr` is compatible with the list. | *O(1)* |
-| `isCompatibleRange(range)` | truthy/falsy | Checks if `range` has the same link names. | *O(1)* |
-| `isEmpty` | truthy/falsy | Checks if the list is empty. | *O(1)* |
-| `isOne` | truthy/falsy | Checks if the list has only one node. | *O(1)* |
-| `isOneOrEmpty` | truthy/falsy | Checks if the list has only one node or empty. | *O(1)* |
-| `front` | node | The first node or `null` if the list is empty. | *O(1)* |
-| `back` | node | The last node or `null` if the list is empty. | *O(1)* |
-| `range` | range | The range of the list or `null` if the list is empty. | *O(1)* |
-| `getLength()` | number | The length of the list or `0` if the list is empty. | *O(n)* |
-| `adoptNode(nodeOrPtr)` | node | Adopt a node. | *O(1)* |
-| `adoptValue(value)` | node | Adopt a value. | *O(1)* |
-| `normalizeNode(nodeOrPtr)` | node | Normalize a node. | *O(1)* |
-| `normalizeRange(range)` | range | Normalize a range. | *O(1)* |
-| `attach(head)` | previous `head` | Attach the list to an external list. | *O(1)* |
-| `detach()` | previous `head` | Detach the list from the external list and make it empty. | *O(1)* |
-| `next()` | `this` | Move the pointer to the next node. | *O(1)* |
-| `prev()` | `this` | Move the pointer to the previous node. | *O(1)* |
+| Member                       | Return Value    | Description                                                    |  _O_   |
+| ---------------------------- | --------------- | -------------------------------------------------------------- | :----: |
+| `constructor(head, options)` | `this`          | Create a new listing optionally pointing to an external list.  | _O(1)_ |
+| `nextName`                   | string/symbol   | The name of the next property.                                 | _O(1)_ |
+| `prevName`                   | string/symbol   | The name of the previous property.                             | _O(1)_ |
+| `head`                       | node            | The external list it points to or `null` if the list is empty. | _O(1)_ |
+| `isNodeLike(node)`           | truthy/falsy    | Checks if `node` is a node-like object.                        | _O(1)_ |
+| `isCompatibleNames(options)` | truthy/falsy    | Checks if `options` have the same link names.                  | _O(1)_ |
+| `isCompatible(list)`         | truthy/falsy    | Checks if `list` is compatible with the list.                  | _O(1)_ |
+| `isCompatiblePtr(ptr)`       | truthy/falsy    | Checks if `ptr` is compatible with the list.                   | _O(1)_ |
+| `isCompatibleRange(range)`   | truthy/falsy    | Checks if `range` has the same link names.                     | _O(1)_ |
+| `isEmpty`                    | truthy/falsy    | Checks if the list is empty.                                   | _O(1)_ |
+| `isOne`                      | truthy/falsy    | Checks if the list has only one node.                          | _O(1)_ |
+| `isOneOrEmpty`               | truthy/falsy    | Checks if the list has only one node or empty.                 | _O(1)_ |
+| `front`                      | node            | The first node or `null` if the list is empty.                 | _O(1)_ |
+| `back`                       | node            | The last node or `null` if the list is empty.                  | _O(1)_ |
+| `range`                      | range           | The range of the list or `null` if the list is empty.          | _O(1)_ |
+| `getLength()`                | number          | The length of the list or `0` if the list is empty.            | _O(n)_ |
+| `adoptNode(nodeOrPtr)`       | node            | Adopt a node.                                                  | _O(1)_ |
+| `adoptValue(value)`          | node            | Adopt a value.                                                 | _O(1)_ |
+| `normalizeNode(nodeOrPtr)`   | node            | Normalize a node.                                              | _O(1)_ |
+| `normalizeRange(range)`      | range           | Normalize a range.                                             | _O(1)_ |
+| `attach(head)`               | previous `head` | Attach the list to an external list.                           | _O(1)_ |
+| `detach()`                   | previous `head` | Detach the list from the external list and make it empty.      | _O(1)_ |
+| `next()`                     | `this`          | Move the pointer to the next node.                             | _O(1)_ |
+| `prev()`                     | `this`          | Move the pointer to the previous node.                         | _O(1)_ |
 
 </details></p>
 
 Pointer-related:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `makePtr(node)` | ptr | Create a new pointer from the list's node. | *O(1)* |
-| `makePtrFromPrev(prev)` | ptr | Create a new pointer from its previous node. | *O(1)* |
+| Member                  | Return Value | Description                                  |  _O_   |
+| ----------------------- | ------------ | -------------------------------------------- | :----: |
+| `makePtr(node)`         | ptr          | Create a new pointer from the list's node.   | _O(1)_ |
+| `makePtrFromPrev(prev)` | ptr          | Create a new pointer from its previous node. | _O(1)_ |
 
 Remove nodes:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `removeCurrent()` | `this` or `null` | Remove the current node and move forward. | *O(1)* |
-| `removeNode(nodeOrPtr)` | `this` or `null` | Remove a node. | *O(1)* |
-| `removeBefore()` | `this` or `null` | An alias for `removeNodeBefore()`. | *O(1)* |
-| `removeNodeBefore()` | `this` or `null` | Remove a node before the current one. | *O(1)* |
-| `removeAfter()` | `this` or `null` | An alias for `removeNodeAfter()`. | *O(1)* |
-| `removeNodeAfter()` | `this` or `null` | Remove a node after the current one. | *O(1)* |
+| Member                  | Return Value     | Description                               |  _O_   |
+| ----------------------- | ---------------- | ----------------------------------------- | :----: |
+| `removeCurrent()`       | `this` or `null` | Remove the current node and move forward. | _O(1)_ |
+| `removeNode(nodeOrPtr)` | `this` or `null` | Remove a node.                            | _O(1)_ |
+| `removeBefore()`        | `this` or `null` | An alias for `removeNodeBefore()`.        | _O(1)_ |
+| `removeNodeBefore()`    | `this` or `null` | Remove a node before the current one.     | _O(1)_ |
+| `removeAfter()`         | `this` or `null` | An alias for `removeNodeAfter()`.         | _O(1)_ |
+| `removeNodeAfter()`     | `this` or `null` | Remove a node after the current one.      | _O(1)_ |
 
 Additions and insertions:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `addBefore(value)` | ptr | Add a new value node before the current node. | *O(1)* |
-| `addNodeBefore(node)` | ptr | Add a new node before the current node. | *O(1)* |
-| `add(value)` | ptr | An alias for `addAfter()`. | *O(1)* |
-| `addAfter(value)` | ptr | Add a new value node after the current node. | *O(1)* |
-| `addNodeAfter(node)` | ptr | Add a new node after the current node. | *O(1)* |
-| `insertBefore(list)` | ptr or `null` | Insert a list before the current node. | *O(1)* |
-| `insertAfter(list)` | ptr or `null` | Insert a list after the current node. | *O(1)* |
+| Member                | Return Value  | Description                                   |  _O_   |
+| --------------------- | ------------- | --------------------------------------------- | :----: |
+| `addBefore(value)`    | ptr           | Add a new value node before the current node. | _O(1)_ |
+| `addNodeBefore(node)` | ptr           | Add a new node before the current node.       | _O(1)_ |
+| `add(value)`          | ptr           | An alias for `addAfter()`.                    | _O(1)_ |
+| `addAfter(value)`     | ptr           | Add a new value node after the current node.  | _O(1)_ |
+| `addNodeAfter(node)`  | ptr           | Add a new node after the current node.        | _O(1)_ |
+| `insertBefore(list)`  | ptr or `null` | Insert a list before the current node.        | _O(1)_ |
+| `insertAfter(list)`   | ptr or `null` | Insert a list after the current node.         | _O(1)_ |
 
 Move a node:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `moveBefore(nodeOrPtr)` | ptr | Move a node before the current one. | *O(1)* |
-| `moveAfter(nodeOrPtr)` | ptr | Move a node after the current one. | *O(1)* |
+| Member                  | Return Value | Description                         |  _O_   |
+| ----------------------- | ------------ | ----------------------------------- | :----: |
+| `moveBefore(nodeOrPtr)` | ptr          | Move a node before the current one. | _O(1)_ |
+| `moveAfter(nodeOrPtr)`  | ptr          | Move a node after the current one.  | _O(1)_ |
 
 Clear, remove, extract:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `clear(drop = false)` | `this` | Clear the list. | *O(1)* |
-| `clear(drop = true)` | `this` | Clear the list and drop the nodes. | *O(n)* |
-| `removeRange(range, drop = false)` | `this` | Remove a range of nodes. | *O(1)* |
-| `removeRange(range, drop = true)` | `this` | Remove and isolate a range of nodes. | *O(k)* |
-| `extractRange(range)` | list | Extract a range of nodes. | *O(1)* |
-| `extractBy(condition)` | list | Extract nodes by a condition. | *O(n)* |
+| Member                             | Return Value | Description                          |  _O_   |
+| ---------------------------------- | ------------ | ------------------------------------ | :----: |
+| `clear(drop = false)`              | `this`       | Clear the list.                      | _O(1)_ |
+| `clear(drop = true)`               | `this`       | Clear the list and drop the nodes.   | _O(n)_ |
+| `removeRange(range, drop = false)` | `this`       | Remove a range of nodes.             | _O(1)_ |
+| `removeRange(range, drop = true)`  | `this`       | Remove and isolate a range of nodes. | _O(k)_ |
+| `extractRange(range)`              | list         | Extract a range of nodes.            | _O(1)_ |
+| `extractBy(condition)`             | list         | Extract nodes by a condition.        | _O(n)_ |
 
 Specialized in-place algorithms:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `reverse()` | `this` | Reverse the list. | *O(n)* |
-| `sort(lessFn)` | `this` | Sort the list. | *O(n * log(n))* |
+| Member         | Return Value | Description       |       _O_        |
+| -------------- | ------------ | ----------------- | :--------------: |
+| `reverse()`    | `this`       | Reverse the list. |      _O(n)_      |
+| `sort(lessFn)` | `this`       | Sort the list.    | _O(n _ log(n))\* |
 
 Iterators:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `[Symbol.iterator]()` | iterator | the default node iterator for the whole list | *O(1)* |
-| `getIterator(range)` | iterator | an alias of `getNodeIterator(range)` | *O(1)* |
-| `getNodeIterator(range)` | iterator | create a node iterator with an optional range | *O(1)* |
-| `getPtrIterator(range)` | iterator | create a pointer iterator with an optional range | *O(1)* |
-| `getReverseIterator(range)` | iterator | an alias of `getReverseNodeIterator(range)` | *O(1)* |
-| `getReverseNodeIterator(range)` | iterator | create a reverse node iterator with an optional range | *O(1)* |
-| `getReversePtrIterator(range)` | iterator | create a reverse pointer iterator with an optional range | *O(1)* |
+| Member                          | Return Value | Description                                              |  _O_   |
+| ------------------------------- | ------------ | -------------------------------------------------------- | :----: |
+| `[Symbol.iterator]()`           | iterator     | the default node iterator for the whole list             | _O(1)_ |
+| `getIterator(range)`            | iterator     | an alias of `getNodeIterator(range)`                     | _O(1)_ |
+| `getNodeIterator(range)`        | iterator     | create a node iterator with an optional range            | _O(1)_ |
+| `getPtrIterator(range)`         | iterator     | create a pointer iterator with an optional range         | _O(1)_ |
+| `getReverseIterator(range)`     | iterator     | an alias of `getReverseNodeIterator(range)`              | _O(1)_ |
+| `getReverseNodeIterator(range)` | iterator     | create a reverse node iterator with an optional range    | _O(1)_ |
+| `getReversePtrIterator(range)`  | iterator     | create a reverse pointer iterator with an optional range | _O(1)_ |
 
 Meta helpers:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `clone()` | list | clone the list | *O(1)* |
-| `make()` | list | create a compatible empty list | *O(1)* |
-| `makeFrom(values)` | list | create a compatible list from an iterable | *O(k)* |
+| Member             | Return Value | Description                               |  _O_   |
+| ------------------ | ------------ | ----------------------------------------- | :----: |
+| `clone()`          | list         | clone the list                            | _O(1)_ |
+| `make()`           | list         | create a compatible empty list            | _O(1)_ |
+| `makeFrom(values)` | list         | create a compatible list from an iterable | _O(k)_ |
 
 Static methods:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `ExtList.from(values, options)` | list | create a list from an iterable | *O(k)* |
+| Member                          | Return Value | Description                    |  _O_   |
+| ------------------------------- | ------------ | ------------------------------ | :----: |
+| `ExtList.from(values, options)` | list         | create a list from an iterable | _O(k)_ |
 
 ### Notes on properties and methods
 
@@ -243,18 +243,18 @@ import ExtValueList from 'list-toolkit/list/ext-value.js';
 Essentially, `ExtValueList` is a subclass of `ExtList` that provides niceties for value-based lists.
 On top of `ExtList`, `ExtValueList` provides/overrides the following:
 
-| Member | Return Value | Description | *O* |
-|------|-----------|-----|:-----:|
-| `adoptValue(value)` | node | create a node from a value | *O(1)* |
-| `[Symbol.iterator]()` | iterator | the default value iterator for the whole list | *O(1)* |
-| `getIterator(range)` | iterator | an alias of `getValueIterator(range)` | *O(1)* |
-| `getValueIterator(range)` | iterator | create a value iterator with an optional range | *O(1)* |
-| `getReverseIterator(range)` | iterator | an alias of `getReverseValueIterator(range)` | *O(1)* |
-| `getReverseValueIterator(range)` | iterator | create a reverse value iterator with an optional range | *O(1)* |
-| `clone()` | list | clone the list | *O(1)* |
-| `make()` | list | create a compatible empty list | *O(1)* |
-| `makeFrom(values)` | list | create a compatible list from an iterable | *O(k)* |
-| `ExtValueList.from(values, options)` | list | create a list from an iterable | *O(k)* |
+| Member                               | Return Value | Description                                            |  _O_   |
+| ------------------------------------ | ------------ | ------------------------------------------------------ | :----: |
+| `adoptValue(value)`                  | node         | create a node from a value                             | _O(1)_ |
+| `[Symbol.iterator]()`                | iterator     | the default value iterator for the whole list          | _O(1)_ |
+| `getIterator(range)`                 | iterator     | an alias of `getValueIterator(range)`                  | _O(1)_ |
+| `getValueIterator(range)`            | iterator     | create a value iterator with an optional range         | _O(1)_ |
+| `getReverseIterator(range)`          | iterator     | an alias of `getReverseValueIterator(range)`           | _O(1)_ |
+| `getReverseValueIterator(range)`     | iterator     | create a reverse value iterator with an optional range | _O(1)_ |
+| `clone()`                            | list         | clone the list                                         | _O(1)_ |
+| `make()`                             | list         | create a compatible empty list                         | _O(1)_ |
+| `makeFrom(values)`                   | list         | create a compatible list from an iterable              | _O(k)_ |
+| `ExtValueList.from(values, options)` | list         | create a list from an iterable                         | _O(k)_ |
 
 ## Notes on properties and methods
 

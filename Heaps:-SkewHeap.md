@@ -9,17 +9,17 @@ instead of maintaining rank information.
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `options` - an object with optional properties: `less` and `compare`:
-    * `less(a, b)` - a function prototyped as `a < b` (the default)
-    * `compare(a, b)` - a standard comparison function. If specified, it overrides `less`.
-  * `value` - the value to be stored in the heap
-* **Complexity**
-  * *O* - complexity of an operation
-  * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the heap size
-  * *O(log n)* - amortized logarithmic time
-  * *O(k)* - linear time proportional to the argument size
+- **API**
+  - `options` - an object with optional properties: `less` and `compare`:
+    - `less(a, b)` - a function prototyped as `a < b` (the default)
+    - `compare(a, b)` - a standard comparison function. If specified, it overrides `less`.
+  - `value` - the value to be stored in the heap
+- **Complexity**
+  - _O_ - complexity of an operation
+  - _O(1)_ - constant time
+  - _O(n)_ - linear time proportional to the heap size
+  - _O(log n)_ - amortized logarithmic time
+  - _O(k)_ - linear time proportional to the argument size
 
 </details></p>
 
@@ -37,41 +37,41 @@ const heap = new SkewHeap();
 
 `SkewHeapNode` is used internally to represent nodes in the skew heap. It defines the following properties:
 
-* `value` &mdash; the value of the node
-* `left` &mdash; the left child
-* `right` &mdash; the right child
+- `value` &mdash; the value of the node
+- `left` &mdash; the left child
+- `right` &mdash; the right child
 
 And the following methods:
 
-* `clear()` &mdash; reset children to `null`
-* `clone()` &mdash; recursively clone the subtree
+- `clear()` &mdash; reset children to `null`
+- `clone()` &mdash; recursively clone the subtree
 
 ## Class `SkewHeap`
 
 This class provides the following methods:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(options = null, ...args)` | `this` | create a new heap |  |
-| `length` | number | the heap's size | *O(1)* |
-| `isEmpty` | truthy/falsy | checks if the heap is empty | *O(1)* |
-| `top` | any | the heap's top element | *O(1)* |
-| `peek()` | any | the heap's top element | *O(1)* |
-| `pop()` | any | remove and return the heap's top element | *O(log n)* |
-| `push(value)` | `this` | add an element to the heap | *O(log n)* |
-| `pushPop(value)` | any | add an element and remove and return the top element | *O(log n)* |
-| `replaceTop(value)` | any | return the top element and add a new element | *O(log n)* |
-| `clear()` | `this` | remove all elements | *O(1)* |
-| `merge(...args)` | `this` | merge other skew heaps into this heap | *O(k log k)* |
-| `clone()` | `SkewHeap` | create a deep copy of the heap | *O(n)* |
+| Member                                 | Return type  | Description                                          |     _O_      |
+| -------------------------------------- | ------------ | ---------------------------------------------------- | :----------: |
+| `constructor(options = null, ...args)` | `this`       | create a new heap                                    |              |
+| `length`                               | number       | the heap's size                                      |    _O(1)_    |
+| `isEmpty`                              | truthy/falsy | checks if the heap is empty                          |    _O(1)_    |
+| `top`                                  | any          | the heap's top element                               |    _O(1)_    |
+| `peek()`                               | any          | the heap's top element                               |    _O(1)_    |
+| `pop()`                                | any          | remove and return the heap's top element             |  _O(log n)_  |
+| `push(value)`                          | `this`       | add an element to the heap                           |  _O(log n)_  |
+| `pushPop(value)`                       | any          | add an element and remove and return the top element |  _O(log n)_  |
+| `replaceTop(value)`                    | any          | return the top element and add a new element         |  _O(log n)_  |
+| `clear()`                              | `this`       | remove all elements                                  |    _O(1)_    |
+| `merge(...args)`                       | `this`       | merge other skew heaps into this heap                | _O(k log k)_ |
+| `clone()`                              | `SkewHeap`   | create a deep copy of the heap                       |    _O(n)_    |
 
 ### Notes on properties and methods
 
 An `options` object can be passed to the constructor. Its `less` and `compare` properties
 are optional. The defaults are:
 
-* `less = (a, b) => a < b`
-* `compare = null`
+- `less = (a, b) => a < b`
+- `compare = null`
 
 If `compare` is specified, it is used to derive `less`, overwriting its value.
 
@@ -84,9 +84,9 @@ than calling `push()` and `pop()` separately.
 
 ### Static methods
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `SkewHeap.from(array, options)` | `SkewHeap` | create a heap from an iterable | *O(k log k)* |
+| Member                          | Return type | Description                    |     _O_      |
+| ------------------------------- | ----------- | ------------------------------ | :----------: |
+| `SkewHeap.from(array, options)` | `SkewHeap`  | create a heap from an iterable | _O(k log k)_ |
 
 ## Exports
 

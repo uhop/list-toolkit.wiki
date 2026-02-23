@@ -1,17 +1,17 @@
 # The current version: 2.x
 
-* 2.2.6 *Updated dev dependencies.*
-* 2.2.5 *Updated dev dependencies.*
-* 2.2.4 *Updated dev dependencies.*
-* 2.2.3 *Updated dev dependencies.*
-* 2.2.2 *Updated dev dependencies.*
-* 2.2.1 *Technical release: updated deps, added more tests.*
-* 2.2.0 *Added leftist and skew heaps.*
-* 2.1.1 *Allowed functions to be used as nodes. Updated deps.*
-* 2.1.0 *Added splay tree. Updated deps.*
-* 2.0.0 *New major release.*
+- 2.2.6 _Updated dev dependencies._
+- 2.2.5 _Updated dev dependencies._
+- 2.2.4 _Updated dev dependencies._
+- 2.2.3 _Updated dev dependencies._
+- 2.2.2 _Updated dev dependencies._
+- 2.2.1 _Technical release: updated deps, added more tests._
+- 2.2.0 _Added leftist and skew heaps._
+- 2.1.1 _Allowed functions to be used as nodes. Updated deps._
+- 2.1.0 _Added splay tree. Updated deps._
+- 2.0.0 _New major release._
 
 # The previous releases
 
-* 1.0.1 *Fixed exports. Added more methods to `MinHeap`.*
-* 1.0.0 *Initial release.*
+- 1.0.1 _Fixed exports. Added more methods to `MinHeap`._
+- 1.0.0 _Initial release._

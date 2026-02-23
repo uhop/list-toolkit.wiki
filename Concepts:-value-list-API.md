@@ -8,50 +8,50 @@ special nodes as objects that keep our values.
 
 Here are lists and their "value" counterparts:
 
-| List | Value list |
-|------|------------|
-| `List` | `ValueList` |
-| `SList` | `ValueSList` |
-| `ExtList` | `ExtValueList` |
+| List       | Value list      |
+| ---------- | --------------- |
+| `List`     | `ValueList`     |
+| `SList`    | `ValueSList`    |
+| `ExtList`  | `ExtValueList`  |
 | `ExtSList` | `ExtValueSList` |
 
 They all use `ValueNode` as their nodes. It stores the value in its `value` property.
 
 The regular value lists use the following special methods:
 
-| Method | Description | Complexity | `ValueList` | `ValueSList` |
-|--------|-------------|:----------:|:-----------:|:------------:|
-| `pushFront(value)` | add a new node at the beginning | *O(1)* | ✔ | ✔ |
-| `pushBack(value)` | add a new node at the end | *O(1)* | ✔ | |
-| `popFront()` | remove and return the value of first node | *O(1)* | ✔ | ✔ |
-| `popBack()` | remove and return the value of last node | *O(1)* | ✔ | |
+| Method             | Description                               | Complexity | `ValueList` | `ValueSList` |
+| ------------------ | ----------------------------------------- | :--------: | :---------: | :----------: |
+| `pushFront(value)` | add a new node at the beginning           |   _O(1)_   |      ✔      |      ✔       |
+| `pushBack(value)`  | add a new node at the end                 |   _O(1)_   |      ✔      |              |
+| `popFront()`       | remove and return the value of first node |   _O(1)_   |      ✔      |      ✔       |
+| `popBack()`        | remove and return the value of last node  |   _O(1)_   |      ✔      |              |
 
 The external lists use the following special methods:
 
-| Method | Description | Complexity | `ExtValueList` | `ExtValueSList` |
-|--------|-------------|:----------:|:--------------:|:---------------:|
-| `addBack(value)` | add a new node before the current head | *O(1)* | ✔ | |
-| `addAfter(value)` | add a new node after the current head | *O(1)* | ✔ | ✔ |
+| Method            | Description                            | Complexity | `ExtValueList` | `ExtValueSList` |
+| ----------------- | -------------------------------------- | :--------: | :------------: | :-------------: |
+| `addBack(value)`  | add a new node before the current head |   _O(1)_   |       ✔        |                 |
+| `addAfter(value)` | add a new node after the current head  |   _O(1)_   |       ✔        |        ✔        |
 
 Value lists provide the following methods:
 
-| Method | Description | Complexity |
-|--------|-------------|:----------:|
-| `adoptValue(value)` | adopt a value by creating a value node | *O(1)* |
-| `[Symbol.iterator]()` | create a value iterator | *O(1)* |
-| `getValueIterator()` | create a value iterator | *O(1)* |
-| `getReverseValueIterator()` | create a reversed value iterator | *O(1)* |
+| Method                      | Description                            | Complexity |
+| --------------------------- | -------------------------------------- | :--------: |
+| `adoptValue(value)`         | adopt a value by creating a value node |   _O(1)_   |
+| `[Symbol.iterator]()`       | create a value iterator                |   _O(1)_   |
+| `getValueIterator()`        | create a value iterator                |   _O(1)_   |
+| `getReverseValueIterator()` | create a reversed value iterator       |   _O(1)_   |
 
 `ValueSList` and `ExtValueSList` don't support `getReverseValueIterator()`.
 
 Short methods names are aliased to the corresponding value methods:
 
-| Method | Alias |
-|--------|-------|
-| `push(value)` | `pushBack(value)` |
-| `pop()` | `popFront()` |
-| `add(value)` | `addAfter(value)` |
-| `getIterator()` | `getValueIterator()` |
+| Method                 | Alias                       |
+| ---------------------- | --------------------------- |
+| `push(value)`          | `pushBack(value)`           |
+| `pop()`                | `popFront()`                |
+| `add(value)`           | `addAfter(value)`           |
+| `getIterator()`        | `getValueIterator()`        |
 | `getReverseIterator()` | `getReverseValueIterator()` |
 
 # Adopting a value
@@ -67,14 +67,14 @@ as a node with `adoptNode(node)`.
 For convenience, all lists provide value methods but in node-based lists they are aliased to
 the corresponding node methods:
 
-| Method | Alias |
-|--------|-------|
-| `pushFront(value)` | `pushFrontNode(node)` |
-| `pushBack(value)` | `pushBackNode(node)` |
-| `popFront()` | `popFrontNode()` |
-| `popBack()` | `popBackNode()` |
-| `addBefore(value)` | `addNodeBefore(node)` |
-| `addAfter(value)` | `addNodeAfter(node)` |
-| `adoptValue(value)` | `adoptNode(node)` |
-| `getValueIterator()` | `getNodeIterator()` |
+| Method                      | Alias                      |
+| --------------------------- | -------------------------- |
+| `pushFront(value)`          | `pushFrontNode(node)`      |
+| `pushBack(value)`           | `pushBackNode(node)`       |
+| `popFront()`                | `popFrontNode()`           |
+| `popBack()`                 | `popBackNode()`            |
+| `addBefore(value)`          | `addNodeBefore(node)`      |
+| `addAfter(value)`           | `addNodeAfter(node)`       |
+| `adoptValue(value)`         | `adoptNode(node)`          |
+| `getValueIterator()`        | `getNodeIterator()`        |
 | `getReverseValueIterator()` | `getReverseNodeIterator()` |

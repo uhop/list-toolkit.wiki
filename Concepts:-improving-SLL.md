@@ -9,7 +9,7 @@ flowchart LR
   head --> a --> b --> c --> d --> null
 ```
 
-It takes *O(n)* time to traverse the list and calculate the length of the list.
+It takes _O(n)_ time to traverse the list and calculate the length of the list.
 Saving the list's length in a variable solves this problem, but introduces a new one:
 a linear time traversal when we remove a section of a list or add it to a list.
 More on that later.
@@ -28,9 +28,9 @@ flowchart LR
   head --> x --> a --> b --> c --> d --> null
 ```
 
-This is *O(1)* time.
+This is _O(1)_ time.
 
-Removing a node from the front is *O(1)* time too:
+Removing a node from the front is _O(1)_ time too:
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ flowchart LR
 
 # Operations on the back of the list
 
-Adding to the end of the list will take *O(n)* time to find the last node and *O(1)* time
+Adding to the end of the list will take _O(n)_ time to find the last node and _O(1)_ time
 to add the new node:
 
 ```mermaid
@@ -70,7 +70,7 @@ flowchart LR
   last --> d
 ```
 
-Now adding a new node to the back will take *O(1)* time &mdash; the same as to the front:
+Now adding a new node to the back will take _O(1)_ time &mdash; the same as to the front:
 
 ```mermaid
 flowchart LR
@@ -115,8 +115,8 @@ flowchart LR
 
 While doing that we can efficiently maintain the `last` pointer:
 
-* if `p === last`, the new node becomes the last
-* otherwise `last` is unchanged
+- if `p === last`, the new node becomes the last
+- otherwise `last` is unchanged
 
 Or we can remove the next node after the pointer `p`:
 
@@ -133,8 +133,8 @@ flowchart LR
 
 While doing that we can efficiently maintain the `last` pointer:
 
-* if `p.next === last`, `last` becomes `p`
-* otherwise `last` is unchanged
+- if `p.next === last`, `last` becomes `p`
+- otherwise `last` is unchanged
 
 Given all that we can manipulate a node if we know its previous node. With that we can remove the node,
 add a new node before it, and add a new node after it.
@@ -158,7 +158,7 @@ flowchart LR
   to --> c
 ```
 
-Extracting them will take *O(1)* time:
+Extracting them will take _O(1)_ time:
 
 ```mermaid
 flowchart LR
@@ -250,14 +250,14 @@ const pop = prev => {
   node.next = node;
 
   return {extracted: {prevFrom: node, to: node}, rest: next === node ? null : next};
-}
+};
 ```
 
-This function extracts the node and returns the rest of the list. It takes *O(1)* time.
+This function extracts the node and returns the rest of the list. It takes _O(1)_ time.
 
 ## `extract()`
 
-This operation is generalization of `pop()` above. It takes *O(1)* time:
+This operation is generalization of `pop()` above. It takes _O(1)_ time:
 
 ```js
 const extract = ({prevFrom, to = prevFrom.next}) => {
@@ -294,7 +294,7 @@ export const splice = (target, {prevFrom, to = prevFrom.next}) => {
 
 This function removes a range of nodes from its list and adds it after the target node.
 The range is defined by a previous node of the first node and the last node (inclusive).
-It takes *O(1)* time.
+It takes _O(1)_ time.
 
 ## Traversal
 
@@ -319,7 +319,7 @@ for (let node = list.next; node !== list; node = node.next) {
 An inclusive range (from `fromNode` to `toNode`):
 
 ```js
-for (let node = fromNode;; node = node.next) {
+for (let node = fromNode; ; node = node.next) {
   // do something with the node
   if (node === toNode) break;
 }
@@ -327,13 +327,13 @@ for (let node = fromNode;; node = node.next) {
 
 ## Complexity considerations
 
-Note that if our list maintains a number of elements, `splice()` immediately becomes *O(k)*
+Note that if our list maintains a number of elements, `splice()` immediately becomes _O(k)_
 because we have to go and count all nodes in the range in order to update the list's count.
 Obviously, we don't want to do it in the off-chance that the list's size is required.
 
 In fact, we rarely need to know the size, especially when we can trivially check the list
-for emptiness in *O(1)* time.
+for emptiness in _O(1)_ time.
 
 The same goes for another "popular feature" of some list implementations: keeping a reference
 to the list in the node. While it can be useful, it requires updating the list reference for
-every node while splicing, which makes it immediately become *O(k)*.
+every node while splicing, which makes it immediately become _O(k)_.

@@ -10,21 +10,21 @@ which is described at the end of this document.
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `capacity` - the capacity of the cache.
-  * `node` - a node object in the list
-  * `key` - a key
-  * `value` - a value
-  * `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
-  * `object` - an object to be decorated
-  * `prop` - a property of `object`, either a string or a symbol.
-  * `fn` - a function
-  * `cache` - a cache object
-* **Complexity**
-  * *O* - complexity of an operation
-  * *O(1)* - constant time
-  * *O(n)* - linear time proportional to the cache size
-  * *O(k)* - linear time proportional to the argument size
+- **API**
+  - `capacity` - the capacity of the cache.
+  - `node` - a node object in the list
+  - `key` - a key
+  - `value` - a value
+  - `iterator` - an [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator) instance or an object with an iterator/iterable protocol
+  - `object` - an object to be decorated
+  - `prop` - a property of `object`, either a string or a symbol.
+  - `fn` - a function
+  - `cache` - a cache object
+- **Complexity**
+  - _O_ - complexity of an operation
+  - _O(1)_ - constant time
+  - _O(n)_ - linear time proportional to the cache size
+  - _O(k)_ - linear time proportional to the argument size
 
 </details></p>
 
@@ -48,7 +48,7 @@ class ComplexCalculations {
     if (n <= 1) return 1;
     return ComplexCalculations.fibonacci(n - 1) + ComplexCalculations.fibonacci(n - 2);
   }
-};
+}
 
 cacheDecorator(ComplexCalculations, 'factorial', new Cache(100));
 cacheDecorator(ComplexCalculations, 'fibonacci');
@@ -68,23 +68,23 @@ const cache = new CacheLRU(100);
 
 This class is used as a foundational class for other caches. It provides the following methods:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `constructor(capacity = 10)` | `this` | create a new cache | *O(1)* |
-| `capacity` | `number` | capacity of the cache | *O(1)* |
-| `isEmpty` | `boolean` | true if the cache is empty | *O(1)* |
-| `size` | `number` | number of elements in the cache | *O(1)* |
-| `has(key)` | `boolean` | true if the cache contains an element with the specified key | *O(1)* |
-| `find(key)` | node or `undefined`| a `ValueNode` of the element with the specified key | *O(1)* |
-| `get(key)` | node or `undefined` | alias for `find(key)` | *O(1)* |
-| `remove(key)` | `this` | remove an element with the specified key | *O(1)* |
-| `delete(key)` | `this` | alias for `remove(key)` | *O(1)* |
-| `register(key, value)` | `this` | register a value with the specified key | *O(1)* |
-| `add(key, value)` | `this` | alias for `register(key, value)` | *O(1)* |
-| `set(key, value)` | `this` | alias for `register(key, value)` | *O(1)* |
-| `clear()` | `this` | clear the cache | *O(1)* |
-| `[Symbol.iterator]()` | iterator | an iterator over the cached values | *O(1)* |
-| `getReverseIterator()` | iterator | an iterator over the cached values in reverse order | *O(1)* |
+| Member                       | Return type         | Description                                                  |  _O_   |
+| ---------------------------- | ------------------- | ------------------------------------------------------------ | :----: |
+| `constructor(capacity = 10)` | `this`              | create a new cache                                           | _O(1)_ |
+| `capacity`                   | `number`            | capacity of the cache                                        | _O(1)_ |
+| `isEmpty`                    | `boolean`           | true if the cache is empty                                   | _O(1)_ |
+| `size`                       | `number`            | number of elements in the cache                              | _O(1)_ |
+| `has(key)`                   | `boolean`           | true if the cache contains an element with the specified key | _O(1)_ |
+| `find(key)`                  | node or `undefined` | a `ValueNode` of the element with the specified key          | _O(1)_ |
+| `get(key)`                   | node or `undefined` | alias for `find(key)`                                        | _O(1)_ |
+| `remove(key)`                | `this`              | remove an element with the specified key                     | _O(1)_ |
+| `delete(key)`                | `this`              | alias for `remove(key)`                                      | _O(1)_ |
+| `register(key, value)`       | `this`              | register a value with the specified key                      | _O(1)_ |
+| `add(key, value)`            | `this`              | alias for `register(key, value)`                             | _O(1)_ |
+| `set(key, value)`            | `this`              | alias for `register(key, value)`                             | _O(1)_ |
+| `clear()`                    | `this`              | clear the cache                                              | _O(1)_ |
+| `[Symbol.iterator]()`        | iterator            | an iterator over the cached values                           | _O(1)_ |
+| `getReverseIterator()`       | iterator            | an iterator over the cached values in reverse order          | _O(1)_ |
 
 ### Notes on properties and methods
 
@@ -153,9 +153,9 @@ The reverse iterator goes in the opposite order.
 
 To help with counters it exposes the following methods:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `resetCounters(initialValue = 1)` | `this` | reset counters | *O(n)* |
+| Member                            | Return type | Description    |  _O_   |
+| --------------------------------- | ----------- | -------------- | :----: |
+| `resetCounters(initialValue = 1)` | `this`      | reset counters | _O(n)_ |
 
 `resetCounters()` resets the counters to the specified value. The default value is 1.
 It is useful to manage long running caches to avoid counter overflows without clearing caches.
@@ -184,9 +184,9 @@ The reverse iterator goes in the opposite order.
 
 To help with counters it exposes the following methods:
 
-| Member | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `resetIds()` | `this` | regenerate ids | *O(n)* |
+| Member       | Return type | Description    |  _O_   |
+| ------------ | ----------- | -------------- | :----: |
+| `resetIds()` | `this`      | regenerate ids | _O(n)_ |
 
 `resetIds()` resets the ids. It is useful to manage long running caches to avoid id overflows
 without clearing caches.
@@ -196,29 +196,23 @@ without clearing caches.
 This module provides the helpers to decorate functions, methods, and getters with a cache:
 
 ```js
-import decorator,
-  {
-    decorateFn,
-    decorateMethod,
-    decorate,
-    getCache
-  } from 'list-toolkit/cache/decorator.js';
+import decorator, {decorateFn, decorateMethod, decorate, getCache} from 'list-toolkit/cache/decorator.js';
 ```
 
 The module exports the following functions:
 
-| Function | Return type | Description | *O* |
-|------|-----------|-----|:-----:|
-| `decorateFn(fn, cache)` | function | decorate a function | *O(1)* |
-| `decorateMethod(object, prop, cache)` | function | decorate a method | *O(1)* |
-| `decorate(object, prop, cache)` | function | decorate a property | *O(1)* |
-| `getCache(object, prop)` | cache or `undefined` | get the cache of a property | *O(1)* |
+| Function                              | Return type          | Description                 |  _O_   |
+| ------------------------------------- | -------------------- | --------------------------- | :----: |
+| `decorateFn(fn, cache)`               | function             | decorate a function         | _O(1)_ |
+| `decorateMethod(object, prop, cache)` | function             | decorate a method           | _O(1)_ |
+| `decorate(object, prop, cache)`       | function             | decorate a property         | _O(1)_ |
+| `getCache(object, prop)`              | cache or `undefined` | get the cache of a property | _O(1)_ |
 
 All `decorateXXX()` functions return a wrapped function that caches the result of the original.
 The wrapped function has two additional properties:
 
-* `fn` - the original function
-* `cache` - the cache object
+- `fn` - the original function
+- `cache` - the cache object
 
 `decorateFn()` is used to wrap stand alone functions. Its returned value should be used instead.
 

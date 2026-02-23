@@ -8,15 +8,15 @@ These pointers are essentially an API build around a node. A pointer can be cons
 
 # Minimally supported API
 
-| Method | Description | Complexity | List | SList |
-|--------|-------------|:----------:|:----:|:-----:|
-| `list` | return the list it points to | *O(1)* | ✔ | ✔ |
-| `node` | return the node it points to | *O(1)* | ✔ | ✔ |
-| `nextNode` | return the next node | *O(1)* | ✔ | ✔ |
-| `prevNode` | return the previous node | *O(1)* | ✔ | ✔ |
-| `isPrevNodeValid()` | return a boolean value indicating whether the previous node is available | *O(1)* | ✔ | ✔ |
-| `next()` | move the pointer to the next node | *O(1)* | ✔ | ✔ |
-| `prev()` | move the pointer to the previous node | *O(1)* | ✔ | ✔ |
+| Method              | Description                                                              | Complexity | List | SList |
+| ------------------- | ------------------------------------------------------------------------ | :--------: | :--: | :---: |
+| `list`              | return the list it points to                                             |   _O(1)_   |  ✔   |   ✔   |
+| `node`              | return the node it points to                                             |   _O(1)_   |  ✔   |   ✔   |
+| `nextNode`          | return the next node                                                     |   _O(1)_   |  ✔   |   ✔   |
+| `prevNode`          | return the previous node                                                 |   _O(1)_   |  ✔   |   ✔   |
+| `isPrevNodeValid()` | return a boolean value indicating whether the previous node is available |   _O(1)_   |  ✔   |   ✔   |
+| `next()`            | move the pointer to the next node                                        |   _O(1)_   |  ✔   |   ✔   |
+| `prev()`            | move the pointer to the previous node                                    |   _O(1)_   |  ✔   |   ✔   |
 
 This API is supported by all pointers that belong to: `List`, `SList`, `ExtList`, `ExtSList` and
 their value-based variants.
@@ -52,16 +52,16 @@ If the previous node is invalid we cannot move backwards, insert nodes before th
 
 The full API is supported by pointers of `List`, `SList` and their value-based variants:
 
-| Method | Description | Complexity | List | SList |
-|--------|-------------|:----------:|:----:|:-----:|
-| `isHead` | return a boolean value indicating whether the pointer points to the head | *O(1)* | ✔ | ✔ |
-| `clone()` | return a copy of the pointer | *O(1)* | ✔ | ✔ |
-| `removeCurrent()` | remove the node the pointer points to | *O(1)* | ✔ | ✔ |
-| `addBefore(value)` | insert a value/node before the current one | *O(1)* | ✔ | ✔ |
-| `addAfter(value)` | insert a value/node after the current one | *O(1)* | ✔ | ✔ |
-| `addNodeBefore(node)` | insert a node before the current one | *O(1)* | ✔ | ✔ |
-| `addNodeAfter(node)` | insert a node after the current one | *O(1)* | ✔ | ✔ |
-| `insertBefore(list)` | insert a compatible list before the current node | *O(1)* | ✔ | ✔ |
-| `insertAfter(list)` | insert a compatible list after the current node | *O(1)* | ✔ | ✔ |
+| Method                | Description                                                              | Complexity | List | SList |
+| --------------------- | ------------------------------------------------------------------------ | :--------: | :--: | :---: |
+| `isHead`              | return a boolean value indicating whether the pointer points to the head |   _O(1)_   |  ✔   |   ✔   |
+| `clone()`             | return a copy of the pointer                                             |   _O(1)_   |  ✔   |   ✔   |
+| `removeCurrent()`     | remove the node the pointer points to                                    |   _O(1)_   |  ✔   |   ✔   |
+| `addBefore(value)`    | insert a value/node before the current one                               |   _O(1)_   |  ✔   |   ✔   |
+| `addAfter(value)`     | insert a value/node after the current one                                |   _O(1)_   |  ✔   |   ✔   |
+| `addNodeBefore(node)` | insert a node before the current one                                     |   _O(1)_   |  ✔   |   ✔   |
+| `addNodeAfter(node)`  | insert a node after the current one                                      |   _O(1)_   |  ✔   |   ✔   |
+| `insertBefore(list)`  | insert a compatible list before the current node                         |   _O(1)_   |  ✔   |   ✔   |
+| `insertAfter(list)`   | insert a compatible list after the current node                          |   _O(1)_   |  ✔   |   ✔   |
 
 Pointers of external lists do not support this part of the API.

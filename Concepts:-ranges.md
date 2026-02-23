@@ -7,9 +7,9 @@ to extract or to remove nodes.
 
 A range is defined as a simple "naked" object with the following properties:
 
-* `from`: the first node in the range
-* `to`: the last node in the range
-* `list`: the list that owns the range (optional)
+- `from`: the first node in the range
+- `to`: the last node in the range
+- `list`: the list that owns the range (optional)
 
 Ranges are inclusive: `from` and `to` are included in the range. The direction of a range
 is from `from` to `to` using the `nextName` property defined by a list.
