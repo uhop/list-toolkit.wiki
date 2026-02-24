@@ -1,5 +1,6 @@
 # The current version: 2.x
 
+- 2.3.0 _Added TypeScript declarations for all modules. Added JSDoc. Removed CJS build. Bugfixes. Added missing methods._
 - 2.2.6 _Updated dev dependencies._
 - 2.2.5 _Updated dev dependencies._
 - 2.2.4 _Updated dev dependencies._
