@@ -68,23 +68,23 @@ const cache = new CacheLRU(100);
 
 This class is used as a foundational class for other caches. It provides the following methods:
 
-| Member                       | Return type         | Description                                                  |  _O_   |
-| ---------------------------- | ------------------- | ------------------------------------------------------------ | :----: |
-| `constructor(capacity = 10)` | `this`              | create a new cache                                           | _O(1)_ |
-| `capacity`                   | `number`            | capacity of the cache                                        | _O(1)_ |
-| `isEmpty`                    | `boolean`           | true if the cache is empty                                   | _O(1)_ |
-| `size`                       | `number`            | number of elements in the cache                              | _O(1)_ |
-| `has(key)`                   | `boolean`           | true if the cache contains an element with the specified key | _O(1)_ |
-| `find(key)`                  | value or `undefined` | look up a value by key (marks as recently used)             | _O(1)_ |
-| `get(key)`                   | value or `undefined` | alias for `find(key)`                                       | _O(1)_ |
-| `remove(key)`                | `this`              | remove an element with the specified key                     | _O(1)_ |
-| `delete(key)`                | `this`              | alias for `remove(key)`                                      | _O(1)_ |
-| `register(key, value)`       | `this`              | register a value with the specified key                      | _O(1)_ |
-| `add(key, value)`            | `this`              | alias for `register(key, value)`                             | _O(1)_ |
-| `set(key, value)`            | `this`              | alias for `register(key, value)`                             | _O(1)_ |
-| `clear()`                    | `this`              | clear the cache                                              | _O(1)_ |
-| `[Symbol.iterator]()`        | iterator            | an iterator over the cached values                           | _O(1)_ |
-| `getReverseIterator()`       | iterator            | an iterator over the cached values in reverse order          | _O(1)_ |
+| Member                       | Return type          | Description                                                  |  _O_   |
+| ---------------------------- | -------------------- | ------------------------------------------------------------ | :----: |
+| `constructor(capacity = 10)` | `this`               | create a new cache                                           | _O(1)_ |
+| `capacity`                   | `number`             | capacity of the cache                                        | _O(1)_ |
+| `isEmpty`                    | `boolean`            | true if the cache is empty                                   | _O(1)_ |
+| `size`                       | `number`             | number of elements in the cache                              | _O(1)_ |
+| `has(key)`                   | `boolean`            | true if the cache contains an element with the specified key | _O(1)_ |
+| `find(key)`                  | value or `undefined` | look up a value by key (marks as recently used)              | _O(1)_ |
+| `get(key)`                   | value or `undefined` | alias for `find(key)`                                        | _O(1)_ |
+| `remove(key)`                | `this`               | remove an element with the specified key                     | _O(1)_ |
+| `delete(key)`                | `this`               | alias for `remove(key)`                                      | _O(1)_ |
+| `register(key, value)`       | `this`               | register a value with the specified key                      | _O(1)_ |
+| `add(key, value)`            | `this`               | alias for `register(key, value)`                             | _O(1)_ |
+| `set(key, value)`            | `this`               | alias for `register(key, value)`                             | _O(1)_ |
+| `clear()`                    | `this`               | clear the cache                                              | _O(1)_ |
+| `[Symbol.iterator]()`        | iterator             | an iterator over the cached values                           | _O(1)_ |
+| `getReverseIterator()`       | iterator             | an iterator over the cached values in reverse order          | _O(1)_ |
 
 ### Notes on properties and methods
 
