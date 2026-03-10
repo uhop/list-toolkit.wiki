@@ -123,6 +123,9 @@ List-backed adapters:
   - [stack.js](./Stack#stackjs) &mdash; the main user-facing module for stacks.
 - Trees:
   - [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
+- Utilities:
+  - [list-utils.js](./Utilities:-lists#list-utilsjs) &mdash; list utility functions.
+  - [nt-utils.js](./Utilities:-NT-lists#nt-utilsjs) &mdash; null-terminated list utilities.
 
 </details>
 
