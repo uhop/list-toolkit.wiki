@@ -1,7 +1,4 @@
-This module provides utilities to inspect `null`-terminated (NT) lists and convert them
-to circular lists compatible with this toolkit and back.
-
-Utilities will work with doubly linked lists (DLL) and singly linked lists (SLL).
+Utilities for inspecting null-terminated (NT) lists and converting between NT and circular formats. Works with both DLL and SLL.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -22,13 +19,13 @@ Utilities will work with doubly linked lists (DLL) and singly linked lists (SLL)
 
 # [nt-utils.js](https://github.com/uhop/list-toolkit/blob/master/src/nt-utils.js)
 
-This module is a collection of functions that work with `null`-terminated (NT) lists.
+Functions for null-terminated lists.
 
 ```js
 import {makeSListFromNTList} from 'list-toolkit/nt-utils.js';
 ```
 
-The following functions are exported:
+Exported functions:
 
 | Function                                 | Return Value | Description                                      |  _O_   |
 | ---------------------------------------- | ------------ | ------------------------------------------------ | :----: |
@@ -42,40 +39,14 @@ The following functions are exported:
 | `makeNTListFromSListFast(head, options)` | list         | Convert the SLL list to a NT singly linked list. | _O(1)_ |
 | `makeNTListFromSList(head, options)`     | list         | Convert the SLL list to a NT singly linked list. | _O(n)_ |
 
-`isNTList()` returns `true` if the list is terminated with `null`, if we follow the "next" links.
-If traversing the list the function comes back to the original head, which is normal for circular lists,
-it returns `false`. It can be used with doubly and singly linked NT lists.
+`isNTList()` returns `true` if following next links reaches `null`; returns `false` if the traversal loops back (circular list). Works with DLL and SLL.
 
-`getNTListTail()` follows the "next" links and returns the last node in the NT list.
-It can be used with doubly and singly linked NT lists.
+`getNTListTail()` follows next links to the last node. `getNTListHead()` follows prev links to the first node (DLL only). `getNTListLength()` counts nodes.
 
-`getNTListHead()` follows the "prev" links and returns the first node in the doubly linked NT list.
-The idea of the function is that we have some middle node in the NT list and want to find
-the first node in the list it belongs to.
+All `makeXXX()` functions modify nodes in place and return `{head, tail}`.
 
-`getNTListLength()` returns the length of the NT list in number of nodes.
-It can be used with doubly and singly linked NT lists.
+`makeXXXFromNTList()` functions produce headless circular lists usable by [ExtList](./DLL:-external-lists#class-extlist) / [ExtSList](./SLL:-external-lists#class-extslist), or convertible to hosted lists via `List.fromExtList()` / `SList.fromExtList()`.
 
-All `makeXXX()` functions do not copy nodes, but modify them in place. They return an object
-with this shape: `{head, tail}`.
+`makeNTListFromXXX()` functions convert headless circular lists to NT lists. They do not detach nodes from hosted lists — use `releaseNTList()` for that.
 
-All `makeXXXFromNTList()` functions create so called external headless lists
-(see [Hosted lists vs. headless lists](./Backgrounder#hosted-lists-vs-headless-lists)
-in the [Backgrounder](./Backgrounder)). Such lists can be used directly by
-[ExtList](./DLL:-external-lists#class-extlist) and [ExtSList](./SLL:-external-lists#class-extslist),
-or they can be converted to hosted lists by `List.fromExtList()`
-(see [Class `List`](./DLL:-lists#class-list)) or by `SList.fromExtList()`
-(see [Class `SList`](./SLL:-lists#class-slist)).
-
-All `makeNTListFromXXX()` functions create NT lists from external headless DLL and SLL lists.
-They do not attempt to exclude a host node from the list nor exclude nodes from the existing lists
-nor update a possible list object in any way. If you want to convert the existing `List` or `SList` to
-an NT list use their method `releaseNTList()` instead.
-
-`makeNTListFromSListFast()` is a faster version of `makeNTListFromSList()` (_O(1)_ vs. _O(n)_).
-But it creates a different list: the first node of the circular list is used as the last node
-of the new NT list, and the next (after the first) node of the circular list is used as
-the first node of the new NT list.
-
-`makeNTListFromSList()` finds the last node and creates the NT list from the head and the found last node.
-Finding the last node takes _O(n)_ time.
+`makeNTListFromSListFast()` is _O(1)_ but rotates the list: the original head becomes the tail. `makeNTListFromSList()` preserves order in _O(n)_.

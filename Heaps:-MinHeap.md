@@ -1,8 +1,4 @@
-Heap is a data structure, which can be used to implement a priority queue efficiently.
-See the [Wikipedia's Heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>) article for more details.
-The toolkit provides an implementation of a [Binary Heap](https://en.wikipedia.org/wiki/Binary_heap).
-
-This document describes the API of `MinHeap`.
+Array-based [binary min-heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>) for priority-queue use cases.
 
 See also: [LeftistHeap](./Heaps:-LeftistHeap) and [SkewHeap](./Heaps:-SkewHeap) for merge-based heap alternatives.
 
@@ -25,8 +21,7 @@ See also: [LeftistHeap](./Heaps:-LeftistHeap) and [SkewHeap](./Heaps:-SkewHeap) 
 
 # [heap.js](https://github.com/uhop/list-toolkit/blob/master/src/heap.js)
 
-This is the user-facing module. It exposes all exports from `heap/min-heap.js` (see below)
-and the `MinHeap` class as the default export.
+User-facing module. Re-exports everything from `heap/min-heap.js`; default export is `MinHeap`.
 
 ```js
 import MinHeap from 'list-toolkit/heap.js';
@@ -36,7 +31,7 @@ const heap = new MinHeap();
 
 # [heap/min-heap.js](https://github.com/uhop/list-toolkit/blob/master/src/heap/min-heap.js)
 
-This is the implementation of the `MinHeap` class.
+Implementation of `MinHeap`.
 
 ```js
 import MinHeap from 'list-toolkit/heap/min-heap.js';
@@ -44,7 +39,7 @@ import MinHeap from 'list-toolkit/heap/min-heap.js';
 
 ## Class `MinHeap`
 
-This class provides the following methods:
+Methods:
 
 | Member                                 | Return type  | Description                                                             |     _O_      |
 | -------------------------------------- | ------------ | ----------------------------------------------------------------------- | :----------: |
@@ -73,25 +68,11 @@ This class provides the following methods:
 
 ### Notes on properties and methods
 
-An `options` object can be passed to the constructor. Its `less`, `equal` and `compare` properties
-are optional. The defaults are:
+Optional `options`: `less` (default `(a, b) => a < b`), `equal` (default `(a, b) => a === b`), `compare` (standard comparator; if specified, derives `less` and `equal`).
 
-- `less = (a, b) => a < b`
-- `equal = (a, b) => a === b`
-- `compare = null`
+`...args` in constructor/merge/make accept other heaps or arrays (_O(k log k)_; _O(1)_ without args).
 
-Most likely you will need to change `less` suitably for your objects. In some cases, you may want
-to redefine `equal`.
-
-`compare` is a standard JavaScript comparison function (see [Array.prototype.sort](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) for more info). If it is
-specified, it is used to define `less` and `equal` overwriting their values.
-
-Methods that take `...args` use them to add to the heap. `args` can be either other heaps or arrays.
-Such methods have complexity _O(k log k)_. If `args` are not supplied, the method has complexity _O(1)_.
-
-`pushPop(value)` is a combination of `push(value)` and `pop()`. `replaceTop(value)` is a combination of
-`pop()` and `push(value)`. They are provided because `push()` and `pop()` are often used together and
-these methods can be implemented more efficiently than calling `push()` and `pop()` separately.
+`pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls:
 
 ```js
 // less efficient:
@@ -108,9 +89,7 @@ heap.push(newValue);
 const value = heap.replaceTop(newValue);
 ```
 
-`updateTop()` is used when the top element should be modified. It breaks internal consistency of the heap.
-The method rearranges the heap to make it consistent again. Logically this is a more efficient
-implementation of the following algorithm:
+`updateTop()` restores heap order after mutating the top element in place:
 
 ```js
 // less efficient:
@@ -126,9 +105,8 @@ const value = heap.top;
 heap.updateTop();
 ```
 
-`updateByIndex(index, isDecreased)` is used when an element should be modified. It is very similar to
-`updateTop()`, except that it works on an element by index instead of on the top element.
+`updateByIndex(index, isDecreased)` is the index-based equivalent of `updateTop()`.
 
 ## Exports
 
-`MinHeap` class is exported as `MinHeap` and as the default export.
+`MinHeap` is the default export.

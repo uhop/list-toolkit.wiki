@@ -1,23 +1,22 @@
-This document describes the conceptual API for the `list-toolkit` library.
+Conceptual API for the `list-toolkit` library.
 
 # Concepts
 
-The `list-toolkit` works with circular lists. It can convert NT (`null`-terminated) lists to circular lists and back. The toolkit provides the following types of lists:
+`list-toolkit` works with circular lists and can convert NT (null-terminated) lists to/from circular. List types:
 
 - Doubly and singly linked lists:
   - Doubly linked lists: `List`, `ValueList`, `ExtList`, `ExtValueList`.
   - Singly linked lists: `SList`, `ValueSList`, `ExtSList`, `ExtValueSList`.
-- List with an explicit header, or header-less circular lists:
-  - Lists with a header: `List`, `ValueList`, `SList`, `ValueSList`.
-  - Header-less lists: `ExtList`, `ExtValueList`, `ExtSList`, `ExtValueSList`.
-    - Header-less lists are used to manipulate external lists. They are similar to pointers.
-- Value lists are similar to containers for arbitrary values. Other lists are used to manipulate external objects by modifying them in-place.
-  - Value lists: `ValueList`, `ValueSList`, `ExtValueList`, `ExtValueSList`.
-  - Node lists: `List`, `SList`, `ExtList`, `ExtSList`.
+- Hosted (with sentinel head) vs. headless (pointer-like):
+  - Hosted: `List`, `ValueList`, `SList`, `ValueSList`.
+  - Headless: `ExtList`, `ExtValueList`, `ExtSList`, `ExtValueSList`.
+- Value lists (containers for arbitrary values) vs. node lists (modify objects in place):
+  - Value: `ValueList`, `ValueSList`, `ExtValueList`, `ExtValueSList`.
+  - Node: `List`, `SList`, `ExtList`, `ExtSList`.
 
-All lists are customizable by options, which specify what string names or symbols should be used to link nodes.
+All lists accept options specifying link property names (strings or symbols).
 
-The legend:
+Legend:
 
 - Arguments:
   - `options` - an options object
@@ -69,9 +68,7 @@ The legend:
 
 # Manipulation API
 
-Both `List` and `SList` work with nodes, not values. All value-specific methods are aliased
-to respective node-specific methods. If you want to work with lists as containers consider using
-`ValueList`, `ValueSList` or similar value-based lists.
+`List` and `SList` work with nodes, not values. Value-specific methods alias their node counterparts. For container semantics use `ValueList`, `ValueSList`, or similar.
 
 | Method                      | Description                             |  Complexity  | List | SList |
 | --------------------------- | --------------------------------------- | :----------: | :--: | :---: |
@@ -141,10 +138,9 @@ Some methods are aliases:
 | `getReverseNodeIterator(range = {})`  | get a reverse node iterator    |   _O(1)_   |  ✔   |       |
 | `getReversePtrIterator(range = {})`   | get a reverse pointer iterator |   _O(1)_   |  ✔   |       |
 
-All complexities reflect the creation of an iterator. Obviously iterating over a range or the whole list
-will be linear on a number of nodes.
+Complexities are for iterator creation; iteration itself is linear.
 
-Some methods are aliases:
+Aliases:
 
 | Method                      | Alias                           |
 | --------------------------- | ------------------------------- |

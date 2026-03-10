@@ -1,10 +1,6 @@
-A leftist heap is a merge-based heap data structure.
-See the [Wikipedia's Leftist tree](https://en.wikipedia.org/wiki/Leftist_tree) article for more details.
+Node-based [leftist heap](https://en.wikipedia.org/wiki/Leftist_tree) with efficient merge. Unlike array-based [MinHeap](./Heaps:-MinHeap), merge is the fundamental primitive.
 
-Unlike [MinHeap](./Heaps:-MinHeap), which is array-based, `LeftistHeap` is a node-based tree
-where the merge operation is the fundamental primitive. This makes merging two heaps very efficient.
-
-See also: [SkewHeap](./Heaps:-SkewHeap) &mdash; a simpler merge-based heap with similar amortized performance.
+See also: [SkewHeap](./Heaps:-SkewHeap) — simpler merge-based heap with similar amortized performance.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -25,7 +21,7 @@ See also: [SkewHeap](./Heaps:-SkewHeap) &mdash; a simpler merge-based heap with 
 
 # [heap/leftist-heap.js](https://github.com/uhop/list-toolkit/blob/master/src/heap/leftist-heap.js)
 
-This is the implementation of the `LeftistHeap` class.
+Implementation of `LeftistHeap`.
 
 ```js
 import LeftistHeap from 'list-toolkit/heap/leftist-heap.js';
@@ -35,21 +31,11 @@ const heap = new LeftistHeap();
 
 ## Class `LeftistHeapNode`
 
-`LeftistHeapNode` is used internally to represent nodes in the leftist heap. It defines the following properties:
-
-- `value` &mdash; the value of the node
-- `left` &mdash; the left child
-- `right` &mdash; the right child
-- `s` &mdash; the s-value (rank) used to maintain the leftist property
-
-And the following methods:
-
-- `clear()` &mdash; reset children to `null` and `s` to 1
-- `clone()` &mdash; recursively clone the subtree
+Internal node. Properties: `value`, `left`, `right`, `s` (rank). Methods: `clear()`, `clone()`.
 
 ## Class `LeftistHeap`
 
-This class provides the following methods:
+Methods:
 
 | Member                                 | Return type   | Description                                          |     _O_      |
 | -------------------------------------- | ------------- | ---------------------------------------------------- | :----------: |
@@ -68,20 +54,11 @@ This class provides the following methods:
 
 ### Notes on properties and methods
 
-An `options` object can be passed to the constructor. Its `less` and `compare` properties
-are optional. The defaults are:
+Optional `options`: `less` (default `(a, b) => a < b`), `compare` (standard comparator; if specified, derives `less`).
 
-- `less = (a, b) => a < b`
-- `compare = null`
+`...args` accepts other `LeftistHeap` instances; source heaps are cleared after merge.
 
-If `compare` is specified, it is used to derive `less`, overwriting its value.
-
-Methods that take `...args` use them to merge into the heap. `args` should be other `LeftistHeap` instances.
-The source heaps are cleared after the merge.
-
-`pushPop(value)` is a combination of `push(value)` and `pop()`. `replaceTop(value)` is a combination of
-`pop()` and `push(value)`. They are provided because they can be implemented more efficiently
-than calling `push()` and `pop()` separately.
+`pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls.
 
 ### Static methods
 
@@ -91,5 +68,4 @@ than calling `push()` and `pop()` separately.
 
 ## Exports
 
-`LeftistHeap` is exported as `LeftistHeap` and as the default export.
-`LeftistHeapNode` is exported by name.
+`LeftistHeap` is the default export. `LeftistHeapNode` is exported by name.

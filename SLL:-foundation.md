@@ -1,6 +1,5 @@
-This document describes the foundational classes and methods of the implementation of singly linked lists.
-Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first.
+Foundational classes for singly linked lists.
+Prerequisites: [Backgrounder](./Backgrounder), [Concepts: list API](./Concepts:-list-API).
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -42,7 +41,7 @@ import {HeadNode} from 'list-toolkit/slist/nodes.js';
 
 ## Class `Node`
 
-This class serves as a foundation for utility nodes for singly linked lists.
+Foundation for singly linked list nodes.
 
 | Member                 | Return Value  | Description                        |  _O_   |
 | ---------------------- | ------------- | ---------------------------------- | :----: |
@@ -51,13 +50,11 @@ This class serves as a foundation for utility nodes for singly linked lists.
 | `[nextName]`           | node          | The next node.                     | _O(1)_ |
 | `isStandAlone()`       | boolean       | Checks if the node is stand-alone. | _O(1)_ |
 
-The constructor creates a stand-alone node, which points to itself as the next one.
+The constructor creates a stand-alone node (next link points to itself).
 
 ## Class `HeadNode`
 
-This class represent a head node of the list. Basically it hosts the list itself.
-It extends `Node` described above and inherits all its methods and properties.
-This class is used as the base for singly linked lists.
+Sentinel head node hosting the list. Extends `Node`; used as the base for singly linked lists.
 
 | Member                       | Return Value | Description                                                                    |  _O_   |
 | ---------------------------- | ------------ | ------------------------------------------------------------------------------ | :----: |
@@ -81,37 +78,24 @@ This class is used as the base for singly linked lists.
 | `normalizeRange(range)`      | range        | Normalize a range.                                                             | _O(1)_ |
 | `syncLast()`                 | this         | Sync the last node.                                                            | _O(n)_ |
 
-`adoptNode()` is used to verify and transform a node before including it in the list.
+`adoptNode()` dereferences pointers, checks compatibility, and creates missing link properties on raw objects. Throws if the argument cannot be used as a node. `adoptValue()` is an alias (nodes are values in node-based lists).
 
-If `adoptNode()` receives a pointer to a node, it dereferences it. The node is checked for compatibility
-with the list. If it has no required links, it is assumed to be a raw object and the necessary links
-are created. If it already has the required links, and it is a stand-alone node, it is returned.
-If an argument cannot be used as a node, an error is thrown.
-
-`adoptValue()` is an alias of `adoptNode()` because nodes are values for node-based lists.
-
-`normalizeNode()` dereferences a possible pointer, checks a node for compatibility with the list
-and returns the normalized node. If the node is not compatible, an error is thrown.
-
-`normalizeRange()` dereferences possible pointers and checks range for compatibility with the list.
-If the range is not compatible, an error is thrown. The returned range is normalized to nodes.
+`normalizeNode()` dereferences pointers and validates compatibility. `normalizeRange()` does the same for ranges, returning normalized node references.
 
 ## Class `ValueNode`
 
-This class represents a value node used by value-based lists. It extends `Node` described above and
-inherits all its methods and properties.
+Value node for value-based lists. Extends `Node`.
 
 | Member                        | Return Value | Description                           |  _O_   |
 | ----------------------------- | ------------ | ------------------------------------- | :----: |
 | `constructor(value, options)` | `this`       | Create a new value node with `value`. | _O(1)_ |
 | `value`                       | any          | The value of the node.                | _O(1)_ |
 
-The `value` property can be modified by a user.
+`value` is read-write.
 
 ## Class `PtrBase`
 
-This class represents a basic pointer to a node in the list. It is used as a base for
-pointers to singly linked nodes.
+Base pointer to a singly linked node.
 
 | Member                                     | Return Value | Description                            |  _O_   |
 | ------------------------------------------ | ------------ | -------------------------------------- | :----: |
@@ -125,24 +109,11 @@ pointers to singly linked nodes.
 | `prev()`                                   | `this`       | Move the pointer to the previous node. | _O(1)_ |
 | `syncPrev()`                               | `this`       | Sync the previous node.                | _O(n)_ |
 
-If `prevNode`'s next node is not `node`, then some operations are not possible.
-`isPrevNodeValid()` can be used to check if `prevNode` is valid. If it is not,
-it can be synced (after all it is a circular list), but this operation can be slow.
-
-`isPrevNodeValid()` can modify `prevNode` to make it valid if it is trivial to do so.
-
-`prev()` works only if `prevNode` is valid. Otherwise it will throw an error. After
-calling `prev()` successfully once, `prevNode` is likely to be invalid. Do not count
-on an efficient reverse traversal of a singly linked list with `prev()` method. If you
-need to traverse the list in reverse order, use a doubly linked list.
-
-It is possible to set a correct `prevNode` by calling `syncPrev()`, but it is not recommended
-because it can be slow (_O(n)_).
+If `prevNode.next !== node`, some operations are unavailable. Check with `isPrevNodeValid()` (which may fix trivially invalid states). `prev()` throws when `prevNode` is invalid and likely invalidates it after one call — do not rely on it for reverse traversal; use a DLL instead. `syncPrev()` re-discovers the previous node in _O(n)_.
 
 ## Class `ExtListBase`
 
-This list points to a node of an external list. It is a pointer-like object. It is used as a base
-to represent external singly linked lists. Many methods are the same as in `HeadNode` described above.
+Pointer-like base for external (headless) singly linked lists. API mirrors `HeadNode` where applicable.
 
 | Member                       | Return Value    | Description                                                    |  _O_   |
 | ---------------------------- | --------------- | -------------------------------------------------------------- | :----: |
@@ -169,12 +140,6 @@ to represent external singly linked lists. Many methods are the same as in `Head
 | `detach()`                   | previous `head` | Detach the list from the external list and make it empty.      | _O(1)_ |
 | `next()`                     | `this`          | Move the pointer to the next node.                             | _O(1)_ |
 
-If the list is empty, `head` is `null`. If the list has only one node, `head` is the node.
+`head` is `null` when empty. Constructor without arguments creates an empty list with defaults.
 
-The constructor without parameters is used to create an empty list with the default options.
-
-The `attach()` method can accept `null` to detach the list from the external list. Its only parameter
-is `null` by default. Essentially `attach()` is the same as `attach(null)` and they both are
-equivalent to `detach()`.
-
-`next()` does nothing for empty lists.
+`attach(null)` and `detach()` are equivalent. `next()` is a no-op on empty lists.

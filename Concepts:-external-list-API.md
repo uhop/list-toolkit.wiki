@@ -1,18 +1,14 @@
-This document describes the conceptual API for external (headless) lists in the `list-toolkit` library.
+Conceptual API for external (headless) lists.
 
 # Concepts
 
-`ExtList`, `ExtSList`, `ExtValueList`, `ExtValueSList` are all objects used to manipulate external lists.
-External lists are defined as a data structure that is a circular doubly or singly linked list.
-Unlike `List` or `SList`, they do not have a header node. Essentially `ExtList`, `ExtSList` and
-their value-based versions are similar to pointers and can point to any node in the list.
+`ExtList`, `ExtSList`, `ExtValueList`, and `ExtValueSList` manipulate external circular lists without a sentinel head node. They are pointer-like and can reference any node in the list.
 
-It is possible to have several external lists pointing to the same list, even the same node. Of course,
-it is subject of possible invalidation rules similar to pointers. See [Concepts: pointers](./Concepts:-pointers) for details.
+Multiple external list objects may point to the same list or node, subject to the same invalidation rules as pointers. See [Concepts: pointers](./Concepts:-pointers).
 
 # Generic inspection API
 
-This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                              | Description                                        | Complexity | ExtList | ExtSList |
 | ----------------------------------- | -------------------------------------------------- | :--------: | :-----: | :------: |
@@ -32,8 +28,7 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 | `ptrRange`                          | get the pointer range of the list                  |   _O(1)_   |         |    ✔     |
 | `getLength()`                       | get the length of the list                         |   _O(n)_   |    ✔    |    ✔     |
 
-`head`, `front`, `back`, `range` and `ptrRange` can return `null` if the external list is unattached.
-The external list is empty if `head` is `null`. Otherwise, the external list is never empty.
+`head`, `front`, `back`, `range`, and `ptrRange` return `null` when unattached. The list is empty iff `head` is `null`.
 
 # Head manipulation API
 
@@ -44,9 +39,7 @@ The external list is empty if `head` is `null`. Otherwise, the external list is 
 
 # Helper methods API
 
-Helper methods
-
-This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                     | Description                                    | Complexity | ExtList | ExtSList |
 | -------------------------- | ---------------------------------------------- | :--------: | :-----: | :------: |
@@ -61,7 +54,7 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 
 # Pointer-like API
 
-This API is modelled after the corresponding [Concepts: pointers](./Concepts:-pointers).
+Modelled after [Concepts: pointers](./Concepts:-pointers).
 
 | Method                  | Description                                                              | Complexity | ExtList | ExtSList |
 | ----------------------- | ------------------------------------------------------------------------ | :--------: | :-----: | :------: |
@@ -87,7 +80,7 @@ This API is modelled after the corresponding [Concepts: pointers](./Concepts:-po
 
 # List-like API
 
-This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                      | Description                      |  Complexity  | ExtList | ExtSList |
 | --------------------------- | -------------------------------- | :----------: | :-----: | :------: |
@@ -105,7 +98,7 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 
 # Iteration API
 
-This API is modelled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                                | Description                    | Complexity | ExtList | ExtSList |
 | ------------------------------------- | ------------------------------ | :--------: | :-----: | :------: |
@@ -121,7 +114,7 @@ This API is modelled after the corresponding [Concepts: list API](./Concepts:-li
 
 # Meta helpers API
 
-This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                 | Description                                 | Complexity | ExtList | ExtSList |
 | ---------------------- | ------------------------------------------- | :--------: | :-----: | :------: |
@@ -132,7 +125,7 @@ This API is modeled after the corresponding [Concepts: list API](./Concepts:-lis
 
 # Static helpers API
 
-This API is modeled after the corresponding [Concepts: list API](./Concepts:-list-API).
+Modelled after [Concepts: list API](./Concepts:-list-API).
 
 | Method                      | Description                      | Complexity | ExtList | ExtSList |
 | --------------------------- | -------------------------------- | :--------: | :-----: | :------: |

@@ -1,10 +1,6 @@
-The external lists are used mostly to inspect and manipulate externally defined circular lists.
-It is assumed that all external nodes are heterogeneous.
+External (headless) doubly linked lists for inspecting and manipulating externally defined circular lists.
 
-This document describes the implementation of external (headless) doubly linked lists.
-Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first. Facilities that described here are built on top of the
-[DLL: foundation](./DLL:-foundation) document.
+Prerequisites: [Backgrounder](./Backgrounder), [Concepts: list API](./Concepts:-list-API). Built on [DLL: foundation](./DLL:-foundation).
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -31,8 +27,7 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 
 # [ext-list.js](https://github.com/uhop/list-toolkit/blob/master/src/ext-list.js)
 
-This is a user-facing module. It exposes all exports from `list/ext.js` (see below)
-and the `ExtList` class as the default export.
+User-facing module. Re-exports everything from `list/ext.js`; default export is `ExtList`.
 
 ```js
 import ExtList from 'list-toolkit/ext-list.js';
@@ -40,7 +35,7 @@ import ExtList from 'list-toolkit/ext-list.js';
 
 # [list/ext.js](https://github.com/uhop/list-toolkit/blob/master/src/list/ext.js)
 
-This module contains the core implementation of the external headless doubly linked list.
+Core implementation of the external headless doubly linked list.
 
 ```js
 import ExtList from 'list-toolkit/list/ext.js';
@@ -48,8 +43,7 @@ import ExtList from 'list-toolkit/list/ext.js';
 
 ## Class `Ptr`
 
-`Ptr` is a pointer to a node in a list. This class is used only by `ExtList`.
-It is the minimal implementation of a pointer on top of [PtrBase](./DLL:-foundation#class-ptrbase).
+Minimal pointer for `ExtList`, built on [PtrBase](./DLL:-foundation#class-ptrbase).
 
 <p><details>
 <summary><code>PtrBase</code> reference</summary>
@@ -67,7 +61,7 @@ It is the minimal implementation of a pointer on top of [PtrBase](./DLL:-foundat
 
 </details></p>
 
-It inherits all properties and methods from `PtrBase` and implements the following methods:
+Adds:
 
 | Member                    | Return Value | Description                     |  _O_   |
 | ------------------------- | ------------ | ------------------------------- | :----: |
@@ -76,8 +70,7 @@ It inherits all properties and methods from `PtrBase` and implements the followi
 
 ## Class `ExtList`
 
-`ExtList` is based on [ExtListBase](./DLL:-foundation#class-extlistbase)
-and inherits all their properties and methods.
+Based on [ExtListBase](./DLL:-foundation#class-extlistbase); inherits all its properties and methods.
 
 <p><details>
 <summary><code>ExtListBase</code> reference</summary>
@@ -194,37 +187,21 @@ Static methods:
 
 ### Notes on properties and methods
 
-All node-based methods do not copy nodes. All nodes are modified in-place to manipulate their
-position in the list.
+Nodes are modified in place — never copied. Pointers remain valid; `list` is updated.
 
-If a node was referenced by a pointer, it will continue to point to the node
-but its `list` property will be set to the current list.
-
-All "add" methods (`addXXX()`) return a pointer to the inserted node.
-All "remove" methods (`removeXXX()`) return the removed node, which is stand-alone
-(next/previous links point to itself).
-
-All insert methods (`insertXXX()`) return a pointer to the first node of the inserted list.
-The source lists are modified and will be empty.
-
-Some removal methods (`clear()`, `removeRange()`) take an optional `drop` parameter,
-which is `false` by default. If `drop` is `true`, the removed nodes will be dropped.
-It means that all nodes will be removed and made stand-alone. It makes them directly
-usable with compatible lists, but requires a linear time.
-
-`clone()` creates a new `ExtList` object with the same `head`. It does not copy any nodes.
+- `addXXX()` — returns a pointer to the inserted node.
+- `removeXXX()` — returns the removed stand-alone node.
+- `insertXXX()` — returns a pointer to the first inserted node; source list becomes empty.
+- `clear()` / `removeRange()` — optional `drop` (default `false`); when `true`, removed nodes are made stand-alone.
+- `clone()` — new `ExtList` sharing the same `head` (no node copying).
 
 ## Exports
 
-`ExtList` is exported as `ExtList` and as the default export.
-
-Its pointer class is exported as `Ptr` and assigned as a static property, which can be accessed
-as `ExtList.Ptr`.
+`ExtList` is the default export. `Ptr` is also exported and accessible as `ExtList.Ptr`.
 
 # [ext-value-list.js](https://github.com/uhop/list-toolkit/blob/master/src/ext-value-list.js)
 
-This is a user-facing module. It exposes all exports from `list/ext-value.js` (see below)
-and the `ExtValueList` class as the default export.
+User-facing module. Re-exports everything from `list/ext-value.js`; default export is `ExtValueList`.
 
 ```js
 import ExtValueList from 'list-toolkit/ext-value-list.js';
@@ -232,7 +209,7 @@ import ExtValueList from 'list-toolkit/ext-value-list.js';
 
 # [list/ext-value.js](https://github.com/uhop/list-toolkit/blob/master/src/list/ext-value.js)
 
-This module contains the implementation of the value-based version of `ExtList`.
+Value-based version of `ExtList`.
 
 ```js
 import ExtValueList from 'list-toolkit/list/ext-value.js';
@@ -240,8 +217,7 @@ import ExtValueList from 'list-toolkit/list/ext-value.js';
 
 ## Class `ExtValueList`
 
-Essentially, `ExtValueList` is a subclass of `ExtList` that provides niceties for value-based lists.
-On top of `ExtList`, `ExtValueList` provides/overrides the following:
+Subclass of `ExtList` for value-based lists. Overrides/adds:
 
 | Member                               | Return Value | Description                                            |  _O_   |
 | ------------------------------------ | ------------ | ------------------------------------------------------ | :----: |
@@ -258,13 +234,10 @@ On top of `ExtList`, `ExtValueList` provides/overrides the following:
 
 ## Notes on properties and methods
 
-`adoptValue()` is a helper method that converts a value to a node. Usually it creates a new node
-using [ValueNode](./DLL:-foundation#class-valuenode). If the value is already a `ValueNode`
-instance, it will try to reuse it, e.g., it should be stand-alone.
+`adoptValue()` wraps a value in a new [ValueNode](./DLL:-foundation#class-valuenode). Reuses an existing `ValueNode` if stand-alone.
 
-`clone()` creates a new `ExtList` object with the same `head`. It does not copy any nodes. Use `makeFrom(list)` if want to duplicate value nodes.
+`clone()` shares the same `head` (no node copying). Use `makeFrom(list)` to duplicate value nodes.
 
 ## Exports
 
-`ExtValueList` is exported as `ExtValueList` and as the default export.
-It exports `Ptr` the same way as `ExtList`. See details above.
+`ExtValueList` is the default export. Also exports `Ptr` (same as `ExtList`).

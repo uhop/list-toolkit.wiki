@@ -1,30 +1,22 @@
-This document describes the concept of ranges in the `list-toolkit` library.
+Ranges in `list-toolkit`.
 
 # Concepts
 
-Ranges are collections of nodes. They are used to iterate over a portion of a list,
-to extract or to remove nodes.
+Ranges represent a contiguous span of nodes — used for iteration, extraction, and removal.
 
-A range is defined as a simple "naked" object with the following properties:
+A range is a plain object with:
 
 - `from`: the first node in the range
 - `to`: the last node in the range
 - `list`: the list that owns the range (optional)
 
-Ranges are inclusive: `from` and `to` are included in the range. The direction of a range
-is from `from` to `to` using the `nextName` property defined by a list.
+Ranges are inclusive. Direction follows the `nextName` link from `from` to `to`.
 
-If `from` or `to` are not specified the interpretation is up to a specific method that uses the range.
-In most cases the missing `from` is assumed the beginning of the list and
-the missing `to` is assumed the end of the list.
+Omitting `from` defaults to the list front; omitting `to` defaults to the list back. Both can be nodes or pointers.
 
-Both `from` and `to` can be specified as nodes or pointers.
+Two types:
 
-There are two types of ranges: `range` (node range) and `ptrRange` (pointer range).
-A node range is defined by two nodes, while a pointer range is defined by
-a pointer as `from` and a node as `to`. The initial `from` pointer should have a valid previous node
-(see [Concepts: pointers](./Concepts:-pointers) for more information). Pointer ranges are used with
-singly linked lists only.
+- **`range`** (node range) — `from` and `to` are both nodes.
+- **`ptrRange`** (pointer range) — `from` is a `Ptr` (must have a valid previous node; see [pointers](./Concepts:-pointers)), `to` is a node. Used with SLL only.
 
-If `from` is missing in a pointer range usually `fromPtr` is assumed by most methods.
-Note that `ExtSList` and `ExtValueSList` do not provide `fromPtr` by default.
+If `from` is missing in a `ptrRange`, most methods default to `frontPtr`. Note: `ExtSList` and `ExtValueSList` do not provide `frontPtr`.

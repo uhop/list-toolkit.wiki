@@ -1,11 +1,6 @@
-Pointers point to nodes and provide some operations using their node as an anchor point.
-Singly linked list pointers are very important because they can track a previous node
-required for many _O(1)_ operations.
+SLL pointers track the previous node, enabling _O(1)_ insert/remove operations that would otherwise be impossible.
 
-This document describes the foundational classes and methods of the implementation of singly linked lists.
-Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first. Facilities that described here are used by lists
-described in the [SLL: lists](./SLL:-lists) document.
+Prerequisites: [Backgrounder](./Backgrounder), [Concepts: list API](./Concepts:-list-API). Used by [SLL: lists](./SLL:-lists).
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -31,15 +26,13 @@ described in the [SLL: lists](./SLL:-lists) document.
 
 # [slist/ptr.js](https://github.com/uhop/list-toolkit/blob/master/src/slist/ptr.js)
 
-This module contains the implementation of pointer objects used with the hosted singly linked list.
+Pointer implementation for hosted singly linked lists.
 
 ```js
 import Ptr from 'list-toolkit/slist/ptr.js';
 ```
 
-The same class is exported by [SList](./SLL:-lists#class-slist) module and as `SList.Ptr`.
-In most cases users do not need to use this module directly. Usually, pointers are created
-by the list methods, which are described in the [Concepts: list API](./Concepts:-list-API) document.
+Also exported by [SList](./SLL:-lists#class-slist) as `SList.Ptr`. Typically created via list methods rather than imported directly.
 
 ## Class `Ptr`
 
@@ -79,12 +72,7 @@ by the list methods, which are described in the [Concepts: list API](./Concepts:
 
 ### Notes on properties and methods
 
-`removeCurrent()` removes the current node and moves to the next node.
-
-All `addXXX()` methods return a new pointer to the newly added node.
-
-All `insertXXX()` methods return a new pointer to the first node of the inserted list.
-It can be `null` if the inserted list is empty.
+`removeCurrent()` removes the current node and advances to the next. `addXXX()` returns a pointer to the new node. `insertXXX()` returns a pointer to the first inserted node (or `null` if the list was empty).
 
 ## Exports
 

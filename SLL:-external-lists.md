@@ -1,10 +1,6 @@
-The external lists are used mostly to inspect and manipulate externally defined circular lists.
-It is assumed that all external nodes are heterogeneous.
+External (headless) singly linked lists for inspecting and manipulating externally defined circular lists.
 
-This document describes the implementation of external (headless) singly linked lists.
-Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first. Facilities that described here are built on top of the
-[SLL: foundation](./SLL:-foundation) document.
+Prerequisites: [Backgrounder](./Backgrounder), [Concepts: list API](./Concepts:-list-API). Built on [SLL: foundation](./SLL:-foundation).
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -30,8 +26,7 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 
 # [ext-slist.js](https://github.com/uhop/list-toolkit/blob/master/src/ext-slist.js)
 
-This is a user-facing module. It exposes all exports from `slist/ext.js` (see below)
-and the `ExtSList` class as the default export.
+User-facing module. Re-exports everything from `slist/ext.js`; default export is `ExtSList`.
 
 ```js
 import ExtSList from 'list-toolkit/ext-slist.js';
@@ -39,7 +34,7 @@ import ExtSList from 'list-toolkit/ext-slist.js';
 
 # [slist/ext.js](https://github.com/uhop/list-toolkit/blob/master/src/slist/ext.js)
 
-This module contains the core implementation of the external headless singly linked list.
+Core implementation of the external headless singly linked list.
 
 ```js
 import ExtSList from 'list-toolkit/slist/ext.js';
@@ -47,8 +42,7 @@ import ExtSList from 'list-toolkit/slist/ext.js';
 
 ## Class `Ptr`
 
-`Ptr` is a pointer to a node in a list. This class is used only by `ExtSList`.
-It is the minimal implementation of a pointer on top of [PtrBase](./SLL:-foundation#class-ptrbase).
+Minimal pointer for `ExtSList`, built on [PtrBase](./SLL:-foundation#class-ptrbase).
 
 <p><details>
 <summary><code>PtrBase</code> reference</summary>
@@ -67,7 +61,7 @@ It is the minimal implementation of a pointer on top of [PtrBase](./SLL:-foundat
 
 </details></p>
 
-It inherits all properties and methods from `PtrBase` and implements the following methods:
+Adds:
 
 | Member                    | Return Value | Description                     |  _O_   |
 | ------------------------- | ------------ | ------------------------------- | :----: |
@@ -76,8 +70,7 @@ It inherits all properties and methods from `PtrBase` and implements the followi
 
 ## Class `ExtSList`
 
-`ExtSList` is based on [ExtListBase](./SLL:-foundation#class-extlistbase)
-and inherits all their properties and methods.
+Based on [ExtListBase](./SLL:-foundation#class-extlistbase); inherits all its properties and methods.
 
 <p><details>
 <summary><code>ExtListBase</code> reference</summary>
@@ -183,45 +176,23 @@ Static methods:
 
 ### Notes on properties and methods
 
-All node-based methods do not copy nodes. All nodes are modified in-place to manipulate their
-position in the list.
+Nodes are modified in place — never copied. Pointers remain valid; `list` is updated.
 
-There is a slight difference between `ExtList` and `ExtSList` methods:
-the former methods accept nodes, while the latter methods accept pointers.
-The reason is that pointers can supply `prevNode`, which is required for an underlying algorithm.
-Before calling such methods make sure that `isPrevNodeValid()` returns `true`.
+Unlike `ExtList`, `ExtSList` methods accept **pointers** (not bare nodes) because the previous node is required. Ensure `isPrevNodeValid()` is `true` before calling. Pointer ranges must also have a valid `prevNode` on the `from` pointer.
 
-The same goes for methods that take pointer ranges: they should have a pointer with
-a valid `prevNode` property as the `from` property.
-
-If a node was referenced by a pointer, it will continue to point to the node
-but its `list` property will be set to the current list.
-
-All "add" methods (`addXXX()`) return a pointer to the inserted node.
-All "remove" methods (`removeXXX()`) return the removed node, which is stand-alone
-(next/previous links point to itself).
-
-All insert methods (`insertXXX()`) return a pointer to the first node of the inserted list.
-The source lists are modified and will be empty.
-
-Some removal methods (`clear()`, `removeRange()`) take an optional `drop` parameter,
-which is `false` by default. If `drop` is `true`, the removed nodes will be dropped.
-It means that all nodes will be removed and made stand-alone. It makes them directly
-usable with compatible lists, but requires a linear time.
-
-`clone()` creates a new `ExtSList` object with the same `head`. It does not copy any nodes.
+- `addXXX()` — returns a pointer to the inserted node.
+- `removeXXX()` — returns the removed stand-alone node.
+- `insertXXX()` — returns a pointer to the first inserted node; source list becomes empty.
+- `clear()` / `removeRange()` — optional `drop` (default `false`); when `true`, removed nodes are made stand-alone.
+- `clone()` — new `ExtSList` sharing the same `head` (no node copying).
 
 ## Exports
 
-`ExtSList` is exported as `ExtSList` and as the default export.
-
-Its pointer class is exported as `Ptr` and assigned as a static property, which can be accessed
-as `ExtSList.Ptr`.
+`ExtSList` is the default export. `Ptr` is also exported and accessible as `ExtSList.Ptr`.
 
 # [ext-value-slist.js](https://github.com/uhop/list-toolkit/blob/master/src/ext-value-slist.js)
 
-This is a user-facing module. It exposes all exports from `slist/ext-value.js` (see below)
-and the `ExtValueSList` class as the default export.
+User-facing module. Re-exports everything from `slist/ext-value.js`; default export is `ExtValueSList`.
 
 ```js
 import ExtValueSList from 'list-toolkit/ext-value-slist.js';
@@ -229,7 +200,7 @@ import ExtValueSList from 'list-toolkit/ext-value-slist.js';
 
 # [slist/ext-value.js](https://github.com/uhop/list-toolkit/blob/master/src/slist/ext-value.js)
 
-This module contains the implementation of the value-based version of `ExtSList`.
+Value-based version of `ExtSList`.
 
 ```js
 import ExtValueSList from 'list-toolkit/slist/ext-value.js';
@@ -237,8 +208,7 @@ import ExtValueSList from 'list-toolkit/slist/ext-value.js';
 
 ## Class `ExtValueSList`
 
-Essentially, `ExtValueSList` is a subclass of `ExtSList` that provides niceties for value-based lists.
-On top of `ExtSList`, `ExtValueSList` provides/overrides the following:
+Subclass of `ExtSList` for value-based lists. Overrides/adds:
 
 | Member                                | Return Value | Description                                    |  _O_   |
 | ------------------------------------- | ------------ | ---------------------------------------------- | :----: |
@@ -253,13 +223,10 @@ On top of `ExtSList`, `ExtValueSList` provides/overrides the following:
 
 ## Notes on properties and methods
 
-`adoptValue()` is a helper method that converts a value to a node. Usually it creates a new node
-using [ValueNode](./SLL:-foundation#class-valuenode). If the value is already a `ValueNode`
-instance, it will try to reuse it, e.g., it should be stand-alone.
+`adoptValue()` wraps a value in a new [ValueNode](./SLL:-foundation#class-valuenode). Reuses an existing `ValueNode` if stand-alone.
 
-`clone()` creates a new `ExtSList` object with the same `head`. It does not copy any nodes. Use `makeFrom(list)` if want to duplicate value nodes.
+`clone()` shares the same `head` (no node copying). Use `makeFrom(list)` to duplicate value nodes.
 
 ## Exports
 
-`ExtValueSList` is exported as `ExtValueSList` and as the default export.
-It exports `Ptr` the same way as `ExtSList`. See details above.
+`ExtValueSList` is the default export. Also exports `Ptr` (same as `ExtSList`).

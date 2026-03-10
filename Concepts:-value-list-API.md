@@ -1,12 +1,10 @@
-This document describes the conceptual API for value lists in the `list-toolkit` library.
+Conceptual API for value lists.
 
 # Concepts
 
-`List` and `SList` work with objects by injecting link properties to organize a list.
-If we need to keep in a list primitive values or don't want to modify our objects, we can use
-special nodes as objects that keep our values.
+`List` and `SList` inject link properties onto objects. To store primitives or avoid modifying objects, use value lists that wrap values in `ValueNode`.
 
-Here are lists and their "value" counterparts:
+Lists and their value counterparts:
 
 | List       | Value list      |
 | ---------- | --------------- |
@@ -15,9 +13,9 @@ Here are lists and their "value" counterparts:
 | `ExtList`  | `ExtValueList`  |
 | `ExtSList` | `ExtValueSList` |
 
-They all use `ValueNode` as their nodes. It stores the value in its `value` property.
+All use `ValueNode`, which stores the payload in its `value` property.
 
-The regular value lists use the following special methods:
+Hosted value list methods:
 
 | Method             | Description                               | Complexity | `ValueList` | `ValueSList` |
 | ------------------ | ----------------------------------------- | :--------: | :---------: | :----------: |
@@ -26,14 +24,14 @@ The regular value lists use the following special methods:
 | `popFront()`       | remove and return the value of first node |   _O(1)_   |      ✔      |      ✔       |
 | `popBack()`        | remove and return the value of last node  |   _O(1)_   |      ✔      |              |
 
-The external lists use the following special methods:
+External value list methods:
 
 | Method            | Description                            | Complexity | `ExtValueList` | `ExtValueSList` |
 | ----------------- | -------------------------------------- | :--------: | :------------: | :-------------: |
 | `addBack(value)`  | add a new node before the current head |   _O(1)_   |       ✔        |                 |
 | `addAfter(value)` | add a new node after the current head  |   _O(1)_   |       ✔        |        ✔        |
 
-Value lists provide the following methods:
+Common value list methods:
 
 | Method                      | Description                            | Complexity |
 | --------------------------- | -------------------------------------- | :--------: |
@@ -44,7 +42,7 @@ Value lists provide the following methods:
 
 `ValueSList` and `ExtValueSList` don't support `getReverseValueIterator()`.
 
-Short methods names are aliased to the corresponding value methods:
+Short aliases:
 
 | Method                 | Alias                       |
 | ---------------------- | --------------------------- |
@@ -56,16 +54,11 @@ Short methods names are aliased to the corresponding value methods:
 
 # Adopting a value
 
-The `adoptValue(value)` method checks if the value is a `ValueNode` and if not, creates a new one.
-Its `value` property is set to the given value.
+`adoptValue(value)` wraps the value in a new `ValueNode` unless it already is one, in which case it delegates to `adoptNode(node)`.
 
-If it was already a `ValueNode`, the `value` property is left unchanged, and it tries to adopt it
-as a node with `adoptNode(node)`.
+# Aliasing for node-based lists
 
-# Aliasing for node-base lists
-
-For convenience, all lists provide value methods but in node-based lists they are aliased to
-the corresponding node methods:
+Node-based lists also expose value methods, aliased to their node counterparts:
 
 | Method                      | Alias                      |
 | --------------------------- | -------------------------- |

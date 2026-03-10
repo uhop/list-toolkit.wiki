@@ -9,10 +9,7 @@ flowchart LR
   head --> a --> b --> c --> d --> null
 ```
 
-It takes _O(n)_ time to traverse the list and calculate the length of the list.
-Saving the list's length in a variable solves this problem, but introduces a new one:
-a linear time traversal when we remove a section of a list or add it to a list.
-More on that later.
+Traversing the list or computing its length takes _O(n)_. Caching the length avoids repeated counting but forces _O(k)_ updates when splicing ranges. More on that later.
 
 # Operations on the front of the list
 
@@ -45,8 +42,7 @@ flowchart LR
 
 # Operations on the back of the list
 
-Adding to the end of the list will take _O(n)_ time to find the last node and _O(1)_ time
-to add the new node:
+Appending takes _O(n)_ to find the last node, then _O(1)_ to link:
 
 ```mermaid
 flowchart LR
@@ -58,7 +54,7 @@ flowchart LR
   head --> a --> b --> c --> d --> x --> null
 ```
 
-It can be solved with a single pointer to the last node:
+A `last` pointer solves this:
 
 ```mermaid
 flowchart LR
@@ -83,8 +79,7 @@ flowchart LR
   last --> x
 ```
 
-Unfortunately it doesn't help to pop a node from the back &mdash; we still need to traverse the whole list
-for that.
+Popping from the back still requires a full traversal.
 
 # Operations on the middle of the list
 
@@ -136,16 +131,11 @@ While doing that we can efficiently maintain the `last` pointer:
 - if `p.next === last`, `last` becomes `p`
 - otherwise `last` is unchanged
 
-Given all that we can manipulate a node if we know its previous node. With that we can remove the node,
-add a new node before it, and add a new node after it.
-
-One of the problems with this approach is that there is no previous node for the front node.
-It can be solved with circular lists.
+Knowing the previous node enables removal, insertion before, and insertion after. The front node has no previous node — circular lists solve this.
 
 ## Extracting a range of nodes
 
-This is a generalization of removing a node in the middle of the list. The range is defined
-by a previous node of the first node of the range (`prevFrom`) and the last node of the range (`to`):
+Generalizes single-node removal. A range is defined by the previous node of the first node (`prevFrom`) and the last node (`to`):
 
 ```mermaid
 flowchart LR
@@ -204,12 +194,9 @@ for all nodes.
 
 # Hosted vs. headless lists
 
-All examples above show headless lists: all nodes are functionally equal, a list is represented
-as an external object with two pointers (`head` and `last`).
+All examples above are headless: every node is equal, and the list is represented by external `head`/`last` pointers. Headless lists cannot be empty — that must be handled as a special case.
 
-Headless lists cannot be empty. Having no nodes should be handled as a special case.
-
-Introducing a head node simplifies things considerably. The head node serves as a host for other nodes.
+A sentinel head node simplifies things considerably:
 
 The empty list:
 
@@ -228,9 +215,7 @@ flowchart LR
   list --> x --> list
 ```
 
-It can be seen that the head node is always the first and the last node in the list.
-Logically, it serves as the previous node for the first and the next node for the last node.
-It can be used to keep some bookkeeping information about the list, like the `last` pointer.
+The head is always both before the first and after the last node, eliminating edge cases. It can also carry bookkeeping data such as the `last` pointer.
 
 # General operations on circular singly linked lists
 
@@ -292,9 +277,7 @@ export const splice = (target, {prevFrom, to = prevFrom.next}) => {
 };
 ```
 
-This function removes a range of nodes from its list and adds it after the target node.
-The range is defined by a previous node of the first node and the last node (inclusive).
-It takes _O(1)_ time.
+Removes a range (defined by `prevFrom` and `to`) from its list and inserts it after `target`. _O(1)_.
 
 ## Traversal
 
@@ -327,13 +310,6 @@ for (let node = fromNode; ; node = node.next) {
 
 ## Complexity considerations
 
-Note that if our list maintains a number of elements, `splice()` immediately becomes _O(k)_
-because we have to go and count all nodes in the range in order to update the list's count.
-Obviously, we don't want to do it in the off-chance that the list's size is required.
+Maintaining a node count forces `splice()` to _O(k)_ for counting transferred nodes. In practice, emptiness checks (_O(1)_) suffice — the exact size is rarely needed.
 
-In fact, we rarely need to know the size, especially when we can trivially check the list
-for emptiness in _O(1)_ time.
-
-The same goes for another "popular feature" of some list implementations: keeping a reference
-to the list in the node. While it can be useful, it requires updating the list reference for
-every node while splicing, which makes it immediately become _O(k)_.
+The same applies to per-node list-owner references: useful, but makes every splice _O(k)_.

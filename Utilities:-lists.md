@@ -1,4 +1,4 @@
-This module provides a few helpful utilities that can be used with different implementations of lists.
+Utilities for working with different list implementations.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -23,13 +23,13 @@ This module provides a few helpful utilities that can be used with different imp
 
 # [list-utils.js](https://github.com/uhop/list-toolkit/blob/master/src/list-utils.js)
 
-This module is a collection of functions implementing common list operations.
+Common list operations.
 
 ```js
 import {pushValuesFront, pushValuesBack} from 'list-toolkit/list-utils.js';
 ```
 
-The following functions are exported:
+Exported functions:
 
 | Function                             | Return value   | Description                                                |  _O_   |
 | ------------------------------------ | -------------- | ---------------------------------------------------------- | :----: |
@@ -49,57 +49,19 @@ The following functions are exported:
 | `backPusher(ExtListClass, options)`  | adapter        | Create a back pusher.                                      | _O(1)_ |
 | `frontPusher(ExtListClass, options)` | adapter        | Create a front pusher.                                     | _O(1)_ |
 
-`isValidList()` iterates over the list until it reaches the end. While doing so it checks
-that the `next` and `prev` pointers point correctly. If the list is invalid it returns `false`.
-Otherwise it returns `true`.
+`isValidList()` / `isValidSList()` traverse the list verifying link integrity. Return `false` on the first inconsistency.
 
-`isValidSList()` iterates over the list until it reaches the end. While doing so it checks
-that the `next` pointer is valid (not `null` or `undefined`).
-If the list is invalid it returns `false`. Otherwise it returns `true`.
+`pushValuesFront()` / `pushValuesBack()` push values sequentially. `pushValuesFront()` reverses order. `appendValuesFront()` / `appendValuesBack()` preserve iterable order (`appendValuesFront()` buffers into an array first). `appendValuesBack()` may be more efficient than `pushValuesBack()` when the list supports bulk append.
 
-`pushValuesFront()` and `pushValuesBack()` add values to the front or back of the list.
-Logically they can be seen as pushing values from the iterable to the list sequentially.
-Note that `pushValuesFront()` effectively adds the values in reverse order.
+`addValuesBefore()` / `addValuesAfter()` are pointer equivalents of `pushValuesBack()` / `pushValuesFront()`. `insertValuesBefore()` / `insertValuesAfter()` are pointer equivalents of `appendValuesBack()` / `appendValuesFront()`.
 
-`appendValuesFront()` and `appendValuesBack()` add values as logical lists to the front
-or back of the list.
+`findNodeBy()` / `findPtrBy()` return the first node (or pointer) where `condition(node)` is `true`, or `null`. `removeNodeBy()` removes and returns that node.
 
-For generic iterable `appendValuesFront()` creates an array, then adds it to the list
-in the correct order. That makes it different from `pushValuesFront()`.
+`backPusher()` / `frontPusher()` create adapter objects for building external headless lists using hosted-list push semantics. The returned object exposes:
 
-`appendValuesBack()` and `pushValuesBack()` are logically the same but the former can be
-more efficient if the underlying list supports it.
-
-`addValuesBefore()` and `addValuesAfter()` add values before or after the pointer. They are
-pointer-specific equivalents of `pushValuesBack()` and `pushValuesFront()` respectively.
-Note that `addValuesAfter()` effectively adds the values in reverse order just like `pushValuesFront()`.
-
-`insertValuesBefore()` and `insertValuesAfter()` insert values before or after the pointer.
-They are pointer-specific equivalents of `appendValuesBack()` and `appendValuesFront()`.
-
-`insertValuesBefore()` and `addValuesBefore()` are logically the same but the former can be
-more efficient if the underlying list supports it.
-
-`findNodeBy()` and `findPtrBy()` find the first node the condition. If `condition(node)`
-returns `true` then that node or its pointer is returned. Otherwise `null` is returned.
-
-`removeNodeBy()` removes the first node that satisfies the condition. If `condition(node)`
-returns `true` then that node is removed and returned. Otherwise `null` is returned.
-
-`backPusher()` and `frontPusher()` create a back or front pusher object that can be used
-to push values to the list in the correct order, e.g., with `pushValuesFront()` or
-`pushValuesBack()`. It allows to push nodes to external headless lists using standard
-operations of the hosted lists.
-
-The returned object has the following properties:
-
-- `nextName` - name of the next link
-- `prevName` - name of the previous link (optional, SLL does not use it)
-- `releaseList()` - returns the external list of `ExtListClass`, clears the internal list
-
-`backPusher()` exposes the `pushBackNode(node)` method that adds a node to the back of the internal list.
-
-`frontPusher()` exposes the `pushFrontNode(node)` method that adds a node to the front of the internal list.
+- `nextName`, `prevName` (optional for SLL)
+- `releaseList()` — returns the `ExtListClass` instance and clears the internal list
+- `pushBackNode(node)` (back pusher) or `pushFrontNode(node)` (front pusher)
 
 ## Exports
 

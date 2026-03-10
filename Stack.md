@@ -1,6 +1,4 @@
-This module provides an adapter for a list so it can be used with a stack-like interface.
-See the [Wikipedia's Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>)
-article for more information.
+[Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>) adapter over any list.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -20,8 +18,7 @@ article for more information.
 
 # [stack.js](https://github.com/uhop/list-toolkit/blob/master/src/stack.js)
 
-This module provides an adapter for a list so it can be used with a stack-like interface.
-By default it uses [ValueList](./DLL:-lists#class-valuelist):
+Stack adapter; defaults to [ValueList](./DLL:-lists#class-valuelist):
 
 ```js
 import Stack from 'list-toolkit/stack.js';
@@ -31,7 +28,7 @@ const stack = new Stack();
 
 ## Class `Stack`
 
-The following properties are available:
+Methods:
 
 | Member                                    | Return type             | Description                                                  |  _O_   |
 | ----------------------------------------- | ----------------------- | ------------------------------------------------------------ | :----: |
@@ -51,20 +48,12 @@ The following properties are available:
 
 ### Notes on properties and methods
 
-`constructor(UnderlyingList)` takes a list class (not an instance) as an argument. By default,
-it uses [ValueList](./DLL:-lists#class-valuelist). A new instance of the list is created internally.
+Constructor takes a list **class** (not instance); a new instance is created internally.
 
-`top` and `peek()` is the same code packaged as a getter and as an argument-less function.
-They both assume that a front node has the `value` property, which is returned as a result.
-All value-based lists satisfy this requirement. If your nodes don't have `value`,
-you can always access the node directly with `list.front`.
+`top`/`peek()` return `front.value`. For node-based lists, access the node directly via `list.front`.
 
-`push()` uses `pushFront()` and `pop()` uses `popFront()` on the underlying list.
-For value-based lists they operate with values, not nodes. `pop()` returns the `value`
-property of the removed node.
-
-If the underlying list is SLL, `getReverseIterator()` will return `undefined`.
+`push()`/`pop()` delegate to `pushFront()`/`popFront()`. For SLL, `getReverseIterator()` returns `undefined`.
 
 ## Exports
 
-`Stack` is exported as `Stack` and as the default export.
+`Stack` is the default export.

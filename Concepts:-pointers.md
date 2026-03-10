@@ -1,10 +1,8 @@
-This document describes the concept of pointers in the `list-toolkit` library.
+Pointers in `list-toolkit`.
 
 # Concepts
 
-Pointers are used to manipulate the nodes they point to: remove a node, insert nodes before/after it, move the pointer forward/backward, etc.
-
-These pointers are essentially an API build around a node. A pointer can be constructed from a node.
+Pointers wrap a node reference and expose an API to remove, insert before/after, and navigate forward/backward.
 
 # Minimally supported API
 
@@ -18,39 +16,27 @@ These pointers are essentially an API build around a node. A pointer can be cons
 | `next()`            | move the pointer to the next node                                        |   _O(1)_   |  ✔   |   ✔   |
 | `prev()`            | move the pointer to the previous node                                    |   _O(1)_   |  ✔   |   ✔   |
 
-This API is supported by all pointers that belong to: `List`, `SList`, `ExtList`, `ExtSList` and
-their value-based variants.
+Supported by pointers of `List`, `SList`, `ExtList`, `ExtSList`, and their value-based variants.
 
 # When pointers are invalidated
 
-Pointers are invalidated when they point to a node that has been removed from the list or
-moved to another list. It can happen when the list is modified using its API, the pointer or
-another pointer pointing to the same list.
+A pointer becomes invalid when its node is removed from the list or moved to another list. This can happen through the list API, the pointer itself, or another pointer to the same list.
 
-Pointers are never invalidated when the list was not modified.
+Pointers remain valid as long as the list is unmodified. When mutating via a node, that pointer updates correctly but other pointers do not — use caution.
 
-When a list is manipulated using a node, it is updated correctly. Obviously, other pointers
-are not updated. In most cases it works well, but in some cases it is not. Be vigilant when
-updating lists.
+# SLL pointer notes
 
-# Singly linked list pointer notes
+Many operations require the previous node, supplied at construction and updated by some operations. If unavailable, those operations throw. Check with `isPrevNodeValid()`.
 
-For many operations, the previous node is required. Usually it is supplied directly on
-constructing a pointer and updated with some operations, but in some cases it is not.
-In this case some operations will throw an error.
+Without a valid previous node: no backward movement, no insert-before, no previous-node access.
 
-There is a getter that returns a boolean value indicating whether the previous node is available:
-`isPreviousNodeValid`.
-
-If the previous node is invalid we cannot move backwards, insert nodes before the current, access the previous node, etc.
-
-# Double linked list pointer nodes
+# DLL pointer notes
 
 `isPrevNodeValid()` is always `true`.
 
 # Full API
 
-The full API is supported by pointers of `List`, `SList` and their value-based variants:
+Supported by pointers of `List`, `SList`, and their value-based variants:
 
 | Method                | Description                                                              | Complexity | List | SList |
 | --------------------- | ------------------------------------------------------------------------ | :--------: | :--: | :---: |
@@ -64,4 +50,4 @@ The full API is supported by pointers of `List`, `SList` and their value-based v
 | `insertBefore(list)`  | insert a compatible list before the current node                         |   _O(1)_   |  ✔   |   ✔   |
 | `insertAfter(list)`   | insert a compatible list after the current node                          |   _O(1)_   |  ✔   |   ✔   |
 
-Pointers of external lists do not support this part of the API.
+External list pointers do not support these methods.

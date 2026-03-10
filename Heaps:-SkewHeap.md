@@ -1,10 +1,4 @@
-A skew heap is a merge-based heap data structure.
-See the [Wikipedia's Skew heap](https://en.wikipedia.org/wiki/Skew_heap) article for more details.
-
-Unlike [MinHeap](./Heaps:-MinHeap), which is array-based, `SkewHeap` is a node-based tree
-where the merge operation is the fundamental primitive. A skew heap is a simpler variant of
-a [LeftistHeap](./Heaps:-LeftistHeap) that unconditionally swaps children during merges
-instead of maintaining rank information.
+Node-based [skew heap](https://en.wikipedia.org/wiki/Skew_heap) with efficient merge. Simpler variant of [LeftistHeap](./Heaps:-LeftistHeap) — unconditionally swaps children during merges instead of tracking rank.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -25,7 +19,7 @@ instead of maintaining rank information.
 
 # [heap/skew-heap.js](https://github.com/uhop/list-toolkit/blob/master/src/heap/skew-heap.js)
 
-This is the implementation of the `SkewHeap` class.
+Implementation of `SkewHeap`.
 
 ```js
 import SkewHeap from 'list-toolkit/heap/skew-heap.js';
@@ -35,20 +29,11 @@ const heap = new SkewHeap();
 
 ## Class `SkewHeapNode`
 
-`SkewHeapNode` is used internally to represent nodes in the skew heap. It defines the following properties:
-
-- `value` &mdash; the value of the node
-- `left` &mdash; the left child
-- `right` &mdash; the right child
-
-And the following methods:
-
-- `clear()` &mdash; reset children to `null`
-- `clone()` &mdash; recursively clone the subtree
+Internal node. Properties: `value`, `left`, `right`. Methods: `clear()`, `clone()`.
 
 ## Class `SkewHeap`
 
-This class provides the following methods:
+Methods:
 
 | Member                                 | Return type  | Description                                          |     _O_      |
 | -------------------------------------- | ------------ | ---------------------------------------------------- | :----------: |
@@ -67,20 +52,11 @@ This class provides the following methods:
 
 ### Notes on properties and methods
 
-An `options` object can be passed to the constructor. Its `less` and `compare` properties
-are optional. The defaults are:
+Optional `options`: `less` (default `(a, b) => a < b`), `compare` (standard comparator; if specified, derives `less`).
 
-- `less = (a, b) => a < b`
-- `compare = null`
+`...args` accepts other `SkewHeap` instances; source heaps are cleared after merge.
 
-If `compare` is specified, it is used to derive `less`, overwriting its value.
-
-Methods that take `...args` use them to merge into the heap. `args` should be other `SkewHeap` instances.
-The source heaps are cleared after the merge.
-
-`pushPop(value)` is a combination of `push(value)` and `pop()`. `replaceTop(value)` is a combination of
-`pop()` and `push(value)`. They are provided because they can be implemented more efficiently
-than calling `push()` and `pop()` separately.
+`pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls.
 
 ### Static methods
 
@@ -90,5 +66,4 @@ than calling `push()` and `pop()` separately.
 
 ## Exports
 
-`SkewHeap` is exported as `SkewHeap` and as the default export.
-`SkewHeapNode` is exported by name.
+`SkewHeap` is the default export. `SkewHeapNode` is exported by name.

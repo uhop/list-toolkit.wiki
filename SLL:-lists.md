@@ -1,15 +1,6 @@
-Simple hosted singly linked lists are an important feature of the toolkit.
-`SList` is used to link external objects in a list. It is possible
-to have the same object as a member of several lists with non-intersecting link names.
-In this scenario objects play role of nodes in the list and can be used to manipulate the list
-directly, e.g., define ranges, iterate, add/remove nodes, etc.
+Hosted singly linked lists. `SList` links external objects via a configurable next-link property; the same object can belong to multiple lists with non-overlapping link names. `ValueSList` wraps arbitrary values.
 
-A value list can be used as an ordered container for arbitrary values.
-
-This document describes the classes and methods of the implementation of singly linked lists.
-Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
-[Concepts: list API](./Concepts:-list-API) first. Facilities described here are built on top of the
-[SLL: foundation](./SLL:-foundation) document.
+Prerequisites: [Backgrounder](./Backgrounder), [Concepts: list API](./Concepts:-list-API). Built on [SLL: foundation](./SLL:-foundation).
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -35,8 +26,7 @@ Make sure to familiarize yourself with the [Backgrounder](./Backgrounder) and
 
 # [slist.js](https://github.com/uhop/list-toolkit/blob/master/src/slist.js)
 
-This is a user-facing module. It exposes all exports from `slist/core.js` (see below)
-and the `SList` class as the default export.
+User-facing module. Re-exports everything from `slist/core.js`; default export is `SList`.
 
 ```js
 import SList from 'list-toolkit/slist.js';
@@ -44,7 +34,7 @@ import SList from 'list-toolkit/slist.js';
 
 # [slist/core.js](https://github.com/uhop/list-toolkit/blob/master/src/slist/core.js)
 
-This module contains the core implementation of the hosted singly linked list.
+Core implementation of the hosted singly linked list.
 
 ```js
 import SList from 'list-toolkit/slist/core.js';
@@ -186,42 +176,17 @@ Static methods:
 
 ### Notes on properties and methods
 
-All node-based methods do not copy nodes. All nodes are modified in-place to manipulate their
-position in the list.
+Nodes are modified in place — never copied. Existing pointers continue to reference the node; `list` is updated to the current list.
 
-If a node was referenced by a pointer, it will continue to point to the node
-but its `list` property will be set to the current list.
-
-All push methods (`pushXXX()`) return a pointer to the inserted node.
-All pop methods (`popXXX()`) return the removed node, which is stand-alone
-(next/previous links point to itself). The same applies to `removeNode()`,
-which is similar to pop methods but operates on the specified node.
-
-All append methods (`appendXXX()`) return a pointer to the first node of the appended list.
-The source lists are modified and will be empty.
-
-Some removal methods (`clear()`, `removeRange()`) take an optional `drop` parameter,
-which is `false` by default. If `drop` is `true`, the removed nodes will be dropped.
-It means that all nodes will be removed and made stand-alone. It makes them directly
-usable with compatible lists, but requires a linear time.
-
-`releaseRawList()` is a helper method that removes the head node (making the list empty)
-and returns the first node of a circular list. That list can be used by `ExtSList` later.
-Additionally, it can be used by different libraries if necessary.
-
-`releaseNTList()` is a helper method that removes the head node (making the list empty)
-and returns the rest as a `null`-terminated list. The list is returned as the `{head, tail}` pair
-with the first node as `head` and the last node as `tail`.
-
-`validateRange()` is a helper method that checks if the range is compatible with the list
-and does not include the head of the list.
-
-`makeFromPtrRange()` is a helper method that creates a list and appends the range.
-The range must be compatible with the list. The range will be removed from its source list
-and moved to the new list.
-
-`SList.fromExtList()` is a helper method that creates a compatible list from a circular list.
-The source list will be cleared.
+- `pushXXX()` — returns a pointer to the inserted node.
+- `popXXX()` / `removeNode()` — returns the removed stand-alone node (next link points to itself).
+- `appendXXX()` — returns a pointer to the first appended node; source list becomes empty.
+- `clear()` / `removeRange()` — optional `drop` (default `false`); when `true`, removed nodes are made stand-alone.
+- `releaseRawList()` — empties the list and returns the first node of the resulting headless circular list (usable by `ExtSList`).
+- `releaseNTList()` — empties the list and returns `{head, tail}` of a null-terminated list.
+- `validateRange(range)` — checks compatibility and ensures the range excludes the head.
+- `makeFromPtrRange(ptrRange)` — creates a new list by moving the range from its source.
+- `SList.fromExtList(extList)` — creates a hosted list from a headless circular list; source is cleared.
 
 ## Exports
 
@@ -231,8 +196,7 @@ Its pointer class is exported as `Ptr` and it can be accessed as `SList.Ptr`.
 
 # [value-slist.js](https://github.com/uhop/list-toolkit/blob/master/src/value-slist.js)
 
-This is a user-facing module. It exposes all exports from `slist/value.js` (see below)
-and the `ValueSList` class as the default export.
+User-facing module. Re-exports everything from `slist/value.js`; default export is `ValueSList`.
 
 ```js
 import ValueSList from 'list-toolkit/value-slist.js';
@@ -240,7 +204,7 @@ import ValueSList from 'list-toolkit/value-slist.js';
 
 # [slist/value.js](https://github.com/uhop/list-toolkit/blob/master/src/slist/value.js)
 
-This module contains the implementation of the value-based version of `SList`.
+Value-based version of `SList`.
 
 ```js
 import ValueSList from 'list-toolkit/slist/value.js';
@@ -248,8 +212,7 @@ import ValueSList from 'list-toolkit/slist/value.js';
 
 ## Class `ValueSList`
 
-Essentially, `ValueSList` is a subclass of `SList` that provides niceties for value-based lists.
-On top of `SList`, `ValueSList` provides/overrides the following:
+Subclass of `SList` for value-based lists. Overrides/adds:
 
 | Member                    | Return Value                                    | Description                                                                |  _O_   |
 | ------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------- | :----: |
@@ -265,15 +228,10 @@ On top of `SList`, `ValueSList` provides/overrides the following:
 
 ### Notes on properties and methods
 
-`adoptValue()` is a helper method that converts a value to a node. Usually it creates a new node
-using [ValueNode](./SLL:-foundation#class-valuenode). If the value is already a `ValueNode`
-instance, it will try to reuse it, e.g., it should be stand-alone.
+`adoptValue()` wraps a value in a new [ValueNode](./SLL:-foundation#class-valuenode). Reuses an existing `ValueNode` if stand-alone.
 
-`clone()` creates new value nodes and appends them to the new list.
+`clone()` creates new `ValueNode` copies.
 
 ## Exports
 
-`ValueSList` is exported as `ValueSList` and as the default export.
-It exports `Ptr` the same way as `SList`. See details above.
-
-Additionally, it exports `ValueNode` and it can be accessed as `ValueSList.ValueNode`.
+`ValueSList` is the default export. Also exports `Ptr` (same as `SList`) and `ValueNode` (accessible as `ValueSList.ValueNode`).
