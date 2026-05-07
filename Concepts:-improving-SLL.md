@@ -1,12 +1,8 @@
 A classic `null`-terminated singly linked list looks something like that:
 
 ```mermaid
-flowchart LR
-  a((a))
-  b((b))
-  c((c))
-  d((d))
-  head --> a --> b --> c --> d --> null
+graph LR
+  head --> a --> b --> c --> d --> nil["null"]
 ```
 
 Traversing the list or computing its length takes _O(n)_. Caching the length avoids repeated counting but forces _O(k)_ updates when splicing ranges. More on that later.
