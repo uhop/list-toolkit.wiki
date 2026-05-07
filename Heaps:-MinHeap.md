@@ -107,6 +107,29 @@ heap.updateTop();
 
 `updateByIndex(index, isDecreased)` is the index-based equivalent of `updateTop()`.
 
+## Static methods
+
+`MinHeap` exposes its core operations as static methods that work directly on a heap-ordered array. Use these when you want heap behavior without instantiating a `MinHeap` (cheaper for one-shot use, easier to integrate with arrays that callers already own). All accept a `less` (and where applicable `equal`) function that defaults to `(a, b) => a < b` / `(a, b) => a === b`.
+
+| Static                                                        | Return type      | Description                                                                                                                                               |     _O_      |
+| ------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------: |
+| `MinHeap.build(array, less?)`                                 | array            | Heapify `array` in place. Returns the same array.                                                                                                         |    _O(n)_    |
+| `MinHeap.from(array, options?)`                               | `MinHeap`        | Build a `MinHeap` instance from `array` (heapifies a copy or the original — see source).                                                                  |    _O(n)_    |
+| `MinHeap.sort(heapArray, less?)`                              | array            | Heap-sort `heapArray` in place. Returns the array in **reverse-sorted** (descending) order.                                                               | _O(n log n)_ |
+| `MinHeap.push(heapArray, item, less?)`                        | array            | Push `item` onto a heap-ordered array.                                                                                                                    |  _O(log n)_  |
+| `MinHeap.pop(heapArray, less?)`                               | T \| `undefined` | Pop and return the minimum (`undefined` on empty).                                                                                                        |  _O(log n)_  |
+| `MinHeap.pushPop(heapArray, item, less?)`                     | T                | Push then pop in one operation. Returns the minimum element (which may be `item` if it would be the new minimum).                                         |  _O(log n)_  |
+| `MinHeap.replaceTop(heapArray, item, less?)`                  | T \| `undefined` | Pop the minimum then push `item`. On an empty array, seeds index 0 with `item` and returns `undefined`.                                                   |  _O(log n)_  |
+| `MinHeap.has(heapArray, item, equal?)`                        | boolean          | Linear search for `item` by `equal`.                                                                                                                      |    _O(n)_    |
+| `MinHeap.findIndex(heapArray, item, equal?)`                  | number           | Return the index of `item` (or -1).                                                                                                                       |    _O(n)_    |
+| `MinHeap.remove(heapArray, item, less?, equal?)`              | array            | Remove `item` (first match by `equal`) and re-heapify.                                                                                                    |    _O(n)_    |
+| `MinHeap.removeByIndex(heapArray, index, less?)`              | array            | Remove element at `index` and re-heapify. **Out-of-range index returns the array unchanged.**                                                             |  _O(log n)_  |
+| `MinHeap.replace(heapArray, item, newItem, less?, equal?)`    | array            | Replace `item` (first match by `equal`) with `newItem` and re-heapify.                                                                                    |    _O(n)_    |
+| `MinHeap.replaceByIndex(heapArray, index, newItem, less?)`    | array            | Replace element at `index` with `newItem` and re-heapify. **Out-of-range index returns the array unchanged.**                                             |  _O(log n)_  |
+| `MinHeap.updateByIndex(heapArray, index, isDecreased, less?)` | array            | Restore heap order after mutating the element at `index`. `isDecreased: true` sifts up; `false` sifts down. **Out-of-range returns the array unchanged.** |  _O(log n)_  |
+
+The mutating statics (`build` / `push` / `pop` / `replaceTop` / `remove*` / `replace*` / `updateByIndex` / `sort`) all modify `heapArray` in place; the array reference is returned for chaining.
+
 ## Exports
 
 `MinHeap` is the default export.

@@ -70,6 +70,10 @@ List-backed adapters:
 
 - [SplayTree](./Trees:-SplayTree) &mdash; a splay tree. See [Wiki's Splay tree](https://en.wikipedia.org/wiki/Splay_tree) for more details.
 
+## Release history
+
+- [Release notes](./Release-notes) &mdash; per-version release notes (canonical long-form; the README carries a cliff-notes summary).
+
 ## Direct links
 
 <details>

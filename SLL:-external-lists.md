@@ -112,11 +112,11 @@ Pointer-related:
 
 Remove nodes:
 
-| Member              | Return Value     | Description                          |  _O_   |
-| ------------------- | ---------------- | ------------------------------------ | :----: |
-| `removeNode(ptr)`   | `this` or `null` | Remove a node.                       | _O(1)_ |
-| `removeAfter()`     | `this` or `null` | An alias for `removeNodeAfter()`.    | _O(1)_ |
-| `removeNodeAfter()` | `this` or `null` | Remove a node after the current one. | _O(1)_ |
+| Member              | Return Value   | Description                          |  _O_   |
+| ------------------- | -------------- | ------------------------------------ | :----: |
+| `removeNode(ptr)`   | node or `null` | Remove a node.                       | _O(1)_ |
+| `removeAfter()`     | node or `null` | An alias for `removeNodeAfter()`.    | _O(1)_ |
+| `removeNodeAfter()` | node or `null` | Remove a node after the current one. | _O(1)_ |
 
 Additions and insertions:
 

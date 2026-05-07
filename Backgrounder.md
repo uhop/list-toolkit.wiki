@@ -417,5 +417,24 @@ Hosted lists provide:
 
 # Auxiliary classes
 
-- `Cache` — LRU cache built on `ValueList` + `Map`. See [LRU policy](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU).
-- `MinHeap` — binary [min-heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>).
+Caches (all built on `ValueList` + `Map`, varying eviction policy):
+
+- `CacheLRU` — least-recently-used eviction. Default export of `cache.js`. See [LRU policy](https://en.wikipedia.org/wiki/Cache_replacement_policies#LRU).
+- `CacheFIFO` — first-in-first-out eviction.
+- `CacheLFU` — least-frequently-used eviction.
+- `CacheRandom` — random eviction.
+
+Adapters wrapping a `ValueList` (or `ValueSList`):
+
+- `Queue` — FIFO queue.
+- `Stack` — LIFO stack.
+
+Heaps (priority queues, all share a `less` / `compare` interface):
+
+- `MinHeap` — array-based binary [min-heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>).
+- `LeftistHeap` — node-based merge heap (efficient _O(log n)_ merge).
+- `SkewHeap` — node-based merge heap (simpler than leftist, same amortized cost).
+
+Trees:
+
+- `SplayTree` — self-adjusting binary search tree; recently accessed elements move to the root.

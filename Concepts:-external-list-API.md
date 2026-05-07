@@ -104,11 +104,11 @@ Modelled after [Concepts: list API](./Concepts:-list-API).
 | ------------------------------------- | ------------------------------ | :--------: | :-----: | :------: |
 | `[Symbol.iterator]()`                 | get a default iterator         |   _O(1)_   |    ✔    |    ✔     |
 | `getIterator(range = {})`             | get an iterator                |   _O(1)_   |    ✔    |    ✔     |
-| `getValueIterator(range = {})`        | get a value iterator           |   _O(1)_   |    ✔    |    ✔     |
+| `getValueIterator(range = {})`        | get a value iterator           |   _O(1)_   |         |          |
 | `getNodeIterator(range = {})`         | get a node iterator            |   _O(1)_   |    ✔    |    ✔     |
 | `getPtrIterator(range = {})`          | get a pointer iterator         |   _O(1)_   |    ✔    |    ✔     |
 | `getReverseIterator(range = {})`      | get a reverse iterator         |   _O(1)_   |    ✔    |          |
-| `getReverseValueIterator(range = {})` | get a reverse value iterator   |   _O(1)_   |    ✔    |          |
+| `getReverseValueIterator(range = {})` | get a reverse value iterator   |   _O(1)_   |         |          |
 | `getReverseNodeIterator(range = {})`  | get a reverse node iterator    |   _O(1)_   |    ✔    |          |
 | `getReversePtrIterator(range = {})`   | get a reverse pointer iterator |   _O(1)_   |    ✔    |          |
 

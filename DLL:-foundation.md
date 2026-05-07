@@ -44,14 +44,14 @@ import {HeadNode} from 'list-toolkit/list/nodes.js';
 
 Foundation for doubly linked list nodes.
 
-| Member                 | Return Value  | Description                        |  _O_   |
-| ---------------------- | ------------- | ---------------------------------- | :----: |
-| `constructor(options)` | `this`        | Creates a new node.                | _O(1)_ |
-| `nextName`             | string/symbol | The name of the next link.         | _O(1)_ |
-| `prevName`             | string/symbol | The name of the previous link.     | _O(1)_ |
-| `[nextName]`           | node          | The next node.                     | _O(1)_ |
-| `[prevName]`           | node          | The previous node.                 | _O(1)_ |
-| `isStandAlone()`       | boolean       | Checks if the node is stand-alone. | _O(1)_ |
+| Member                 | Return Value  | Description                                   |  _O_   |
+| ---------------------- | ------------- | --------------------------------------------- | :----: |
+| `constructor(options)` | `this`        | Creates a new node.                           | _O(1)_ |
+| `nextName`             | string/symbol | The name of the next link.                    | _O(1)_ |
+| `prevName`             | string/symbol | The name of the previous link.                | _O(1)_ |
+| `[nextName]`           | node          | The next node.                                | _O(1)_ |
+| `[prevName]`           | node          | The previous node.                            | _O(1)_ |
+| `isStandAlone`         | boolean       | Getter — `true` when the node is stand-alone. | _O(1)_ |
 
 The constructor creates a stand-alone node (both links point to itself).
 

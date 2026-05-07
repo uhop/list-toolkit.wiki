@@ -20,16 +20,16 @@ Hosted value list methods:
 | Method             | Description                               | Complexity | `ValueList` | `ValueSList` |
 | ------------------ | ----------------------------------------- | :--------: | :---------: | :----------: |
 | `pushFront(value)` | add a new node at the beginning           |   _O(1)_   |      ✔      |      ✔       |
-| `pushBack(value)`  | add a new node at the end                 |   _O(1)_   |      ✔      |              |
+| `pushBack(value)`  | add a new node at the end                 |   _O(1)_   |      ✔      |      ✔       |
 | `popFront()`       | remove and return the value of first node |   _O(1)_   |      ✔      |      ✔       |
 | `popBack()`        | remove and return the value of last node  |   _O(1)_   |      ✔      |              |
 
 External value list methods:
 
-| Method            | Description                            | Complexity | `ExtValueList` | `ExtValueSList` |
-| ----------------- | -------------------------------------- | :--------: | :------------: | :-------------: |
-| `addBack(value)`  | add a new node before the current head |   _O(1)_   |       ✔        |                 |
-| `addAfter(value)` | add a new node after the current head  |   _O(1)_   |       ✔        |        ✔        |
+| Method             | Description                            | Complexity | `ExtValueList` | `ExtValueSList` |
+| ------------------ | -------------------------------------- | :--------: | :------------: | :-------------: |
+| `addBefore(value)` | add a new node before the current head |   _O(1)_   |       ✔        |                 |
+| `addAfter(value)`  | add a new node after the current head  |   _O(1)_   |       ✔        |        ✔        |
 
 Common value list methods:
 

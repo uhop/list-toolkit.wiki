@@ -80,9 +80,9 @@ Legend:
 | `pushFront(value)`          | add a value to the front                |    _O(1)_    |  ✔   |   ✔   |
 | `pushBack(value)`           | add a value to the back                 |    _O(1)_    |  ✔   |   ✔   |
 | `popFrontNode()`            | remove and return the first node        |    _O(1)_    |  ✔   |   ✔   |
-| `popBackNode()`             | remove and return the last node         |    _O(1)_    |  ✔   |   ✔   |
+| `popBackNode()`             | remove and return the last node         |    _O(1)_    |  ✔   |       |
 | `popFront()`                | remove and return the first value       |    _O(1)_    |  ✔   |   ✔   |
-| `popBack()`                 | remove and return the last value        |    _O(1)_    |  ✔   |   ✔   |
+| `popBack()`                 | remove and return the last value        |    _O(1)_    |  ✔   |       |
 | `appendFront(list)`         | add a list to the front                 |    _O(1)_    |  ✔   |   ✔   |
 | `appendBack(list)`          | add a list to the back                  |    _O(1)_    |  ✔   |   ✔   |
 | `moveToFront(node)`         | move a node to the front                |    _O(1)_    |  ✔   |  ✔\*  |
@@ -130,11 +130,11 @@ Some methods are aliases:
 | ------------------------------------- | ------------------------------ | :--------: | :--: | :---: |
 | `[Symbol.iterator]()`                 | get a default iterator         |   _O(1)_   |  ✔   |   ✔   |
 | `getIterator(range = {})`             | get an iterator                |   _O(1)_   |  ✔   |   ✔   |
-| `getValueIterator(range = {})`        | get a value iterator           |   _O(1)_   |  ✔   |   ✔   |
+| `getValueIterator(range = {})`        | get a value iterator           |   _O(1)_   |      |       |
 | `getNodeIterator(range = {})`         | get a node iterator            |   _O(1)_   |  ✔   |   ✔   |
 | `getPtrIterator(range = {})`          | get a pointer iterator         |   _O(1)_   |  ✔   |   ✔   |
 | `getReverseIterator(range = {})`      | get a reverse iterator         |   _O(1)_   |  ✔   |       |
-| `getReverseValueIterator(range = {})` | get a reverse value iterator   |   _O(1)_   |  ✔   |       |
+| `getReverseValueIterator(range = {})` | get a reverse value iterator   |   _O(1)_   |      |       |
 | `getReverseNodeIterator(range = {})`  | get a reverse node iterator    |   _O(1)_   |  ✔   |       |
 | `getReversePtrIterator(range = {})`   | get a reverse pointer iterator |   _O(1)_   |  ✔   |       |
 
@@ -151,7 +151,7 @@ Aliases:
 
 | Method                 | Description                                 | Complexity | List | SList |
 | ---------------------- | ------------------------------------------- | :--------: | :--: | :---: |
-| `clone()`              | clone the list                              |   _O(n)_   |  ✔   |   ✔   |
+| `clone()`              | clone the list (value/external subclasses)  |   _O(n)_   |      |       |
 | `make()`               | make a new compatible list                  |   _O(1)_   |  ✔   |   ✔   |
 | `makeFrom(values)`     | make a new compatible list from an iterable |   _O(n)_   |  ✔   |   ✔   |
 | `makeFromRange(range)` | make a new compatible list from a range     |   _O(1)_   |  ✔   |   ✔   |

@@ -48,12 +48,12 @@ which is based on [Node](./SLL:-foundation#class-node), and inherits all their p
 <p><details>
 <summary><code>Node</code> reference</summary>
 
-| Member                 | Return Value  | Description                        |  _O_   |
-| ---------------------- | ------------- | ---------------------------------- | :----: |
-| `constructor(options)` | `this`        | Creates a new node.                | _O(1)_ |
-| `nextName`             | string/symbol | The name of the next link.         | _O(1)_ |
-| `[nextName]`           | node          | The next node.                     | _O(1)_ |
-| `isStandAlone()`       | boolean       | Checks if the node is stand-alone. | _O(1)_ |
+| Member                 | Return Value  | Description                                   |  _O_   |
+| ---------------------- | ------------- | --------------------------------------------- | :----: |
+| `constructor(options)` | `this`        | Creates a new node.                           | _O(1)_ |
+| `nextName`             | string/symbol | The name of the next link.                    | _O(1)_ |
+| `[nextName]`           | node          | The next node.                                | _O(1)_ |
+| `isStandAlone`         | boolean       | Getter — `true` when the node is stand-alone. | _O(1)_ |
 
 </details></p>
 
@@ -185,7 +185,9 @@ Nodes are modified in place — never copied. Existing pointers continue to refe
 - `releaseRawList()` — empties the list and returns the first node of the resulting headless circular list (usable by `ExtSList`).
 - `releaseNTList()` — empties the list and returns `{head, tail}` of a null-terminated list.
 - `validateRange(range)` — checks compatibility and ensures the range excludes the head.
-- `makeFromPtrRange(ptrRange)` — creates a new list by moving the range from its source.
+- `makeFromRange(range)` — creates a new list by moving a node range from its source. Requires `range.list` (SLL has no back-pointer; the source list is walked to derive `prevFrom`).
+- `SList.fromPtrRange(ptrRange, options)` — static counterpart that takes a pointer range; the Ptr's `prevNode` removes the need for a walk.
+- `SList.fromRange(range, options)` — static counterpart that takes a node range with `range.list`.
 - `SList.fromExtList(extList)` — creates a hosted list from a headless circular list; source is cleared.
 
 ## Exports

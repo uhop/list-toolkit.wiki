@@ -38,7 +38,9 @@ Methods:
 | Member                                 | Return type  | Description                                          |     _O_      |
 | -------------------------------------- | ------------ | ---------------------------------------------------- | :----------: |
 | `constructor(options = null, ...args)` | `this`       | create a new heap                                    |              |
-| `length`                               | number       | the heap's size                                      |    _O(1)_    |
+| `root`                                 | node \| null | the root node of the merge tree                      |    _O(1)_    |
+| `size`                                 | number       | the heap's size (writable; kept in sync by mutators) |    _O(1)_    |
+| `length`                               | number       | alias getter for `size`                              |    _O(1)_    |
 | `isEmpty`                              | truthy/falsy | checks if the heap is empty                          |    _O(1)_    |
 | `top`                                  | any          | the heap's top element                               |    _O(1)_    |
 | `peek()`                               | any          | the heap's top element                               |    _O(1)_    |

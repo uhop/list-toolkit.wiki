@@ -113,14 +113,14 @@ Pointer-related:
 
 Remove nodes:
 
-| Member                  | Return Value     | Description                               |  _O_   |
-| ----------------------- | ---------------- | ----------------------------------------- | :----: |
-| `removeCurrent()`       | `this` or `null` | Remove the current node and move forward. | _O(1)_ |
-| `removeNode(nodeOrPtr)` | `this` or `null` | Remove a node.                            | _O(1)_ |
-| `removeBefore()`        | `this` or `null` | An alias for `removeNodeBefore()`.        | _O(1)_ |
-| `removeNodeBefore()`    | `this` or `null` | Remove a node before the current one.     | _O(1)_ |
-| `removeAfter()`         | `this` or `null` | An alias for `removeNodeAfter()`.         | _O(1)_ |
-| `removeNodeAfter()`     | `this` or `null` | Remove a node after the current one.      | _O(1)_ |
+| Member                  | Return Value   | Description                               |  _O_   |
+| ----------------------- | -------------- | ----------------------------------------- | :----: |
+| `removeCurrent()`       | node or `null` | Remove the current node and move forward. | _O(1)_ |
+| `removeNode(nodeOrPtr)` | node or `null` | Remove a node.                            | _O(1)_ |
+| `removeBefore()`        | node or `null` | An alias for `removeNodeBefore()`.        | _O(1)_ |
+| `removeNodeBefore()`    | node or `null` | Remove a node before the current one.     | _O(1)_ |
+| `removeAfter()`         | node or `null` | An alias for `removeNodeAfter()`.         | _O(1)_ |
+| `removeNodeAfter()`     | node or `null` | Remove a node after the current one.      | _O(1)_ |
 
 Additions and insertions:
 

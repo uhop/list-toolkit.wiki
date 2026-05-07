@@ -49,14 +49,14 @@ which is based on [Node](./DLL:-foundation#class-node), and inherits all their p
 <p><details>
 <summary><code>Node</code> reference</summary>
 
-| Member                 | Return Value  | Description                        |  _O_   |
-| ---------------------- | ------------- | ---------------------------------- | :----: |
-| `constructor(options)` | `this`        | Creates a new node.                | _O(1)_ |
-| `nextName`             | string/symbol | The name of the next link.         | _O(1)_ |
-| `prevName`             | string/symbol | The name of the previous link.     | _O(1)_ |
-| `[nextName]`           | node          | The next node.                     | _O(1)_ |
-| `[prevName]`           | node          | The previous node.                 | _O(1)_ |
-| `isStandAlone()`       | boolean       | Checks if the node is stand-alone. | _O(1)_ |
+| Member                 | Return Value  | Description                                   |  _O_   |
+| ---------------------- | ------------- | --------------------------------------------- | :----: |
+| `constructor(options)` | `this`        | Creates a new node.                           | _O(1)_ |
+| `nextName`             | string/symbol | The name of the next link.                    | _O(1)_ |
+| `prevName`             | string/symbol | The name of the previous link.                | _O(1)_ |
+| `[nextName]`           | node          | The next node.                                | _O(1)_ |
+| `[prevName]`           | node          | The previous node.                            | _O(1)_ |
+| `isStandAlone`         | boolean       | Getter — `true` when the node is stand-alone. | _O(1)_ |
 
 </details></p>
 

@@ -34,31 +34,35 @@ Properties: `value`, `left`, `right`, `parent`. Methods: `getMin()`, `getMax()` 
 
 Methods:
 
-| Member                 | Return type               | Description                                                           |    _O_     |
-| ---------------------- | ------------------------- | --------------------------------------------------------------------- | :--------: |
-| `constructor(options)` | `SplayTree`               | Create a new splay tree.                                              |   _O(1)_   |
-| `root`                 | `SplayTreeNode`           | The root of the splay tree.                                           |   _O(1)_   |
-| `size`                 | number                    | The number of nodes in the splay tree.                                |   _O(1)_   |
-| `isEmpty`              | truthy/falsy              | Checks if the splay tree is empty.                                    |   _O(1)_   |
-| `length`               | number                    | The number of nodes in the splay tree. An alias of `size`.            |   _O(1)_   |
-| `getMin()`             | `SplayTreeNode`           | Get the minimum node in the splay tree.                               | _O(log n)_ |
-| `getMax()`             | `SplayTreeNode`           | Get the maximum node in the splay tree.                               | _O(log n)_ |
-| `find(value)`          | `SplayTreeNode` or `null` | Find the node in the splay tree with the specified value.             | _O(log n)_ |
-| `promote(value)`       | `SplayTreeNode` or `null` | Find and promote the node in the splay tree with the specified value. | _O(log n)_ |
-| `splay(node)`          | `this`                    | Splay the specified node in the splay tree to the top.                | _O(log n)_ |
-| `insert(value)`        | `this`                    | Insert the specified value into the splay tree.                       | _O(log n)_ |
-| `remove(value)`        | `this`                    | Remove the specified value from the splay tree.                       | _O(log n)_ |
-| `clear()`              | `this`                    | Clear the splay tree.                                                 |   _O(1)_   |
-| `splitMaxTree(value)`  | `SplayTree`               | Split the splay tree at the maximum node with the specified value.    | _O(log n)_ |
-| `join(tree)`           | `this`                    | Join the specified splay tree with the splay tree.                    | _O(log n)_ |
-| `[Symbol.iterator]()`  | iterator                  | Get an iterator for the splay tree.                                   |   _O(1)_   |
-| `getReverseIterator()` | iterator                  | Get an iterator for the splay tree in reverse order.                  |   _O(1)_   |
+| Member                    | Return type               | Description                                                                                      |    _O_     |
+| ------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------ | :--------: |
+| `constructor(options)`    | `SplayTree`               | Create a new splay tree.                                                                         |   _O(1)_   |
+| `root`                    | `SplayTreeNode` \| `null` | The root of the splay tree.                                                                      |   _O(1)_   |
+| `size`                    | number                    | The number of nodes in the splay tree.                                                           |   _O(1)_   |
+| `compare`                 | function \| null          | Comparator from `options` (or null if `less` was given instead).                                 |   _O(1)_   |
+| `less`                    | function                  | Less-than function (derived from `compare` if both are given).                                   |   _O(1)_   |
+| `isEmpty`                 | truthy/falsy              | Checks if the splay tree is empty.                                                               |   _O(1)_   |
+| `length`                  | number                    | The number of nodes in the splay tree. An alias of `size`.                                       |   _O(1)_   |
+| `getMin()`                | `SplayTreeNode` \| `null` | Minimum node, or `null` on empty tree.                                                           | _O(log n)_ |
+| `getMax()`                | `SplayTreeNode` \| `null` | Maximum node, or `null` on empty tree.                                                           | _O(log n)_ |
+| `find(value)`             | `SplayTreeNode` or `null` | Find the node in the splay tree with the specified value.                                        | _O(log n)_ |
+| `promote(value)`          | `SplayTreeNode` or `null` | Find and promote the node in the splay tree with the specified value.                            | _O(log n)_ |
+| `splay(node)`             | `this`                    | Splay the specified node in the splay tree to the top.                                           | _O(log n)_ |
+| `insert(value)`           | `this`                    | Insert the specified value into the splay tree.                                                  | _O(log n)_ |
+| `remove(value)`           | `this`                    | Remove the specified value from the splay tree.                                                  | _O(log n)_ |
+| `clear()`                 | `this`                    | Clear the splay tree.                                                                            |   _O(1)_   |
+| `splitMaxTree(value)`     | `SplayTree`               | Split the splay tree at the maximum node with the specified value.                               | _O(log n)_ |
+| `join(tree)`              | `this`                    | Join the specified splay tree with the splay tree.                                               | _O(log n)_ |
+| `joinMaxTreeUnsafe(tree)` | `this`                    | Like `join` but skips the max-vs-min check; caller guarantees `tree` values exceed `this`'s max. | _O(log n)_ |
+| `[Symbol.iterator]()`     | iterator                  | Get an iterator for the splay tree.                                                              |   _O(1)_   |
+| `getReverseIterator()`    | iterator                  | Get an iterator for the splay tree in reverse order.                                             |   _O(1)_   |
 
-Static methods:
+Static members:
 
-| Member                  | Return type | Description                           |  _O_   |
-| ----------------------- | ----------- | ------------------------------------- | :----: |
-| `from(values, options)` | `SplayTree` | Create a splay tree from an iterable. | _O(k)_ |
+| Member                  | Return type | Description                                                |  _O_   |
+| ----------------------- | ----------- | ---------------------------------------------------------- | :----: |
+| `from(values, options)` | `SplayTree` | Create a splay tree from an iterable.                      | _O(k)_ |
+| `defaults`              | object      | Default `{less, compare}` used when `options` are omitted. | _O(1)_ |
 
 ### Notes on properties and methods
 

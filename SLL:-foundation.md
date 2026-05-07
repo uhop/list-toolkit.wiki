@@ -43,12 +43,12 @@ import {HeadNode} from 'list-toolkit/slist/nodes.js';
 
 Foundation for singly linked list nodes.
 
-| Member                 | Return Value  | Description                        |  _O_   |
-| ---------------------- | ------------- | ---------------------------------- | :----: |
-| `constructor(options)` | `this`        | Creates a new node.                | _O(1)_ |
-| `nextName`             | string/symbol | The name of the next link.         | _O(1)_ |
-| `[nextName]`           | node          | The next node.                     | _O(1)_ |
-| `isStandAlone()`       | boolean       | Checks if the node is stand-alone. | _O(1)_ |
+| Member                 | Return Value  | Description                                   |  _O_   |
+| ---------------------- | ------------- | --------------------------------------------- | :----: |
+| `constructor(options)` | `this`        | Creates a new node.                           | _O(1)_ |
+| `nextName`             | string/symbol | The name of the next link.                    | _O(1)_ |
+| `[nextName]`           | node          | The next node.                                | _O(1)_ |
+| `isStandAlone`         | boolean       | Getter — `true` when the node is stand-alone. | _O(1)_ |
 
 The constructor creates a stand-alone node (next link points to itself).
 
