@@ -96,6 +96,14 @@ Modelled after [Concepts: list API](./Concepts:-list-API).
 | `reverse()`                 | reverse the list                 |    _O(n)_    |    ✔    |    ✔     |
 | `sort(lessFn)`              | sort the list                    | _O(n log n)_ |    ✔    |    ✔     |
 
+`ExtSList` implements some methods with a different signature (marked with an asterisk) — SLL needs the previous node, which a pointer carries but a bare node doesn't:
+
+| ExtList                    | ExtSList                      |
+| -------------------------- | ----------------------------- |
+| `removeNode(node)`         | `removeNode(ptr)`             |
+| `removeRange(range, drop)` | `removeRange(ptrRange, drop)` |
+| `extractRange(range)`      | `extractRange(ptrRange)`      |
+
 # Iteration API
 
 Modelled after [Concepts: list API](./Concepts:-list-API).

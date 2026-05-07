@@ -16,7 +16,8 @@ Conceptual API for the `list-toolkit` library.
 
 All lists accept options specifying link property names (strings or symbols).
 
-Legend:
+<p><details>
+<summary>Legend for tables</summary>
 
 - Arguments:
   - `options` - an options object
@@ -36,6 +37,8 @@ Legend:
   - _O(1)_ - constant time
   - _O(n)_ - linear time on the length of the list
   - _O(k)_ - linear time on the number of nodes specified by an argument
+
+</details></p>
 
 # Generic inspection API
 

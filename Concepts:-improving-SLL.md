@@ -21,7 +21,7 @@ flowchart LR
   b((b))
   c((c))
   d((d))
-  x(("`**x**`"))
+  x((x))
   head --> x --> a --> b --> c --> d --> null
 ```
 
@@ -35,7 +35,7 @@ flowchart LR
   b((b))
   c((c))
   d((d))
-  x(("`**x**`"))
+  x((x))
   head --> a --> b --> c --> d --> null
   removed --> x
 ```
@@ -50,7 +50,7 @@ flowchart LR
   b((b))
   c((c))
   d((d))
-  x(("`**x**`"))
+  x((x))
   head --> a --> b --> c --> d --> x --> null
 ```
 
@@ -74,7 +74,7 @@ flowchart LR
   b((b))
   c((c))
   d((d))
-  x(("`**x**`"))
+  x((x))
   head --> a --> b --> c --> d --> x --> null
   last --> x
 ```
@@ -103,7 +103,7 @@ flowchart LR
   b((b))
   c((c))
   d((d))
-  x(("`**x**`"))
+  x((x))
   head --> a --> b --> x --> c --> d --> null
   p --> b
 ```
@@ -211,7 +211,7 @@ Added a new node:
 ```mermaid
 flowchart LR
   list((list))
-  x(("`**x**`"))
+  x((x))
   list --> x --> list
 ```
 
