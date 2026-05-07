@@ -33,12 +33,13 @@ External value list methods:
 
 Common value list methods:
 
-| Method                      | Description                            | Complexity |
-| --------------------------- | -------------------------------------- | :--------: |
-| `adoptValue(value)`         | adopt a value by creating a value node |   _O(1)_   |
-| `[Symbol.iterator]()`       | create a value iterator                |   _O(1)_   |
-| `getValueIterator()`        | create a value iterator                |   _O(1)_   |
-| `getReverseValueIterator()` | create a reversed value iterator       |   _O(1)_   |
+| Method                      | Description                                             | Complexity |
+| --------------------------- | ------------------------------------------------------- | :--------: |
+| `clone()`                   | shallow clone (a new list with the same nodes / values) |   _O(n)_   |
+| `adoptValue(value)`         | adopt a value by creating a value node                  |   _O(1)_   |
+| `[Symbol.iterator]()`       | create a value iterator                                 |   _O(1)_   |
+| `getValueIterator()`        | create a value iterator                                 |   _O(1)_   |
+| `getReverseValueIterator()` | create a reversed value iterator                        |   _O(1)_   |
 
 `ValueSList` and `ExtValueSList` don't support `getReverseValueIterator()`.
 
