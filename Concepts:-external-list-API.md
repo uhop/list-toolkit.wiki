@@ -82,19 +82,17 @@ Modelled after [Concepts: pointers](./Concepts:-pointers).
 
 Modelled after [Concepts: list API](./Concepts:-list-API).
 
-| Method                      | Description                      |  Complexity  | ExtList | ExtSList |
-| --------------------------- | -------------------------------- | :----------: | :-----: | :------: |
-| `clear(drop)`               | clear the list                   |              |    ✔    |    ✔     |
-| `clear(false)`              | clear the list                   |    _O(1)_    |    ✔    |    ✔     |
-| `clear(true)`               | clear the list and isolate nodes |    _O(n)_    |    ✔    |    ✔     |
-| `removeNode(node)`          | remove a node                    |    _O(1)_    |    ✔    |   ✔\*    |
-| `removeRange(range, drop)`  | remove a range                   |              |    ✔    |   ✔\*    |
-| `removeRange(range, false)` | remove a range                   |    _O(1)_    |    ✔    |   ✔\*    |
-| `removeRange(range, true)`  | remove a range and isolate nodes |    _O(k)_    |    ✔    |   ✔\*    |
-| `extractRange(range)`       | extract a range                  |    _O(1)_    |    ✔    |   ✔\*    |
-| `extractBy(condition)`      | extract nodes by a condition     |    _O(n)_    |    ✔    |    ✔     |
-| `reverse()`                 | reverse the list                 |    _O(n)_    |    ✔    |    ✔     |
-| `sort(lessFn)`              | sort the list                    | _O(n log n)_ |    ✔    |    ✔     |
+| Method                     | Description                      |  Complexity  | ExtList | ExtSList |
+| -------------------------- | -------------------------------- | :----------: | :-----: | :------: |
+| `clear()`                  | clear the list                   |    _O(1)_    |    ✔    |    ✔     |
+| `clear(true)`              | clear the list and isolate nodes |    _O(n)_    |    ✔    |    ✔     |
+| `removeNode(node)`         | remove a node                    |    _O(1)_    |    ✔    |   ✔\*    |
+| `removeRange(range)`       | remove a range                   |    _O(1)_    |    ✔    |   ✔\*    |
+| `removeRange(range, true)` | remove a range and isolate nodes |    _O(k)_    |    ✔    |   ✔\*    |
+| `extractRange(range)`      | extract a range                  |    _O(1)_    |    ✔    |   ✔\*    |
+| `extractBy(condition)`     | extract nodes by a condition     |    _O(n)_    |    ✔    |    ✔     |
+| `reverse()`                | reverse the list                 |    _O(n)_    |    ✔    |    ✔     |
+| `sort(lessFn)`             | sort the list                    | _O(n log n)_ |    ✔    |    ✔     |
 
 `ExtSList` implements some methods with a different signature (marked with an asterisk) — SLL needs the previous node, which a pointer carries but a bare node doesn't:
 
@@ -112,13 +110,13 @@ Modelled after [Concepts: list API](./Concepts:-list-API).
 | ------------------------------------- | ------------------------------ | :--------: | :-----: | :------: |
 | `[Symbol.iterator]()`                 | get a default iterator         |   _O(1)_   |    ✔    |    ✔     |
 | `getIterator(range = {})`             | get an iterator                |   _O(1)_   |    ✔    |    ✔     |
-| `getValueIterator(range = {})`        | get a value iterator           |   _O(1)_   |         |          |
-| `getNodeIterator(range = {})`         | get a node iterator            |   _O(1)_   |    ✔    |    ✔     |
-| `getPtrIterator(range = {})`          | get a pointer iterator         |   _O(1)_   |    ✔    |    ✔     |
-| `getReverseIterator(range = {})`      | get a reverse iterator         |   _O(1)_   |    ✔    |          |
-| `getReverseValueIterator(range = {})` | get a reverse value iterator   |   _O(1)_   |         |          |
-| `getReverseNodeIterator(range = {})`  | get a reverse node iterator    |   _O(1)_   |    ✔    |          |
-| `getReversePtrIterator(range = {})`   | get a reverse pointer iterator |   _O(1)_   |    ✔    |          |
+| `getNodeIterator(range = {})`        | get a node iterator            |   _O(1)_   |    ✔    |    ✔     |
+| `getPtrIterator(range = {})`         | get a pointer iterator         |   _O(1)_   |    ✔    |    ✔     |
+| `getReverseIterator(range = {})`     | get a reverse iterator         |   _O(1)_   |    ✔    |          |
+| `getReverseNodeIterator(range = {})` | get a reverse node iterator    |   _O(1)_   |    ✔    |          |
+| `getReversePtrIterator(range = {})`  | get a reverse pointer iterator |   _O(1)_   |    ✔    |          |
+
+Value-based iteration (`getValueIterator`, `getReverseValueIterator`) lives on `ExtValueList` / `ExtValueSList` — see [Concepts: value list API](./Concepts:-value-list-API).
 
 # Meta helpers API
 
