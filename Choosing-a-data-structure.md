@@ -21,6 +21,8 @@ Two axes pick the class (the [Backgrounder](./Backgrounder) explains all four):
 
 Headless (`Ext*`) variants are views into existing circular chains — reach for them when interoperating with lists you don't own.
 
+**Bulk value pipelines**: when a sequence is just values flowing through — fill, iterate, drain, no mid-sequence surgery — the [UnrolledList](./UnrolledList) stores them in chunked arrays: one allocation per 64 values, contiguous iteration, no growth copies. Measured ~2.6× faster than `ValueList` on that pattern (`bench/bench-unrolled.js`); [RingBuffer](./RingBuffer) is faster still when growth-copy spikes are acceptable.
+
 **Sorted flavors**: keep a list sorted with `insertSorted` (_O(n)_ per insert — fine for small or occasional), zip two sorted lists with `mergeSorted` (_O(n + m)_, stable), or sort in bulk — the stable natural merge sort is _O(n)_ on nearly-sorted input. If you find yourself inserting into sorted order constantly at scale, that's a [SkipList](./SkipList).
 
 # Queue, Stack, and Deque

@@ -45,6 +45,10 @@ Minimalist and most performant. API reference:
 - [Pointers](./SLL:-pointers) &mdash; the pointers API for singly-linked lists.
 - [External lists](./SLL:-external-lists) &mdash; the external headless lists API.
 
+## Unrolled list
+
+- [UnrolledList](./UnrolledList) &mdash; a chunked value list for bulk pipelines: one allocation per chunk, contiguous iteration, no growth copies. See [Wiki's Unrolled linked list](https://en.wikipedia.org/wiki/Unrolled_linked_list) for more details.
+
 ## List utilities
 
 - [List utilities](./Utilities:-lists) &mdash; helpful utilities for working with lists.
@@ -171,6 +175,8 @@ List-backed adapters:
   - [timer-wheel.js](./TimerWheel#timer-wheeljs) &mdash; the TimerWheel implementation.
 - Free lists:
   - [free-list.js](./FreeList#free-listjs) &mdash; the FreeList implementation.
+- Unrolled lists:
+  - [unrolled-list.js](./UnrolledList#unrolled-listjs) &mdash; the UnrolledList implementation.
 - Utilities:
   - [list-utils.js](./Utilities:-lists#list-utilsjs) &mdash; list utility functions.
   - [nt-utils.js](./Utilities:-NT-lists#nt-utilsjs) &mdash; null-terminated list utilities.
@@ -232,5 +238,7 @@ List-backed adapters:
   - [TimerWheel](./TimerWheel#class-timerwheel) &mdash; the hashed timing wheel class.
 - Free lists:
   - [FreeList](./FreeList#class-freelist) &mdash; the object pool class.
+- Unrolled lists:
+  - [UnrolledList](./UnrolledList#class-unrolledlist) &mdash; the chunked value list class.
 
 </details>

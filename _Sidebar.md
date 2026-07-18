@@ -31,6 +31,10 @@
 - [Pointers](SLL:-pointers)
 - [External lists](SLL:-external-lists)
 
+**Unrolled list**
+
+- [UnrolledList](UnrolledList)
+
 **List utilities**
 
 - [List utilities](Utilities:-lists)
