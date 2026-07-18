@@ -60,7 +60,7 @@ Optional `options`: `less` (default `(a, b) => a < b`), `compare` (standard comp
 
 `pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls.
 
-The skew merge is recursive along the merge path with no structural bound: _O(log n)_ amortized stack, but worst _O(n)_ for a single operation (reached through `push`/`pop`/`pushPop`/`replaceTop` too — contrast [LeftistHeap](./Heaps:-LeftistHeap), whose rank bounds the recursion at _O(log n)_). `clone()` recurses over the whole tree: _O(height)_ stack, worst _O(n)_.
+The skew merge is iterative — _O(1)_ auxiliary space, and measurably faster than the recursive formulation it replaced (~1.4×: 1.88ms vs 2.67ms on the 10k push+pop cycle, 2026-07-18; the recursive variant is archived in `bench/bench-heaps.js`). A single merge can still take worst _O(n)_ **time** with no structural bound (reached through `push`/`pop`/`pushPop`/`replaceTop` too — contrast [LeftistHeap](./Heaps:-LeftistHeap), whose rank bounds the merge path at _O(log n)_); amortized _O(log n)_. `clone()` is iterative with a heap-allocated explicit stack — deep spines cannot overflow the call stack.
 
 ### Static methods
 
