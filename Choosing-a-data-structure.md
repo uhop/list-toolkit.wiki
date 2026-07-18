@@ -69,8 +69,12 @@ All four policies share one API and _O(1)_ operations — the choice is the **ev
 
 - **[CacheLRU](./Caches)** — evicts the least _recently_ used. The default: recency approximates future use for most workloads.
 - **[CacheLFU](./Caches)** — evicts the least _frequently_ used (exact, frequency-bucket implementation; ties broken by LRU). Keeps long-term-hot entries that a burst of one-off traffic would flush out of an LRU; `resetCounters()` ages the history when popularity shifts.
-- **[CacheFIFO](./Caches)** — evicts the oldest. Cheapest bookkeeping (reads touch nothing); right for streaming/scan workloads where recency adds no signal.
+- **[CacheSLRU](./Caches#class-cacheslru)** — segmented LRU: entries must earn a hit to enter the protected segment, so one-shot scans can't flush the proven-hot set. The scan-resistant upgrade from plain LRU.
+- **[CacheClock](./Caches#class-cacheclock)** — CLOCK (second chance): reads only set a bit — the cheapest read path of the family; eviction approximates LRU at FIFO cost.
+- **[CacheFIFO](./Caches)** — evicts the oldest. Cheapest bookkeeping after Clock (reads touch nothing); right for streaming workloads where recency adds no signal.
 - **[CacheRandom](./Caches)** — evicts a random entry. Minimal state, immune to adversarial access patterns, and surprisingly competitive when eviction quality barely matters.
+
+All six support `peek(key)` (read without policy side effects) and `setCapacity(n)` (resize with policy-correct eviction).
 
 The [cache decorator](./Caches#cachedecoratorjs) memoizes functions/methods over any of the four.
 

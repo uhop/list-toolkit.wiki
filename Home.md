@@ -58,6 +58,8 @@ List-based caches with various eviction policies:
 - [CacheFIFO](./Caches#class-cachefifo) &mdash; a first in, first out (FIFO) cache.
 - [CacheLFU](./Caches#class-cachelfu) &mdash; a least frequently used (LFU) cache.
 - [CacheRandom](./Caches#class-cacherandom) &mdash; a cache with randomly removed items.
+- [CacheSLRU](./Caches#class-cacheslru) &mdash; a segmented LRU (scan-resistant) cache.
+- [CacheClock](./Caches#class-cacheclock) &mdash; a CLOCK (second chance) cache.
 
 All caches share the same API but may have different options. See [Caches](./Caches).
 
@@ -109,6 +111,8 @@ List-backed adapters:
   - [cache/cache-fifo.js](./Caches#cachecache-fifojs) &mdash; the FIFO cache.
   - [cache/cache-lfu.js](./Caches#cachecache-lfujs) &mdash; the LFU cache.
   - [cache/cache-random.js](./Caches#cachecache-randomjs) &mdash; the random cache.
+  - [cache/cache-slru.js](./Caches#cachecache-slrujs) &mdash; the segmented LRU cache.
+  - [cache/cache-clock.js](./Caches#cachecache-clockjs) &mdash; the CLOCK cache.
   - [cache/decorator.js](./Caches#cachedecoratorjs) &mdash; the cache decorator.
 - DLL:
   - [list/nodes.js](./DLL:-foundation#listnodesjs) &mdash; the foundational module that provides base classes.
@@ -175,6 +179,8 @@ List-backed adapters:
   - [CacheFIFO](./Caches#class-cachefifo) &mdash; the FIFO cache.
   - [CacheLFU](./Caches#class-cachelfu) &mdash; the LFU cache.
   - [CacheRandom](./Caches#class-cacherandom) &mdash; the random cache.
+  - [CacheSLRU](./Caches#class-cacheslru) &mdash; the segmented LRU cache.
+  - [CacheClock](./Caches#class-cacheclock) &mdash; the CLOCK cache.
 - DLL:
   - [Node](./DLL:-foundation#class-node) &mdash; the foundational node class.
   - [HeadNode](./DLL:-foundation#class-headnode) &mdash; the class used by hosted DLL as the head node.

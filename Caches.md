@@ -57,23 +57,26 @@ const cache = new CacheLRU(100);
 
 Base class for all caches. Methods:
 
-| Member                       | Return type          | Description                                                  |  _O_   |
-| ---------------------------- | -------------------- | ------------------------------------------------------------ | :----: |
-| `constructor(capacity = 10)` | `this`               | create a new cache                                           | _O(1)_ |
-| `capacity`                   | `number`             | capacity of the cache                                        | _O(1)_ |
-| `isEmpty`                    | `boolean`            | true if the cache is empty                                   | _O(1)_ |
-| `size`                       | `number`             | number of elements in the cache                              | _O(1)_ |
-| `has(key)`                   | `boolean`            | true if the cache contains an element with the specified key | _O(1)_ |
-| `find(key)`                  | value or `undefined` | look up a value by key (marks as recently used)              | _O(1)_ |
-| `get(key)`                   | value or `undefined` | alias for `find(key)`                                        | _O(1)_ |
-| `remove(key)`                | `this`               | remove an element with the specified key                     | _O(1)_ |
-| `delete(key)`                | `this`               | alias for `remove(key)`                                      | _O(1)_ |
-| `register(key, value)`       | `this`               | register a value with the specified key                      | _O(1)_ |
-| `add(key, value)`            | `this`               | alias for `register(key, value)`                             | _O(1)_ |
-| `set(key, value)`            | `this`               | alias for `register(key, value)`                             | _O(1)_ |
-| `clear()`                    | `this`               | clear the cache                                              | _O(1)_ |
-| `[Symbol.iterator]()`        | iterator             | an iterator over the cached values                           | _O(1)_ |
-| `getReverseIterator()`       | iterator             | an iterator over the cached values in reverse order          | _O(1)_ |
+| Member                       | Return type          | Description                                                                            |  _O_   |
+| ---------------------------- | -------------------- | -------------------------------------------------------------------------------------- | :----: |
+| `constructor(capacity = 10)` | `this`               | create a new cache                                                                     | _O(1)_ |
+| `capacity`                   | `number`             | capacity of the cache                                                                  | _O(1)_ |
+| `isEmpty`                    | `boolean`            | true if the cache is empty                                                             | _O(1)_ |
+| `size`                       | `number`             | number of elements in the cache                                                        | _O(1)_ |
+| `has(key)`                   | `boolean`            | true if the cache contains an element with the specified key                           | _O(1)_ |
+| `find(key)`                  | value or `undefined` | look up a value by key (marks as recently used)                                        | _O(1)_ |
+| `get(key)`                   | value or `undefined` | alias for `find(key)`                                                                  | _O(1)_ |
+| `peek(key)`                  | value or `undefined` | look up a value **without side effects** (no promotion/counting/marking; all policies) | _O(1)_ |
+| `remove(key)`                | `this`               | remove an element with the specified key                                               | _O(1)_ |
+| `delete(key)`                | `this`               | alias for `remove(key)`                                                                | _O(1)_ |
+| `register(key, value)`       | `this`               | register a value with the specified key                                                | _O(1)_ |
+| `add(key, value)`            | `this`               | alias for `register(key, value)`                                                       | _O(1)_ |
+| `set(key, value)`            | `this`               | alias for `register(key, value)`                                                       | _O(1)_ |
+| `evict()`                    | `this`               | evict one entry per the cache's policy                                                 | _O(1)_ |
+| `setCapacity(capacity)`      | `this`               | change the capacity, evicting down until the cache fits                                | _O(k)_ |
+| `clear()`                    | `this`               | clear the cache                                                                        | _O(1)_ |
+| `[Symbol.iterator]()`        | iterator             | an iterator over the cached values                                                     | _O(1)_ |
+| `getReverseIterator()`       | iterator             | an iterator over the cached values in reverse order                                    | _O(1)_ |
 
 ### Notes on properties and methods
 
@@ -148,6 +151,38 @@ Additional methods:
 | `resetIds()` | `this`      | regenerate ids | _O(n)_ |
 
 `resetIds()` prevents id overflow in long-running caches without clearing entries.
+
+# [cache/cache-slru.js](https://github.com/uhop/list-toolkit/blob/master/src/cache/cache-slru.js)
+
+`CacheSLRU` — segmented LRU (scan-resistant):
+
+```js
+import CacheSLRU from 'list-toolkit/cache/cache-slru.js';
+
+const cache = new CacheSLRU(100, 80); // capacity, protected-segment capacity
+```
+
+## Class `CacheSLRU`
+
+Same API as `CacheLRU` plus `protectedCapacity` and `protectedSize` properties. New entries land in a **probationary** segment; a hit promotes an entry into the **protected** segment (default capacity: 80% of the total, clamped to `[1, capacity]`); protected overflow demotes its LRU entry back to probation. Eviction takes the probationary LRU first and falls back to the protected LRU only when probation is empty — so one-shot scans churn through probation and never displace proven-hot entries.
+
+Node values are `{key, value, protected}`. Iterators yield probationary entries first (MRU → LRU), then protected.
+
+# [cache/cache-clock.js](https://github.com/uhop/list-toolkit/blob/master/src/cache/cache-clock.js)
+
+`CacheClock` — CLOCK / second-chance eviction:
+
+```js
+import CacheClock from 'list-toolkit/cache/cache-clock.js';
+
+const cache = new CacheClock(100);
+```
+
+## Class `CacheClock`
+
+Same API as `CacheLRU`. Reads (`find`/`get`) only set a **reference bit** — the cheapest possible read path, with no list bookkeeping at all. On eviction a hand sweeps the circular ring: entries referenced since the hand's last pass get a second chance (bit cleared), and the first unreferenced entry is evicted — approximating LRU at FIFO cost. Eviction is _O(1)_ amortized.
+
+Node values are `{key, value, ref}`. Iterators yield entries in ring order (no time ordering).
 
 # [cache/decorator.js](https://github.com/uhop/list-toolkit/blob/master/src/cache/decorator.js)
 
