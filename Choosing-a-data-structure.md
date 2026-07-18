@@ -40,12 +40,13 @@ Headless (`Ext*`) variants are views into existing circular chains — reach for
 | _O(1)_ merge of whole queues, decrease-key by handle   | [PairingHeap](./Heaps:-PairingHeap)                                    |
 | A simple merge heap                                    | [SkewHeap](./Heaps:-SkewHeap) (or [LeftistHeap](./Heaps:-LeftistHeap)) |
 | Ordered visibility of everything pending               | [SkipList](./SkipList) (`popFront` = extract-min)                      |
+| Tick-driven timers: O(1) schedule/cancel/reschedule    | [TimerWheel](./TimerWheel)                                             |
 
 - **[MinHeap](./Heaps:-MinHeap) is the default.** Array-based, cache-friendly — measured ~3× faster than the node-based heaps on a raw push/pop cycle (`bench/bench-heaps.js`: 0.98ms vs 2.75–3.97ms per 10k). Also ships static helpers operating on plain arrays. Its one weakness: finding an arbitrary element is an _O(n)_ scan.
 - **[IndexedHeap](./Heaps:-IndexedHeap)** fixes exactly that: it stamps each element's position onto the element (configurable property name — the intrusive trick again), buying _O(1)_ `has`/`findIndex` and _O(log n)_ `update`/`remove` by element. The scheduler's heap: reschedule = mutate priority + `update(el)`; cancel = `remove(el)`. Elements must be objects.
 - **[PairingHeap](./Heaps:-PairingHeap)** when _merging queues_ is a primary operation (_O(1)_ meld — cheapest in the family) or when you want decrease-key handles without touching your elements: `push` returns the node, values stay arbitrary. Measured fastest of the node-based trio. Handles are unvalidated — IndexedHeap is the honest-membership option.
 - **[LeftistHeap](./Heaps:-LeftistHeap) / [SkewHeap](./Heaps:-SkewHeap)** — the classic merge heaps; simpler than pairing, no handle operations. Prefer PairingHeap unless you specifically want their structure.
-- **Timers at very large scale**: the classic alternative is a hashed timer wheel (_O(1)_ schedule/cancel/tick) — not in the toolkit; `MinHeap`/`IndexedHeap` serve well into the hundreds of thousands of pending timers.
+- **Timers**: the [TimerWheel](./TimerWheel) is the _O(1)_-everything scheduler — schedule/cancel/reschedule in _O(1)_, bulk expiry per tick, measured ~5× faster than the heap on schedule-and-drain (`bench/bench-timers.js`). Its trade: delays quantize to whole ticks and the caller drives the clock. Reach for [IndexedHeap](./Heaps:-IndexedHeap) instead when priorities are exact arbitrary values or there is no natural tick to drive.
 
 # Ordered containers
 

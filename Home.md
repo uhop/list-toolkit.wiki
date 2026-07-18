@@ -90,6 +90,10 @@ List-backed adapters:
 
 - [SkipList](./SkipList) &mdash; a probabilistic ordered container with expected _O(log n)_ operations and range scans. See [Wiki's Skip list](https://en.wikipedia.org/wiki/Skip_list) for more details.
 
+## Timer wheel
+
+- [TimerWheel](./TimerWheel) &mdash; a hashed timing wheel: O(1) schedule/cancel/reschedule, logical-time ticks. See [Wiki's Timing wheel](https://en.wikipedia.org/wiki/Timing_wheel) for more details.
+
 ## Release history
 
 - [Release notes](./Release-notes) &mdash; per-version release notes (canonical long-form; the README carries a cliff-notes summary).
@@ -155,6 +159,8 @@ List-backed adapters:
   - [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
 - Skip lists:
   - [skip-list.js](./SkipList#skip-listjs) &mdash; the SkipList implementation.
+- Timer wheels:
+  - [timer-wheel.js](./TimerWheel#timer-wheeljs) &mdash; the TimerWheel implementation.
 - Utilities:
   - [list-utils.js](./Utilities:-lists#list-utilsjs) &mdash; list utility functions.
   - [nt-utils.js](./Utilities:-NT-lists#nt-utilsjs) &mdash; null-terminated list utilities.
@@ -210,5 +216,7 @@ List-backed adapters:
 - Skip lists:
   - [SkipList](./SkipList#class-skiplist) &mdash; the skip list class.
   - [SkipListNode](./SkipList#class-skiplistnode) &mdash; the skip list node class.
+- Timer wheels:
+  - [TimerWheel](./TimerWheel#class-timerwheel) &mdash; the hashed timing wheel class.
 
 </details>
