@@ -46,10 +46,11 @@
 - [LeftistHeap](Heaps:-LeftistHeap)
 - [SkewHeap](Heaps:-SkewHeap)
 
-**Queue and Stack**
+**Queue, Stack, and Deque**
 
 - [Queue](Queue)
 - [Stack](Stack)
+- [Deque](Deque)
 
 **Trees**
 

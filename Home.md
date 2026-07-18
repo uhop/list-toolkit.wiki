@@ -71,12 +71,13 @@ Efficient min/max tracking:
 - [LeftistHeap](./Heaps:-LeftistHeap) &mdash; a merge-based leftist heap. See [Wiki's Leftist tree](https://en.wikipedia.org/wiki/Leftist_tree) for more details.
 - [SkewHeap](./Heaps:-SkewHeap) &mdash; a merge-based skew heap. See [Wiki's Skew heap](https://en.wikipedia.org/wiki/Skew_heap) for more details.
 
-## Queue and Stack
+## Queue, Stack, and Deque
 
 List-backed adapters:
 
 - [Queue](./Queue) &mdash; a FIFO queue adapter. See [Wiki's Queue](<https://en.wikipedia.org/wiki/Queue_(abstract_data_type)>) for more details.
 - [Stack](./Stack) &mdash; a LIFO stack adapter. See [Wiki's Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>) for more details.
+- [Deque](./Deque) &mdash; a double-ended queue adapter with `rotate()`. See [Wiki's Deque](https://en.wikipedia.org/wiki/Double-ended_queue) for more details.
 
 ## Trees
 
@@ -142,6 +143,8 @@ List-backed adapters:
   - [queue.js](./Queue#queuejs) &mdash; the main user-facing module for queues.
 - Stack:
   - [stack.js](./Stack#stackjs) &mdash; the main user-facing module for stacks.
+- Deque:
+  - [deque.js](./Deque#dequejs) &mdash; the main user-facing module for deques.
 - Trees:
   - [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
 - Skip lists:
@@ -191,6 +194,8 @@ List-backed adapters:
   - [Queue](./Queue#class-queue) &mdash; the queue adapter class.
 - Stacks:
   - [Stack](./Stack#class-stack) &mdash; the stack adapter class.
+- Deques:
+  - [Deque](./Deque#class-deque) &mdash; the deque adapter class.
 - Trees:
   - [SplayTree](./Trees:-SplayTree#class-splaytree) &mdash; the splay tree class.
   - [SplayTreeNode](./Trees:-SplayTree#class-splaytreenode) &mdash; the splay tree node class.

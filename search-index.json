@@ -992,6 +992,38 @@
     },
     {
       "id": 123,
+      "page": "Deque",
+      "title": "deque.js",
+      "heading": "deque.js",
+      "anchor": "",
+      "text": "Double-ended queue adapter over a doubly linked value list — O(1) push/pop/peek at both ends, plus Python-style rotate(). Legend for tables API value - the value to be stored in the deque values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the deque size O(k) - linear time proportional to the argument size"
+    },
+    {
+      "id": 124,
+      "page": "Deque",
+      "title": "deque.js",
+      "heading": "deque.js",
+      "anchor": "dequejs",
+      "text": "Deque adapter; defaults to ValueList: import Deque from 'list-toolkit/deque.js'; const deque = new Deque(); deque.pushBack(2).pushBack(3).pushFront(1); // 1, 2, 3 deque.rotate(); // 3, 1, 2"
+    },
+    {
+      "id": 125,
+      "page": "Deque",
+      "title": "deque.js",
+      "heading": "Class Deque",
+      "anchor": "class-deque",
+      "text": "Methods: Member Return type Description O ----------------------------------------------- ----------------------- ----------------------------------------------------------- :----: constructor(underlyingList = new ValueList()) this constructs a new Deque O(k) isEmpty boolean checks if the deque is empty O(1) size number the deque's size O(1) list list the underlying list O(1) front value or undefined the first element O(1) back value or undefined the last element O(1) peekFront() value or undefined the first element O(1) peekBack() value or undefined the last element O(1) pushFront(value) this add an element at the front O(1) unshift(value) this an alias for pushFront(value) O(1) addFront(value) this an alias for pushFront(value) O(1) pushBack(value) this add an element at the back O(1) push(value) this an alias for pushBack(value) O(1) add(value) this an alias for pushBack(value) O(1) addBack(value) this an alias for pushBack(value) O(1) popFront() value or undefined remove and return the first element O(1) shift() value or undefined an alias for popFront() O(1) removeFront() value or undefined an alias for popFront() O(1) popBack() value or undefined remove and return the last element O(1) pop() value or undefined an alias for popBack() O(1) removeBack() value or undefined an alias for popBack() O(1) pushValuesFront(values) this add values at the front (they end up reversed) O(k) pushValuesBack(values) this add values at the back O(k) rotate(n = 1) this rotate: back → front for positive n, front → back for negative O(min(k, n−k)) clear() this remove all elements from the deque O(1) Symbol.iterator iterator return the default iterator starting from the first element O(1) getReverseIterator() iterator or undefined return the reverse iterator starting from the last element O(1) The constructor accepts a list instance or a list class — new Deque(myList) adopts, new Deque(ValueList) instantiates. The list must be DLL-based (both ends need O(1)): ValueList qualifies, ValueSList does not (popBack is O(n) on an SLL). A non-empty list triggers O(n) size initialization. rotate(n) follows Python's deque.rotate semantics: rotate(1) moves the last element to the front. It rotates in the cheaper direction, so the cost is at most size / 2 node moves. The Array-parity aliases (push/pop at the back, unshift/shift at the front) make the deque a drop-in for array-based queue idioms without the O(n) Array.prototype.shift. Alias families (zero-cost, not thunks): pushFront/unshift/addFront, pushBack/push/add/addBack, popFront/shift/removeFront, popBack/pop/removeBack."
+    },
+    {
+      "id": 126,
+      "page": "Deque",
+      "title": "deque.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "Deque is the default export."
+    },
+    {
+      "id": 127,
       "page": "Heaps:-IndexedHeap",
       "title": "heap/indexed-heap.js",
       "heading": "heap/indexed-heap.js",
@@ -999,7 +1031,7 @@
       "text": "Array-based binary min-heap that stores each element's position on the element itself under a configurable property name — the same intrusive technique node-based lists use for links, applied to a heap. The payoff: O(1) has()/findIndex() and O(log n) remove()/update()/replace() by handle, with no scans — a priority queue with efficient reschedule and cancel. Legend for tables API options - an object with optional properties: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 124,
+      "id": 128,
       "page": "Heaps:-IndexedHeap",
       "title": "heap/indexed-heap.js",
       "heading": "heap/indexed-heap.js",
@@ -1007,15 +1039,15 @@
       "text": "Implementation of IndexedHeap. import IndexedHeap from 'list-toolkit/heap/indexed-heap.js'; const heap = new IndexedHeap({less: (a, b) => a.deadline {}}; heap.push(task); // reschedule: mutate the priority, then update by handle — O(log n), no scan task.deadline = 42; heap.update(task); // cancel: remove by handle — O(log n), no scan heap.remove(task);"
     },
     {
-      "id": 125,
+      "id": 129,
       "page": "Heaps:-IndexedHeap",
       "title": "heap/indexed-heap.js",
       "heading": "Class IndexedHeap",
       "anchor": "class-indexedheap",
-      "text": "Methods: Member Return type Description O ------------------------------- ---------------------- ---------------------------------------------------------------------- :--------: constructor(options, ...args) IndexedHeap Create a new heap merging in heaps/arrays/iterables. O(k) array array The underlying array (a valid binary heap). O(1) length number The number of elements. O(1) isEmpty truthy/falsy Checks if the heap is empty. O(1) top element \\ undefined The minimum element. O(1) peek() element \\ undefined The minimum element. An alias of top. O(1) indexName string \\ symbol Property name storing the heap index on elements. O(1) findIndex(value) number The element's position, or -1 if not in this heap. O(1) has(value) boolean Check if the element is in this heap. O(1) push(value) this Add an element. O(log n) pop() element \\ undefined Remove and return the minimum element. O(log n) pushPop(value) element Push, then pop — optimized single sift. O(log n) replaceTop(value) element \\ undefined Replace the minimum, re-heapify. O(log n) update(value, isDecreased?) this Re-heapify after mutating an element's priority (by handle). O(log n) updateTop() this Re-heapify after mutating the top element. O(log n) siftFrom(index) this Restore the heap property at index (direction detected). O(log n) remove(value) this Remove an element by handle. O(log n) removeByIndex(index) this Remove the element at an index. O(log n) replace(value, newValue) this Replace an element by handle, re-heapify. O(log n) replaceByIndex(index, value) this Replace the element at an index, re-heapify. O(log n) merge(...args) this Merge heaps/arrays/iterables, rebuild. Heap arguments are drained. O(n) build() this Heapify array in place, restamp all indices. O(n) clear() this Clear the heap. O(1) releaseSorted() array Heap-sort in place (reverse less order), detach and return. O(n log n) make(...args) IndexedHeap Create a new heap with the same options. O(k) Static members: Member Return type Description O ----------------------- ------------- ------------------------------------------------------------ :----: from(values, options) IndexedHeap Create a heap from an iterable (an array is adopted). Floyd. O(k) defaults object Default {less, equal, compare, indexName} options. O(1)"
+      "text": "Methods: Member Return type Description O ------------------------------- ---------------------- ---------------------------------------------------------------------- :----------: constructor(options, ...args) IndexedHeap Create a new heap merging in heaps/arrays/iterables. O(k) array array The underlying array (a valid binary heap). O(1) length number The number of elements. O(1) isEmpty truthy/falsy Checks if the heap is empty. O(1) top element \\ undefined The minimum element. O(1) peek() element \\ undefined The minimum element. An alias of top. O(1) indexName string \\ symbol Property name storing the heap index on elements. O(1) findIndex(value) number The element's position, or -1 if not in this heap. O(1) has(value) boolean Check if the element is in this heap. O(1) push(value) this Add an element. O(log n) pop() element \\ undefined Remove and return the minimum element. O(log n) pushPop(value) element Push, then pop — optimized single sift. O(log n) replaceTop(value) element \\ undefined Replace the minimum, re-heapify. O(log n) update(value, isDecreased?) this Re-heapify after mutating an element's priority (by handle). O(log n) updateTop() this Re-heapify after mutating the top element. O(log n) siftFrom(index) this Restore the heap property at index (direction detected). O(log n) remove(value) this Remove an element by handle. O(log n) removeByIndex(index) this Remove the element at an index. O(log n) replace(value, newValue) this Replace an element by handle, re-heapify. O(log n) replaceByIndex(index, value) this Replace the element at an index, re-heapify. O(log n) merge(...args) this Merge heaps/arrays/iterables, rebuild. Heap arguments are drained. O(n) build() this Heapify array in place, restamp all indices. O(n) clear() this Clear the heap. O(1) releaseSorted() array Heap-sort in place (reverse less order), detach and return. O(n log n) make(...args) IndexedHeap Create a new heap with the same options. O(k) Static members: Member Return type Description O ----------------------- ------------- ------------------------------------------------------------ :----: from(values, options) IndexedHeap Create a heap from an iterable (an array is adopted). Floyd. O(k) defaults object Default {less, equal, compare, indexName} options. O(1)"
     },
     {
-      "id": 126,
+      "id": 130,
       "page": "Heaps:-IndexedHeap",
       "title": "heap/indexed-heap.js",
       "heading": "Notes on properties and methods",
@@ -1023,7 +1055,7 @@
       "text": "Elements must be objects. The heap writes its position onto each element under indexName and sets it to -1 when the element leaves the heap. The index property is bookkeeping — treat it as owned by the heap. The same object can live in several heaps at once — give each heap its own indexName (string or symbol), exactly like lists use custom link names. A symbol keeps the bookkeeping invisible to JSON.stringify and enumeration. update(value, isDecreased?): after mutating an element's priority, call update to restore the heap. Pass isDecreased = true/false when the direction is known (skips one comparison); omit it to auto-detect. This is the classic decrease-key — the operation that turns a heap into a practical timer/priority queue with rescheduling (compare MinHeap's updateByIndex, which needs an O(n) scan to locate the element first). merge() drains heap arguments — an element tracks exactly one position per index name, so elements move rather than being shared. Arrays/iterables passed to merge are copied as element sources. There is deliberately no clone(): two heaps cannot both track the same elements under one index name. releaseSorted() matches MinHeap's semantics: the returned array is sorted in reverse less order; the heap becomes empty and all indices are reset."
     },
     {
-      "id": 127,
+      "id": 131,
       "page": "Heaps:-IndexedHeap",
       "title": "heap/indexed-heap.js",
       "heading": "Exports",
@@ -1031,7 +1063,7 @@
       "text": "IndexedHeap is the default export and is also exported by name."
     },
     {
-      "id": 128,
+      "id": 132,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "heap/leftist-heap.js",
@@ -1039,7 +1071,7 @@
       "text": "Node-based leftist heap with efficient merge. Unlike array-based MinHeap, merge is the fundamental primitive. See also: SkewHeap — simpler merge-based heap with similar amortized performance. Legend for tables API options - an object with optional properties: less and compare: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 129,
+      "id": 133,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "heap/leftist-heap.js",
@@ -1047,7 +1079,7 @@
       "text": "Implementation of LeftistHeap. import LeftistHeap from 'list-toolkit/heap/leftist-heap.js'; const heap = new LeftistHeap();"
     },
     {
-      "id": 130,
+      "id": 134,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "Class LeftistHeapNode",
@@ -1055,7 +1087,7 @@
       "text": "Internal node. Properties: value, left, right, s (rank). Methods: clear(), clone()."
     },
     {
-      "id": 131,
+      "id": 135,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "Class LeftistHeap",
@@ -1063,7 +1095,7 @@
       "text": "Methods: Member Return type Description O -------------------------------------- ------------- ---------------------------------------------------- :----------: constructor(options = null, ...args) this create a new heap root node \\ null the root node of the merge tree O(1) size number the heap's size (writable; kept in sync by mutators) O(1) length number alias getter for size O(1) isEmpty truthy/falsy checks if the heap is empty O(1) top any the heap's top element O(1) peek() any the heap's top element O(1) pop() any remove and return the heap's top element O(log n) push(value) this add an element to the heap O(log n) pushPop(value) any add an element and remove and return the top element O(log n) replaceTop(value) any return the top element and add a new element O(log n) clear() this remove all elements O(1) merge(...args) this merge other leftist heaps into this heap O(k log k) clone() LeftistHeap create a deep copy of the heap O(n)"
     },
     {
-      "id": 132,
+      "id": 136,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "Notes on properties and methods",
@@ -1071,7 +1103,7 @@
       "text": "Optional options: less (default (a, b) => a < b), compare (standard comparator; if specified, derives less). ...args accepts other LeftistHeap instances; source heaps are cleared after merge. pushPop(value) = push then pop; replaceTop(value) = pop then push. Both more efficient than separate calls."
     },
     {
-      "id": 133,
+      "id": 137,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "Static methods",
@@ -1079,7 +1111,7 @@
       "text": "Member Return type Description O ---------------------------------- ------------- ------------------------------ :----------: LeftistHeap.from(array, options) LeftistHeap create a heap from an iterable O(k log k)"
     },
     {
-      "id": 134,
+      "id": 138,
       "page": "Heaps:-LeftistHeap",
       "title": "heap/leftist-heap.js",
       "heading": "Exports",
@@ -1087,7 +1119,7 @@
       "text": "LeftistHeap is the default export. LeftistHeapNode is exported by name."
     },
     {
-      "id": 135,
+      "id": 139,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "heap.js",
@@ -1095,7 +1127,7 @@
       "text": "Array-based binary min-heap>) for priority-queue use cases. See also: LeftistHeap and SkewHeap for merge-based heap alternatives. Legend for tables API options - an object with optional properties: less and equal: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 136,
+      "id": 140,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "heap.js",
@@ -1103,7 +1135,7 @@
       "text": "User-facing module. Re-exports everything from heap/min-heap.js; default export is MinHeap. import MinHeap from 'list-toolkit/heap.js'; const heap = new MinHeap();"
     },
     {
-      "id": 137,
+      "id": 141,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "heap/min-heap.js",
@@ -1111,7 +1143,7 @@
       "text": "Implementation of MinHeap. import MinHeap from 'list-toolkit/heap/min-heap.js';"
     },
     {
-      "id": 138,
+      "id": 142,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "Class MinHeap",
@@ -1119,7 +1151,7 @@
       "text": "Methods: Member Return type Description O -------------------------------------- ------------ ----------------------------------------------------------------------- :----------: constructor(options = null, ...args) this create a new heap length number the heap's size O(1) isEmpty truthy/falsy checks if the heap is empty O(1) top any the heap's top element O(1) peek() any the heap's top element O(1) pop() any remove and return the heap's top element O(log n) push(value) this add an element to the heap O(log n) pushPop(value) any add an element to the heap and remove and return the heap's top element O(log n) replaceTop(value) any return the heap's top element and add an element to the heap O(log n) has(value) truthy/falsy check if the heap contains an element O(n) findIndex(value) number return the index of an element or -1 O(n) remove(value) this remove an element O(n) removeByIndex(index) this remove an element by index O(log n) replace(value, newValue) this replace an element O(n) replaceByIndex(index, value) this replace an element by index O(log n) updateTop() this update the heap after modifying the top element O(log n) updateByIndex(index, isDecreased) this update the heap after modifying an element O(log n) clear() this remove all elements O(1) releaseSorted() array remove all elements and return them in a reverse sorted order O(n log n) merge(...args) this add other heaps or arrays to the heap O(k log k) make(...args) this create a heap with the same options and add other heaps or arrays clone() this create a copy of the heap O(n)"
     },
     {
-      "id": 139,
+      "id": 143,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "Notes on properties and methods",
@@ -1127,7 +1159,7 @@
       "text": "Optional options: less (default (a, b) => a a === b), compare (standard comparator; if specified, derives less and equal). ...args in constructor/merge/make accept other heaps or arrays (O(k log k); O(1) without args). pushPop(value) = push then pop; replaceTop(value) = pop then push. Both more efficient than separate calls: // less efficient: const value = heap.push(newValue).pop(); // more efficient: const value = heap.pushPop(newValue); // less efficient: const value = heap.pop(); heap.push(newValue); // more efficient: const value = heap.replaceTop(newValue); updateTop() restores heap order after mutating the top element in place: // less efficient: const value = heap.pop(); // modify value ... heap.push(value); // vs. // more efficient: const value = heap.top; // modify value ... heap.updateTop(); updateByIndex(index, isDecreased) is the index-based equivalent of updateTop()."
     },
     {
-      "id": 140,
+      "id": 144,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "Static methods",
@@ -1135,7 +1167,7 @@
       "text": "MinHeap exposes its core operations as static methods that work directly on a heap-ordered array. Use these when you want heap behavior without instantiating a MinHeap (cheaper for one-shot use, easier to integrate with arrays that callers already own). All accept a less (and where applicable equal) function that defaults to (a, b) => a a === b. Static Return type Description O ------------------------------------------------------------- ---------------- --------------------------------------------------------------------------------------------------------------------------------------------------------- :----------: MinHeap.build(array, less?) array Heapify array in place. Returns the same array. O(n) MinHeap.from(array, options?) MinHeap Build a MinHeap instance from array (heapifies a copy or the original — see source). O(n) MinHeap.sort(heapArray, less?) array Heap-sort heapArray in place. Returns the array in reverse-sorted (descending) order. O(n log n) MinHeap.push(heapArray, item, less?) array Push item onto a heap-ordered array. O(log n) MinHeap.pop(heapArray, less?) T \\ undefined Pop and return the minimum (undefined on empty). O(log n) MinHeap.pushPop(heapArray, item, less?) T Push then pop in one operation. Returns the minimum element (which may be item if it would be the new minimum). O(log n) MinHeap.replaceTop(heapArray, item, less?) T \\ undefined Pop the minimum then push item. On an empty array, seeds index 0 with item and returns undefined. O(log n) MinHeap.has(heapArray, item, equal?) boolean Linear search for item by equal. O(n) MinHeap.findIndex(heapArray, item, equal?) number Return the index of item (or -1). O(n) MinHeap.remove(heapArray, item, less?, equal?) array Remove item (first match by equal) and re-heapify. O(n) MinHeap.removeByIndex(heapArray, index, less?) array Remove element at index and re-heapify. Out-of-range index returns the array unchanged. O(log n) MinHeap.replace(heapArray, item, newItem, less?, equal?) array Replace item (first match by equal) with newItem and re-heapify. O(n) MinHeap.replaceByIndex(heapArray, index, newItem, less?) array Replace element at index with newItem and re-heapify. Out-of-range index returns the array unchanged. O(log n) MinHeap.updateByIndex(heapArray, index, isDecreased, less?) array Restore heap order after mutating the element at index. isDecreased: true sifts up; false sifts down. Out-of-range returns the array unchanged. O(log n) The mutating statics (build / push / pop / replaceTop / remove / replace / updateByIndex / sort) all modify heapArray in place; the array reference is returned for chaining."
     },
     {
-      "id": 141,
+      "id": 145,
       "page": "Heaps:-MinHeap",
       "title": "heap.js",
       "heading": "Exports",
@@ -1143,7 +1175,7 @@
       "text": "MinHeap is the default export."
     },
     {
-      "id": 142,
+      "id": 146,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "heap/skew-heap.js",
@@ -1151,7 +1183,7 @@
       "text": "Node-based skew heap with efficient merge. Simpler variant of LeftistHeap — unconditionally swaps children during merges instead of tracking rank. Legend for tables API options - an object with optional properties: less and compare: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 143,
+      "id": 147,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "heap/skew-heap.js",
@@ -1159,7 +1191,7 @@
       "text": "Implementation of SkewHeap. import SkewHeap from 'list-toolkit/heap/skew-heap.js'; const heap = new SkewHeap();"
     },
     {
-      "id": 144,
+      "id": 148,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "Class SkewHeapNode",
@@ -1167,7 +1199,7 @@
       "text": "Internal node. Properties: value, left, right. Methods: clear(), clone()."
     },
     {
-      "id": 145,
+      "id": 149,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "Class SkewHeap",
@@ -1175,7 +1207,7 @@
       "text": "Methods: Member Return type Description O -------------------------------------- ------------ ---------------------------------------------------- :----------: constructor(options = null, ...args) this create a new heap root node \\ null the root node of the merge tree O(1) size number the heap's size (writable; kept in sync by mutators) O(1) length number alias getter for size O(1) isEmpty truthy/falsy checks if the heap is empty O(1) top any the heap's top element O(1) peek() any the heap's top element O(1) pop() any remove and return the heap's top element O(log n) push(value) this add an element to the heap O(log n) pushPop(value) any add an element and remove and return the top element O(log n) replaceTop(value) any return the top element and add a new element O(log n) clear() this remove all elements O(1) merge(...args) this merge other skew heaps into this heap O(k log k) clone() SkewHeap create a deep copy of the heap O(n)"
     },
     {
-      "id": 146,
+      "id": 150,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "Notes on properties and methods",
@@ -1183,7 +1215,7 @@
       "text": "Optional options: less (default (a, b) => a < b), compare (standard comparator; if specified, derives less). ...args accepts other SkewHeap instances; source heaps are cleared after merge. pushPop(value) = push then pop; replaceTop(value) = pop then push. Both more efficient than separate calls."
     },
     {
-      "id": 147,
+      "id": 151,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "Static methods",
@@ -1191,7 +1223,7 @@
       "text": "Member Return type Description O ------------------------------- ----------- ------------------------------ :----------: SkewHeap.from(array, options) SkewHeap create a heap from an iterable O(k log k)"
     },
     {
-      "id": 148,
+      "id": 152,
       "page": "Heaps:-SkewHeap",
       "title": "heap/skew-heap.js",
       "heading": "Exports",
@@ -1199,7 +1231,7 @@
       "text": "SkewHeap is the default export. SkewHeapNode is exported by name."
     },
     {
-      "id": 149,
+      "id": 153,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "list-toolkit",
@@ -1207,7 +1239,7 @@
       "text": "[![CI][ci-img]][ci-url] [![NPM version][npm-img]][npm-url] [ci-img]: https://github.com/uhop/list-toolkit/actions/workflows/tests.yml/badge.svg [ci-url]: https://github.com/uhop/list-toolkit/actions/workflows/tests.yml [npm-img]: https://img.shields.io/npm/v/list-toolkit.svg [npm-url]: https://npmjs.org/package/list-toolkit A toolkit for lists, related data structures, and their practical applications."
     },
     {
-      "id": 150,
+      "id": 154,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Search",
@@ -1215,7 +1247,7 @@
       "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
     },
     {
-      "id": 151,
+      "id": 155,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Concepts",
@@ -1223,7 +1255,7 @@
       "text": "Lists are simple yet versatile, with many possible design trade-offs. Suggested reading order: Backgrounder — general concepts, their analysis and design decisions. A must read! Improving SLL — a visual representation of lists operations and analysis of ways to solve the potential problems. Concepts: list API — a conceptual API for singly and doubly linked lists. A must read! Concepts: pointers — a concept of pointers to list nodes and why they are needed. Concepts: ranges — a concept of node ranges. Concepts: external list API — external (headless) lists and their uses. Concepts: value list API — value lists."
     },
     {
-      "id": 152,
+      "id": 156,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "DLL: doubly linked lists",
@@ -1231,7 +1263,7 @@
       "text": "The most flexible variant. API reference: Foundation — the foundational classes and methods of the implementation. Lists — the hosted list classes and methods. Pointers — the pointers API for doubly-linked lists. External lists — the external headless lists API."
     },
     {
-      "id": 153,
+      "id": 157,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "SLL: singly linked lists",
@@ -1239,7 +1271,7 @@
       "text": "Minimalist and most performant. API reference: Foundation — the foundational classes and methods of the implementation. Lists — the hosted list classes and methods. Pointers — the pointers API for singly-linked lists. External lists — the external headless lists API."
     },
     {
-      "id": 154,
+      "id": 158,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "List utilities",
@@ -1247,7 +1279,7 @@
       "text": "List utilities — helpful utilities for working with lists. NT list utilities — utilities for working with null-terminated lists."
     },
     {
-      "id": 155,
+      "id": 159,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Caches",
@@ -1255,7 +1287,7 @@
       "text": "List-based caches with various eviction policies: CacheLRU — a least recently used (LRU) cache. CacheFIFO — a first in, first out (FIFO) cache. CacheLFU — a least frequently used (LFU) cache. CacheRandom — a cache with randomly removed items. All caches share the same API but may have different options. See Caches. Also provides a cache decorator for function/method results keyed by the first argument."
     },
     {
-      "id": 156,
+      "id": 160,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Heaps",
@@ -1263,15 +1295,15 @@
       "text": "Efficient min/max tracking: MinHeap — an array-based min-heap. See Wiki's Heap>) for more details. IndexedHeap — an array-based min-heap with intrusive element indices: O(1) membership, O(log n) update/remove by handle (decrease-key). LeftistHeap — a merge-based leftist heap. See Wiki's Leftist tree for more details. SkewHeap — a merge-based skew heap. See Wiki's Skew heap for more details."
     },
     {
-      "id": 157,
+      "id": 161,
       "page": "Home",
       "title": "list-toolkit",
-      "heading": "Queue and Stack",
-      "anchor": "queue-and-stack",
-      "text": "List-backed adapters: Queue — a FIFO queue adapter. See Wiki's Queue>) for more details. Stack — a LIFO stack adapter. See Wiki's Stack>) for more details."
+      "heading": "Queue, Stack, and Deque",
+      "anchor": "queue-stack-and-deque",
+      "text": "List-backed adapters: Queue — a FIFO queue adapter. See Wiki's Queue>) for more details. Stack — a LIFO stack adapter. See Wiki's Stack>) for more details. Deque — a double-ended queue adapter with rotate(). See Wiki's Deque for more details."
     },
     {
-      "id": 158,
+      "id": 162,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Trees",
@@ -1279,7 +1311,7 @@
       "text": "SplayTree — a splay tree. See Wiki's Splay tree for more details."
     },
     {
-      "id": 159,
+      "id": 163,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Skip list",
@@ -1287,7 +1319,7 @@
       "text": "SkipList — a probabilistic ordered container with expected O(log n) operations and range scans. See Wiki's Skip list for more details."
     },
     {
-      "id": 160,
+      "id": 164,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Release history",
@@ -1295,15 +1327,15 @@
       "text": "Release notes — per-version release notes (canonical long-form; the README carries a cliff-notes summary)."
     },
     {
-      "id": 161,
+      "id": 165,
       "page": "Home",
       "title": "list-toolkit",
       "heading": "Direct links",
       "anchor": "direct-links",
-      "text": "Direct links to files Caches: cache.js — the main user-facing module. cache/cache-lru.js — the LRU cache. cache/cache-fifo.js — the FIFO cache. cache/cache-lfu.js — the LFU cache. cache/cache-random.js — the random cache. cache/decorator.js — the cache decorator. DLL: list/nodes.js — the foundational module that provides base classes. Hosted node-based DLL: - list.js — the main user-facing module for doubly linked lists. - list/core.js — the implementation. Hosted value-based DLL: - value-list.js — the main user-facing module. - list/value.js — the implementation. External headless node-based DLL: - ext-list.js — the main user-facing module. - list/ext.js — the implementation. External headless value-based DLL: - ext-value-list.js — the main user-facing module. - list/ext-value.js — the implementation. list/ptr.js — the pointer module used by hosted DLL. SLL: slist/nodes.js — the foundational module that provides base classes. Hosted node-based SLL: - slist.js — the main user-facing module for singly linked lists. - slist/core.js — the implementation. Hosted value-based SLL: - value-slist.js — the main user-facing module. - slist/value.js — the implementation. External headless node-based SLL: - ext-slist.js — the main user-facing module. - slist/ext.js — the implementation. External headless value-based SLL: - ext-value-slist.js — the main user-facing module. - slist/ext-value.js — the implementation. slist/ptr.js — the pointer module used by hosted SLL. Heaps: heap.js — the main user-facing module for heaps. heap/min-heap.js — the MinHeap implementation. heap/indexed-heap.js — the IndexedHeap implementation. heap/leftist-heap.js — the LeftistHeap implementation. heap/skew-heap.js — the SkewHeap implementation. Queue: queue.js — the main user-facing module for queues. Stack: stack.js — the main user-facing module for stacks. Trees: tree/splay-tree.js — the SplayTree implementation. Skip lists: skip-list.js — the SkipList implementation. Utilities: list-utils.js — list utility functions. nt-utils.js — null-terminated list utilities. Direct links to classes Caches: CacheLRU — the LRU cache. CacheFIFO — the FIFO cache. CacheLFU — the LFU cache. CacheRandom — the random cache. DLL: Node — the foundational node class. HeadNode — the class used by hosted DLL as the head node. ValueNode — the class used by value-based DLL as the value node. PtrBase — the base class for DLL pointers. ExtListBase — the base class for DLL external lists. List — the list class that implements node-based DLL. ValueList — the list class that implements value-based DLL. ExtList — the list class that implements an external headless node-based DLL. ExtValueList — the list class that implements an external headless value-based DLL. Ptr — the pointer class used by hosted DLL. SLL: Node — the foundational node class. HeadNode — the class used by hosted SLL as the head node. ValueNode — the class used by value-based SLL as the value node. PtrBase — the base class for SLL pointers. ExtListBase — the base class for SLL external lists. SList — the list class that implements node-based SLL. ValueSList — the list class that implements value-based SLL. ExtSList — the list class that implements an external headless node-based SLL. ExtValueSList — the list class that implements an external headless value-based SLL. Ptr — the pointer class used by hosted SLL. Heaps: MinHeap — the array-based min heap class. IndexedHeap — the indexed min heap class. LeftistHeap — the merge-based leftist heap class. SkewHeap — the merge-based skew heap class. Queues: Queue — the queue adapter class. Stacks: Stack — the stack adapter class. Trees: SplayTree — the splay tree class. SplayTreeNode — the splay tree node class. Skip lists: SkipList — the skip list class. SkipListNode — the skip list node class."
+      "text": "Direct links to files Caches: cache.js — the main user-facing module. cache/cache-lru.js — the LRU cache. cache/cache-fifo.js — the FIFO cache. cache/cache-lfu.js — the LFU cache. cache/cache-random.js — the random cache. cache/decorator.js — the cache decorator. DLL: list/nodes.js — the foundational module that provides base classes. Hosted node-based DLL: - list.js — the main user-facing module for doubly linked lists. - list/core.js — the implementation. Hosted value-based DLL: - value-list.js — the main user-facing module. - list/value.js — the implementation. External headless node-based DLL: - ext-list.js — the main user-facing module. - list/ext.js — the implementation. External headless value-based DLL: - ext-value-list.js — the main user-facing module. - list/ext-value.js — the implementation. list/ptr.js — the pointer module used by hosted DLL. SLL: slist/nodes.js — the foundational module that provides base classes. Hosted node-based SLL: - slist.js — the main user-facing module for singly linked lists. - slist/core.js — the implementation. Hosted value-based SLL: - value-slist.js — the main user-facing module. - slist/value.js — the implementation. External headless node-based SLL: - ext-slist.js — the main user-facing module. - slist/ext.js — the implementation. External headless value-based SLL: - ext-value-slist.js — the main user-facing module. - slist/ext-value.js — the implementation. slist/ptr.js — the pointer module used by hosted SLL. Heaps: heap.js — the main user-facing module for heaps. heap/min-heap.js — the MinHeap implementation. heap/indexed-heap.js — the IndexedHeap implementation. heap/leftist-heap.js — the LeftistHeap implementation. heap/skew-heap.js — the SkewHeap implementation. Queue: queue.js — the main user-facing module for queues. Stack: stack.js — the main user-facing module for stacks. Deque: deque.js — the main user-facing module for deques. Trees: tree/splay-tree.js — the SplayTree implementation. Skip lists: skip-list.js — the SkipList implementation. Utilities: list-utils.js — list utility functions. nt-utils.js — null-terminated list utilities. Direct links to classes Caches: CacheLRU — the LRU cache. CacheFIFO — the FIFO cache. CacheLFU — the LFU cache. CacheRandom — the random cache. DLL: Node — the foundational node class. HeadNode — the class used by hosted DLL as the head node. ValueNode — the class used by value-based DLL as the value node. PtrBase — the base class for DLL pointers. ExtListBase — the base class for DLL external lists. List — the list class that implements node-based DLL. ValueList — the list class that implements value-based DLL. ExtList — the list class that implements an external headless node-based DLL. ExtValueList — the list class that implements an external headless value-based DLL. Ptr — the pointer class used by hosted DLL. SLL: Node — the foundational node class. HeadNode — the class used by hosted SLL as the head node. ValueNode — the class used by value-based SLL as the value node. PtrBase — the base class for SLL pointers. ExtListBase — the base class for SLL external lists. SList — the list class that implements node-based SLL. ValueSList — the list class that implements value-based SLL. ExtSList — the list class that implements an external headless node-based SLL. ExtValueSList — the list class that implements an external headless value-based SLL. Ptr — the pointer class used by hosted SLL. Heaps: MinHeap — the array-based min heap class. IndexedHeap — the indexed min heap class. LeftistHeap — the merge-based leftist heap class. SkewHeap — the merge-based skew heap class. Queues: Queue — the queue adapter class. Stacks: Stack — the stack adapter class. Deques: Deque — the deque adapter class. Trees: SplayTree — the splay tree class. SplayTreeNode — the splay tree node class. Skip lists: SkipList — the skip list class. SkipListNode — the skip list node class."
     },
     {
-      "id": 162,
+      "id": 166,
       "page": "Queue",
       "title": "queue.js",
       "heading": "queue.js",
@@ -1311,7 +1343,7 @@
       "text": "Queue>) adapter over any list. Legend for tables API value - the value to be stored in the queue values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the queue size O(log n) - logarithmic time O(k) - linear time proportional to the argument size"
     },
     {
-      "id": 163,
+      "id": 167,
       "page": "Queue",
       "title": "queue.js",
       "heading": "queue.js",
@@ -1319,7 +1351,7 @@
       "text": "Queue adapter; defaults to ValueList: import Queue from 'list-toolkit/queue.js'; const queue = new Queue();"
     },
     {
-      "id": 164,
+      "id": 168,
       "page": "Queue",
       "title": "queue.js",
       "heading": "Class Queue",
@@ -1327,7 +1359,7 @@
       "text": "Methods: Member Return type Description O ----------------------------------------------- ----------------------- ----------------------------------------------------------- :----: constructor(underlyingList = new ValueList()) this constructs a new Queue O(k) isEmpty boolean checks if the queue is empty O(1) size number the queue's size O(1) list list the underlying list O(1) top value or undefined the queue's top element O(1) peek() value or undefined the queue's top element O(1) add(value) this add an element to the queue O(1) push(value) this an alias for add(value) O(1) pushBack(value) this an alias for add(value) O(1) enqueue(value) this an alias for add(value) O(1) remove() value or undefined remove and return the queue's top element O(1) pop() value or undefined an alias for remove() O(1) popFront() value or undefined an alias for remove() O(1) dequeue() value or undefined an alias for remove() O(1) addValues(values) this add an array of elements to the queue O(k) clear() this remove all elements from the queue O(1) Symbol.iterator iterator return the default iterator starting from the first element O(1) getReverseIterator() iterator or undefined return the reverse iterator starting from the last element O(1) Constructor accepts any list (DLL or SLL); a non-empty list triggers O(n) size initialization. top/peek() return front.value. For node-based lists, access the node directly via list.front. add()/remove() delegate to pushBack()/popFront(). For SLL, getReverseIterator() returns undefined. Alias families (zero-cost, not thunks): add/remove, push/pop, pushBack/popFront, enqueue/dequeue."
     },
     {
-      "id": 165,
+      "id": 169,
       "page": "Queue",
       "title": "queue.js",
       "heading": "Exports",
@@ -1335,7 +1367,7 @@
       "text": "Queue is the default export."
     },
     {
-      "id": 166,
+      "id": 170,
       "page": "Release-notes",
       "title": "The current version: 2.x",
       "heading": "The current version: 2.x",
@@ -1343,7 +1375,7 @@
       "text": "2.3.2 Updated dev dependencies. 2.3.1 Bugfixes. Improved TS typing tests. Updated docs. Updated dev dependencies. 2.3.0 Added TypeScript declarations for all modules. Added JSDoc. Removed CJS build. Bugfixes. Added missing methods. 2.2.6 Updated dev dependencies. 2.2.5 Updated dev dependencies. 2.2.4 Updated dev dependencies. 2.2.3 Updated dev dependencies. 2.2.2 Updated dev dependencies. 2.2.1 Technical release: updated deps, added more tests. 2.2.0 Added leftist and skew heaps. 2.1.1 Allowed functions to be used as nodes. Updated deps. 2.1.0 Added splay tree. Updated deps. 2.0.0 New major release."
     },
     {
-      "id": 167,
+      "id": 171,
       "page": "Release-notes",
       "title": "The current version: 2.x",
       "heading": "The previous releases",
@@ -1351,7 +1383,7 @@
       "text": "1.0.1 Fixed exports. Added more methods to MinHeap. 1.0.0 Initial release."
     },
     {
-      "id": 168,
+      "id": 172,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "ext-slist.js",
@@ -1359,7 +1391,7 @@
       "text": "External (headless) singly linked lists for inspecting and manipulating externally defined circular lists. Prerequisites: Backgrounder, Concepts: list API. Built on SLL: foundation. Legend for tables API options - options object, which contains nextName link name with default value \"next\". node - a node object in the list head - a node in the external list list - a list object of the same type as the current list ptr - a pointer to a node in the list range - a range of nodes in the list nodeOrPtr - a node or a pointer to a node value - a value values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 169,
+      "id": 173,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "ext-slist.js",
@@ -1367,7 +1399,7 @@
       "text": "User-facing module. Re-exports everything from slist/ext.js; default export is ExtSList. import ExtSList from 'list-toolkit/ext-slist.js';"
     },
     {
-      "id": 170,
+      "id": 174,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "slist/ext.js",
@@ -1375,7 +1407,7 @@
       "text": "Core implementation of the external headless singly linked list. import ExtSList from 'list-toolkit/slist/ext.js';"
     },
     {
-      "id": 171,
+      "id": 175,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Class Ptr",
@@ -1383,7 +1415,7 @@
       "text": "Minimal pointer for ExtSList, built on PtrBase. PtrBase reference Member Return Value Description O ------------------------------------------ ------------ -------------------------------------- :----: constructor(list, node, prev, ListClass) this Create a new pointer to a node. O(1) list list The list it belongs to. O(1) node node The node it points to. O(1) nextNode node The next node. O(1) prevNode node The previous node. O(1) isPrevNodeValid() truthy/falsy Checks if prevNode is valid. O(1) next() this Move the pointer to the next node. O(1) prev() this Move the pointer to the previous node. O(1) syncPrev() this Sync the previous node. O(n) Adds: Member Return Value Description O ------------------------- ------------ ------------------------------- :----: constructor(list, node) this Create a new pointer to a node. O(1) clone() this Clone the pointer. O(1)"
     },
     {
-      "id": 172,
+      "id": 176,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Class ExtSList",
@@ -1391,7 +1423,7 @@
       "text": "Based on ExtListBase; inherits all its properties and methods. ExtListBase reference Member Return Value Description O ---------------------------- --------------- -------------------------------------------------------------- :----: constructor(head, options) this Create a new listing optionally pointing to an external list. O(1) nextName string/symbol The name of the next property. O(1) head node or null The external list it points to or null if the list is empty. O(1) isNodeLike(node) truthy/falsy Checks if node is a node-like object. O(1) isCompatibleNames(options) truthy/falsy Checks if options have the same link names. O(1) isCompatible(list) truthy/falsy Checks if list is compatible with the list. O(1) isCompatiblePtr(ptr) truthy/falsy Checks if ptr is compatible with the list. O(1) isCompatibleRange(range) truthy/falsy Checks if range has the same link names. O(1) isEmpty truthy/falsy Checks if the list is empty. O(1) isOne truthy/falsy Checks if the list has only one node. O(1) isOneOrEmpty truthy/falsy Checks if the list has only one node or empty. O(1) front node The first node or null if the list is empty. O(1) range range The range of the list or null if the list is empty. O(1) getLength() number The length of the list or 0 if the list is empty. O(n) getBack() node The last node or null if the list is empty. O(n) adoptNode(nodeOrPtr) node Adopt a node. O(1) adoptValue(value) node Adopt a value. O(1) normalizeNode(nodeOrPtr) node Normalize a node. O(1) normalizeRange(range) range Normalize a range. O(1) attach(head) previous head Attach the list to an external list. O(1) detach() previous head Detach the list from the external list and make it empty. O(1) next() this Move the pointer to the next node. O(1) Pointer-related: Member Return Value Description O ----------------------- ------------ ----------------------------------------------------- :----: ptrRange range The range of the list or null if the list is empty. O(1) makePtr(node) ptr Create a new pointer from the list's node. O(1) makePtrFromPrev(prev) ptr Create a new pointer from its previous node. O(1) Remove nodes: Member Return Value Description O ------------------- -------------- ------------------------------------ :----: removeNode(ptr) node or null Remove a node. O(1) removeAfter() node or null An alias for removeNodeAfter(). O(1) removeNodeAfter() node or null Remove a node after the current one. O(1) Additions and insertions: Member Return Value Description O -------------------- ------------- -------------------------------------------- :----: add(value) ptr An alias for addAfter(). O(1) addAfter(value) ptr Add a new value node after the current node. O(1) addNodeAfter(node) ptr Add a new node after the current node. O(1) insertAfter(list) ptr or null Insert a list after the current node. O(1) Move a node: Member Return Value Description O ---------------- ------------ ---------------------------------- :----: moveAfter(ptr) ptr Move a node after the current one. O(1) Clear, remove, extract: Member Return Value Description O ------------------------------------- ------------ ------------------------------------ :----: clear(drop = false) this Clear the list. O(1) clear(drop = true) this Clear the list and drop the nodes. O(n) removeRange(ptrRange, drop = false) this Remove a range of nodes. O(1) removeRange(ptrRange, drop = true) this Remove and isolate a range of nodes. O(k) extractRange(ptrRange) list Extract a range of nodes. O(1) extractBy(condition) list Extract nodes by a condition. O(n) Specialized in-place algorithms: Member Return Value Description O -------------- ------------ ----------------- :--------------: reverse() this Reverse the list. O(n) sort(lessFn) this Sort the list. O(n log(n))\\ Iterators: Member Return Value Description O ------------------------ ------------ ------------------------------------------------ :----: Symbol.iterator iterator the default node iterator for the whole list O(1) getIterator(range) iterator an alias of getNodeIterator(range) O(1) getNodeIterator(range) iterator create a node iterator with an optional range O(1) getPtrIterator(range) iterator create a pointer iterator with an optional range O(1) Meta helpers: Member Return Value Description O ------------------ ------------ ----------------------------------------- :----: clone() list clone the list O(1) make() list create a compatible empty list O(1) makeFrom(values) list create a compatible list from an iterable O(k) Static methods: Member Return Value Description O -------------------------------- ------------ ------------------------------ :----: ExtSList.from(values, options) list create a list from an iterable O(k)"
     },
     {
-      "id": 173,
+      "id": 177,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Notes on properties and methods",
@@ -1399,7 +1431,7 @@
       "text": "Nodes are modified in place — never copied. Pointers remain valid; list is updated. Unlike ExtList, ExtSList methods accept pointers (not bare nodes) because the previous node is required. Ensure isPrevNodeValid() is true before calling. Pointer ranges must also have a valid prevNode on the from pointer. addXXX() — returns a pointer to the inserted node. removeXXX() — returns the removed stand-alone node. insertXXX() — returns a pointer to the first inserted node; source list becomes empty. clear() / removeRange() — optional drop (default false); when true, removed nodes are made stand-alone. clone() — new ExtSList sharing the same head (no node copying)."
     },
     {
-      "id": 174,
+      "id": 178,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Exports",
@@ -1407,7 +1439,7 @@
       "text": "ExtSList is the default export. Ptr is also exported and accessible as ExtSList.Ptr."
     },
     {
-      "id": 175,
+      "id": 179,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "ext-value-slist.js",
@@ -1415,7 +1447,7 @@
       "text": "User-facing module. Re-exports everything from slist/ext-value.js; default export is ExtValueSList. import ExtValueSList from 'list-toolkit/ext-value-slist.js';"
     },
     {
-      "id": 176,
+      "id": 180,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "slist/ext-value.js",
@@ -1423,7 +1455,7 @@
       "text": "Value-based version of ExtSList. import ExtValueSList from 'list-toolkit/slist/ext-value.js';"
     },
     {
-      "id": 177,
+      "id": 181,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Class ExtValueSList",
@@ -1431,7 +1463,7 @@
       "text": "Subclass of ExtSList for value-based lists. Overrides/adds: Member Return Value Description O ------------------------------------- ------------ ---------------------------------------------- :----: adoptValue(value) node create a node from a value O(1) Symbol.iterator iterator the default value iterator for the whole list O(1) getIterator(range) iterator an alias of getValueIterator(range) O(1) getValueIterator(range) iterator create a value iterator with an optional range O(1) clone() list clone the list O(1) make() list create a compatible empty list O(1) makeFrom(values) list create a compatible list from an iterable O(k) ExtValueSList.from(values, options) list create a list from an iterable O(k)"
     },
     {
-      "id": 178,
+      "id": 182,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Notes on properties and methods",
@@ -1439,7 +1471,7 @@
       "text": "adoptValue() wraps a value in a new ValueNode. Reuses an existing ValueNode if stand-alone. clone() shares the same head (no node copying). Use makeFrom(list) to duplicate value nodes."
     },
     {
-      "id": 179,
+      "id": 183,
       "page": "SLL:-external-lists",
       "title": "ext-slist.js",
       "heading": "Exports",
@@ -1447,7 +1479,7 @@
       "text": "ExtValueSList is the default export. Also exports Ptr (same as ExtSList)."
     },
     {
-      "id": 180,
+      "id": 184,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "slist/nodes.js",
@@ -1455,7 +1487,7 @@
       "text": "Foundational classes for singly linked lists. Prerequisites: Backgrounder, Concepts: list API. Legend for tables API options - options object, which contains nextName link name with default value \"next\". node - a node object in the list head - a node in the external list list - a list object of the same type as the current list ptr - a pointer to a node in the list range - a range of nodes in the list nodeOrPtr - a node or a pointer to a node value - a value values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 181,
+      "id": 185,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "slist/nodes.js",
@@ -1463,7 +1495,7 @@
       "text": "Include: import {HeadNode} from 'list-toolkit/slist/nodes.js';"
     },
     {
-      "id": 182,
+      "id": 186,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Stand-alone functions",
@@ -1471,7 +1503,7 @@
       "text": "Function Return Value Description O ---------------------------------- ------------ ------------------------------------------------------------- :----: isNodeLike(options, node) truthy/falsy Checks if node is a node-like object. O(1) isStandAlone(options, node) truthy/falsy Checks if node is a stand-alone node. O(1) isCompatible(options1, options2) truthy/falsy Checks if options1 and options2 have the same link names. O(1)"
     },
     {
-      "id": 183,
+      "id": 187,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Class Node",
@@ -1479,7 +1511,7 @@
       "text": "Foundation for singly linked list nodes. Member Return Value Description O ---------------------- ------------- --------------------------------------------- :----: constructor(options) this Creates a new node. O(1) nextName string/symbol The name of the next link. O(1) [nextName] node The next node. O(1) isStandAlone boolean Getter — true when the node is stand-alone. O(1) The constructor creates a stand-alone node (next link points to itself)."
     },
     {
-      "id": 184,
+      "id": 188,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Class HeadNode",
@@ -1487,7 +1519,7 @@
       "text": "Sentinel head node hosting the list. Extends Node; used as the base for singly linked lists. Member Return Value Description O ---------------------------- ------------ ------------------------------------------------------------------------------ :----: last node The last node. O(1) isNodeLike(node) truthy/falsy Checks if node is a node-like object. O(1) isCompatibleNames(options) truthy/falsy Checks if options have the same link names. O(1) isCompatible(list) truthy/falsy Checks if list has the same link names. O(1) isCompatiblePtr(ptr) truthy/falsy Checks if ptr has the same link names. O(1) isCompatibleRange(range) truthy/falsy Checks if range has the same link names. O(1) isEmpty truthy/falsy Checks if the list is empty. O(1) isOne truthy/falsy Checks if the list has only one node. O(1) isOneOrEmpty truthy/falsy Checks if the list has only one node or empty. O(1) head list The list itself. O(1) front node The first node. O(1) back node The last node. O(1) range range The list range from the first to the last node or null if the list is empty. O(1) getLength() number The number of nodes in the list. O(n) adoptNode(nodeOrPtr) node Adopt a node. O(1) adoptValue(value) node Adopt a value. O(1) normalizeNode(nodeOrPtr) node Normalize a node. O(1) normalizeRange(range) range Normalize a range. O(1) syncLast() this Sync the last node. O(n) adoptNode() dereferences pointers, checks compatibility, and creates missing link properties on raw objects. Throws if the argument cannot be used as a node. adoptValue() is an alias (nodes are values in node-based lists). normalizeNode() dereferences pointers and validates compatibility. normalizeRange() does the same for ranges, returning normalized node references."
     },
     {
-      "id": 185,
+      "id": 189,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Class ValueNode",
@@ -1495,7 +1527,7 @@
       "text": "Value node for value-based lists. Extends Node. Member Return Value Description O ----------------------------- ------------ ------------------------------------- :----: constructor(value, options) this Create a new value node with value. O(1) value any The value of the node. O(1) value is read-write."
     },
     {
-      "id": 186,
+      "id": 190,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Class PtrBase",
@@ -1503,7 +1535,7 @@
       "text": "Base pointer to a singly linked node. Member Return Value Description O ------------------------------------------ ------------ -------------------------------------- :----: constructor(list, node, prev, ListClass) this Create a new pointer to a node. O(1) list list The list it belongs to. O(1) node node The node it points to. O(1) nextNode node The next node. O(1) prevNode node The previous node. O(1) isPrevNodeValid() truthy/falsy Checks if prevNode is valid. O(1) next() this Move the pointer to the next node. O(1) prev() this Move the pointer to the previous node. O(1) syncPrev() this Sync the previous node. O(n) If prevNode.next !== node, some operations are unavailable. Check with isPrevNodeValid() (which may fix trivially invalid states). prev() throws when prevNode is invalid and likely invalidates it after one call — do not rely on it for reverse traversal; use a DLL instead. syncPrev() re-discovers the previous node in O(n)."
     },
     {
-      "id": 187,
+      "id": 191,
       "page": "SLL:-foundation",
       "title": "slist/nodes.js",
       "heading": "Class ExtListBase",
@@ -1511,7 +1543,7 @@
       "text": "Pointer-like base for external (headless) singly linked lists. API mirrors HeadNode where applicable. Member Return Value Description O ---------------------------- --------------- -------------------------------------------------------------- :----: constructor(head, options) this Create a new listing optionally pointing to an external list. O(1) nextName string/symbol The name of the next property. O(1) head node or null The external list it points to or null if the list is empty. O(1) isNodeLike(node) truthy/falsy Checks if node is a node-like object. O(1) isCompatibleNames(options) truthy/falsy Checks if options have the same link names. O(1) isCompatible(list) truthy/falsy Checks if list is compatible with the list. O(1) isCompatiblePtr(ptr) truthy/falsy Checks if ptr is compatible with the list. O(1) isCompatibleRange(range) truthy/falsy Checks if range has the same link names. O(1) isEmpty truthy/falsy Checks if the list is empty. O(1) isOne truthy/falsy Checks if the list has only one node. O(1) isOneOrEmpty truthy/falsy Checks if the list has only one node or empty. O(1) front node The first node or null if the list is empty. O(1) range range The range of the list or null if the list is empty. O(1) getLength() number The length of the list or 0 if the list is empty. O(n) getBack() node The last node or null if the list is empty. O(n) adoptNode(nodeOrPtr) node Adopt a node. O(1) adoptValue(value) node Adopt a value. O(1) normalizeNode(nodeOrPtr) node Normalize a node. O(1) normalizeRange(range) range Normalize a range. O(1) attach(head) previous head Attach the list to an external list. O(1) detach() previous head Detach the list from the external list and make it empty. O(1) next() this Move the pointer to the next node. O(1) head is null when empty. Constructor without arguments creates an empty list with defaults. attach(null) and detach() are equivalent. next() is a no-op on empty lists."
     },
     {
-      "id": 188,
+      "id": 192,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "slist.js",
@@ -1519,7 +1551,7 @@
       "text": "Hosted singly linked lists. SList links external objects via a configurable next-link property; the same object can belong to multiple lists with non-overlapping link names. ValueSList wraps arbitrary values. Prerequisites: Backgrounder, Concepts: list API. Built on SLL: foundation. Legend for tables API options - options object, which contains nextName link name with default value \"next\". node - a node object in the list head - a node in the external list list - a list object of the same type as the current list ptr - a pointer to a node in the list range - a range of nodes in the list nodeOrPtr - a node or a pointer to a node value - a value values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 189,
+      "id": 193,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "slist.js",
@@ -1527,7 +1559,7 @@
       "text": "User-facing module. Re-exports everything from slist/core.js; default export is SList. import SList from 'list-toolkit/slist.js';"
     },
     {
-      "id": 190,
+      "id": 194,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "slist/core.js",
@@ -1535,7 +1567,7 @@
       "text": "Core implementation of the hosted singly linked list. import SList from 'list-toolkit/slist/core.js';"
     },
     {
-      "id": 191,
+      "id": 195,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Class SList",
@@ -1543,7 +1575,7 @@
       "text": "SList is based on HeadNode, which is based on Node, and inherits all their properties and methods. Node reference Member Return Value Description O ---------------------- ------------- --------------------------------------------- :----: constructor(options) this Creates a new node. O(1) nextName string/symbol The name of the next link. O(1) [nextName] node The next node. O(1) isStandAlone boolean Getter — true when the node is stand-alone. O(1) HeadNode reference Member Return Value Description O ---------------------------- ------------ ------------------------------------------------------------------------------ :----: last node The last node. O(1) isNodeLike(node) truthy/falsy Checks if node is a node-like object. O(1) isCompatibleNames(options) truthy/falsy Checks if options have the same link names. O(1) isCompatible(list) truthy/falsy Checks if list has the same link names. O(1) isCompatiblePtr(ptr) truthy/falsy Checks if ptr has the same link names. O(1) isCompatibleRange(range) truthy/falsy Checks if range has the same link names. O(1) isEmpty truthy/falsy Checks if the list is empty. O(1) isOne truthy/falsy Checks if the list has only one node. O(1) isOneOrEmpty truthy/falsy Checks if the list has only one node or empty. O(1) head list The list itself. O(1) front node The first node. O(1) back node The last node. O(1) range range The list range from the first to the last node or null if the list is empty. O(1) getLength() number The number of nodes in the list. O(n) adoptNode(nodeOrPtr) node Adopt a node. O(1) adoptValue(value) node Adopt a value. O(1) normalizeNode(nodeOrPtr) node Normalize a node. O(1) normalizeRange(range) range Normalize a range. O(1) syncLast() this Sync the last node. O(n) Pointer-related: Member Return Value Description O ----------------------- --------------- -------------------------------------------- :----: frontPtr ptr The pointer to the first node. O(1) ptrRange range or null The range of the list. O(1) makePtr(node) ptr Create a new pointer from the list's node. O(1) makePtrFromPrev(prev) ptr Create a new pointer from the previous node. O(1) Push/pop: Member Return Value Description O -------------------------- ------------ --------------------------------------------------------------------- :----: push(value) ptr Alias of pushFront(value). O(1) pushFront(value) ptr Add a value to the front of the list. O(1) pushBack(value) ptr Add a value to the back of the list. O(1) pushFrontNode(nodeOrPtr) ptr Add a node to the front of the list. O(1) pushBackNode(nodeOrPtr) ptr Add a node to the back of the list. O(1) pop() node Alias of popFront(). O(1) popFront() node Alias of popFrontNode(). O(1) popFrontNode() node Remove and return the first node or undefined if the list is empty. O(1) Append: Member Return Value Description O ------------------- ------------ ------------------------------------ :----: append(list) ptr Alias of appendBack(list). O(1) appendFront(list) ptr Add a list to the front of the list. O(1) appendBack(list) ptr Add a list to the back of the list. O(1) Move a node: Member Return Value Description O ------------------------ ------------ ------------------------------------- :----: moveToFront(nodeOrPtr) ptr Move a node to the front of the list. O(1) moveToBack(nodeOrPtr) ptr Move a node to the back of the list. O(1) Clear, remove, extract: Member Return Value Description O ---------------------------------- ------------ ------------------------------------ :----: clear(drop = false) this Clear the list. O(1) clear(drop = true) this Clear the list and drop the nodes. O(n) removeNode(nodeOrPtr) node Remove a node. O(1) removeRange(range, drop = false) this Remove a range of nodes. O(1) removeRange(range, drop = true) this Remove and isolate a range of nodes. O(k) extractRange(range) list Extract a range of nodes. O(1) extractBy(condition) list Extract nodes by a condition. O(n) Specialized in-place algorithms: Member Return Value Description O -------------- ------------ ----------------- :--------------: reverse() this Reverse the list. O(n) sort(lessFn) this Sort the list. O(n log(n))\\ Lists and ranges: Member Return Value Description O ---------------------- ------------------ --------------------------------------------------------------------------------------------- :----: releaseRawList() node or null Release the list as a headless list and return its first node or null if the list is empty. O(1) releaseAsPtrRange() ptrRange or null Release the list as a pointer range or null if the list is empty. O(1) releaseNTList() {head, tail} Release the list as a null-terminated list and return its head and tail. O(1) validateRange(range) boolean Validate a range. O(1) Iterators: Member Return Value Description O ------------------------ ------------ ------------------------------------------------ :----: Symbol.iterator iterator the default node iterator for the whole list O(1) getIterator(range) iterator an alias of getNodeIterator(range) O(1) getNodeIterator(range) iterator create a node iterator with an optional range O(1) getPtrIterator(range) iterator create a pointer iterator with an optional range O(1) Meta helpers: Member Return Value Description O ---------------------- ------------ --------------------------------------------- :----: make() list create a compatible empty list O(1) makeFrom(values) list create a compatible list from an iterable O(k) makeFromRange(range) list create a compatible list and append the range O(1) Static methods: Member Return Value Description O --------------------------------------- ------------ --------------------------------------------- :----: SList.from(values, options) list create a list from an iterable O(k) SList.fromPtrRange(ptrRange, options) list create a list and append the range O(1) SList.fromExtList(extList) list create a compatible list from a circular list O(1)"
     },
     {
-      "id": 192,
+      "id": 196,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Notes on properties and methods",
@@ -1551,7 +1583,7 @@
       "text": "Nodes are modified in place — never copied. Existing pointers continue to reference the node; list is updated to the current list. pushXXX() — returns a pointer to the inserted node. popXXX() / removeNode() — returns the removed stand-alone node (next link points to itself). appendXXX() — returns a pointer to the first appended node; source list becomes empty. clear() / removeRange() — optional drop (default false); when true, removed nodes are made stand-alone. releaseRawList() — empties the list and returns the first node of the resulting headless circular list (usable by ExtSList). releaseNTList() — empties the list and returns {head, tail} of a null-terminated list. validateRange(range) — checks compatibility and ensures the range excludes the head. makeFromRange(range) — creates a new list by moving a node range from its source. Requires range.list (SLL has no back-pointer; the source list is walked to derive prevFrom). SList.fromPtrRange(ptrRange, options) — static counterpart that takes a pointer range; the Ptr's prevNode removes the need for a walk. SList.fromRange(range, options) — static counterpart that takes a node range with range.list. SList.fromExtList(extList) — creates a hosted list from a headless circular list; source is cleared."
     },
     {
-      "id": 193,
+      "id": 197,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Exports",
@@ -1559,7 +1591,7 @@
       "text": "SList is exported as SList and as the default export. Its pointer class is exported as Ptr and it can be accessed as SList.Ptr."
     },
     {
-      "id": 194,
+      "id": 198,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "value-slist.js",
@@ -1567,7 +1599,7 @@
       "text": "User-facing module. Re-exports everything from slist/value.js; default export is ValueSList. import ValueSList from 'list-toolkit/value-slist.js';"
     },
     {
-      "id": 195,
+      "id": 199,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "slist/value.js",
@@ -1575,7 +1607,7 @@
       "text": "Value-based version of SList. import ValueSList from 'list-toolkit/slist/value.js';"
     },
     {
-      "id": 196,
+      "id": 200,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Class ValueSList",
@@ -1583,7 +1615,7 @@
       "text": "Subclass of SList for value-based lists. Overrides/adds: Member Return Value Description O ------------------------- ----------------------------------------------- -------------------------------------------------------------------------- :----: pop() value an alias of popFront() O(1) popFront() value remove and return the first node value or undefined if the list is empty O(1) adoptValue(value) node converts a value to a node O(1) Symbol.iterator iterator the default value iterator for the whole list O(1) getIterator(range) iterator an alias of getValueIterator(range) O(1) getValueIterator(range) iterator create a value iterator with an optional range O(1) clone() a copy of the list O(n) make() a new compatible empty list O(1) makeFrom(values) a new compatible list with the specified values O(n)"
     },
     {
-      "id": 197,
+      "id": 201,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Notes on properties and methods",
@@ -1591,7 +1623,7 @@
       "text": "adoptValue() wraps a value in a new ValueNode. Reuses an existing ValueNode if stand-alone. clone() creates new ValueNode copies."
     },
     {
-      "id": 198,
+      "id": 202,
       "page": "SLL:-lists",
       "title": "slist.js",
       "heading": "Exports",
@@ -1599,7 +1631,7 @@
       "text": "ValueSList is the default export. Also exports Ptr (same as SList) and ValueNode (accessible as ValueSList.ValueNode)."
     },
     {
-      "id": 199,
+      "id": 203,
       "page": "SLL:-pointers",
       "title": "slist/ptr.js",
       "heading": "slist/ptr.js",
@@ -1607,7 +1639,7 @@
       "text": "SLL pointers track the previous node, enabling O(1) insert/remove operations that would otherwise be impossible. Prerequisites: Backgrounder, Concepts: list API. Used by SLL: lists. Legend for tables API options - options object, which contains nextName link name with default value \"next\". node - a node object in the list head - a node in the external list list - a list object of the same type as the current list ptr - a pointer to a node in the list range - a range of nodes in the list nodeOrPtr - a node or a pointer to a node value - a value values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 200,
+      "id": 204,
       "page": "SLL:-pointers",
       "title": "slist/ptr.js",
       "heading": "slist/ptr.js",
@@ -1615,7 +1647,7 @@
       "text": "Pointer implementation for hosted singly linked lists. import Ptr from 'list-toolkit/slist/ptr.js'; Also exported by SList as SList.Ptr. Typically created via list methods rather than imported directly."
     },
     {
-      "id": 201,
+      "id": 205,
       "page": "SLL:-pointers",
       "title": "slist/ptr.js",
       "heading": "Class Ptr",
@@ -1623,7 +1655,7 @@
       "text": "Ptr is based on PtrBase and inherits all its properties and methods. PtrBase reference Member Return Value Description O ------------------------------------------ ------------ -------------------------------------- :----: constructor(list, node, prev, ListClass) this Create a new pointer to a node. O(1) list list The list it belongs to. O(1) node node The node it points to. O(1) nextNode node The next node. O(1) prevNode node The previous node. O(1) isPrevNodeValid() truthy/falsy Checks if prevNode is valid. O(1) next() this Move the pointer to the next node. O(1) prev() this Move the pointer to the previous node. O(1) syncPrev() this Sync the previous node. O(n) Ptr adds the following methods: Member Return Value Description O ------------------------------- ------------- ---------------------------------------------- :----: constructor(list, node, prev) this Create a new pointer to a node. O(1) isHead boolean Checks if the pointer points to the head node. O(1) clone() ptr Create a copy of the pointer. O(1) removeCurrent() node Remove the current node. O(1) addBefore(value) ptr Add a new value node before the current node. O(1) addNodeBefore(node) ptr Add a new node before the current node. O(1) addAfter(value) ptr Add a new value node after the current node. O(1) addNodeAfter(node) ptr Add a new node after the current node. O(1) insertBefore(list) ptr or null Insert a list before the current node. O(1) insertAfter(list) ptr or null Insert a list after the current node. O(1)"
     },
     {
-      "id": 202,
+      "id": 206,
       "page": "SLL:-pointers",
       "title": "slist/ptr.js",
       "heading": "Notes on properties and methods",
@@ -1631,7 +1663,7 @@
       "text": "removeCurrent() removes the current node and advances to the next. addXXX() returns a pointer to the new node. insertXXX() returns a pointer to the first inserted node (or null if the list was empty)."
     },
     {
-      "id": 203,
+      "id": 207,
       "page": "SLL:-pointers",
       "title": "slist/ptr.js",
       "heading": "Exports",
@@ -1639,7 +1671,7 @@
       "text": "Ptr is exported as Ptr and as the default export."
     },
     {
-      "id": 204,
+      "id": 208,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "skip-list.js",
@@ -1647,7 +1679,7 @@
       "text": "Probabilistic ordered container with expected O(log n) search, insert, and remove. A skip list is a stack of ever-sparser singly linked lanes over a doubly linked bottom lane: searches start at the top lane and drop down, skipping large runs of nodes. Unlike SplayTree, reads do not mutate the structure and performance does not depend on access patterns. Legend for tables API options - an object with optional properties: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 205,
+      "id": 209,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "skip-list.js",
@@ -1655,7 +1687,7 @@
       "text": "Implementation of SkipList. import SkipList from 'list-toolkit/skip-list.js'; const list = SkipList.from([5, 3, 7, 1, 4]); for (const value of list) console.log(value); // 1, 3, 4, 5, 7 console.log(list.floor(6).value); // 5 console.log(list.ceil(6).value); // 7 for (const value of list.getIterator({from: 3, to: 5})) console.log(value); // 3, 4, 5"
     },
     {
-      "id": 206,
+      "id": 210,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "Class SkipListNode",
@@ -1663,7 +1695,7 @@
       "text": "Properties: value, next (array of forward pointers, index 0 is the bottom lane), prev (previous node on the bottom lane), level (tower height)."
     },
     {
-      "id": 207,
+      "id": 211,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "Class SkipList",
@@ -1671,7 +1703,7 @@
       "text": "Methods: Member Return type Description O ------------------------ ------------------------ -------------------------------------------------------- :--------: constructor(options) SkipList Create a new skip list. O(1) size number The number of elements. O(1) length number The number of elements. An alias of size. O(1) isEmpty truthy/falsy Checks if the skip list is empty. O(1) compare function \\ null Comparator from options (or null if less is used). O(1) less function Less-than function (derived from compare if given). O(1) getMin() SkipListNode \\ null The node with the minimum value. O(1) getMax() SkipListNode \\ null The node with the maximum value. O(1) find(value) SkipListNode \\ null Find the node with the specified value. O(log n) has(value) boolean Check if the value is present. O(log n) floor(value) SkipListNode \\ null The node with the greatest value ≤ value. O(log n) ceil(value) SkipListNode \\ null The node with the smallest value ≥ value. O(log n) insert(value) this Insert the value. Duplicates are ignored. O(log n) remove(value) this Remove the value. Missing values are ignored. O(log n) popFront() value \\ undefined Remove and return the minimum value. O(1) clear() this Clear the skip list. O(1) Symbol.iterator iterator Iterate over values in ascending order. O(1) getIterator(range) iterable Iterate over values within the inclusive range. O(log n) getNodeIterator(range) iterable Iterate over nodes within the inclusive range. O(log n) getReverseIterator() iterable Iterate over values in descending order. O(1) Static members: Member Return type Description O ----------------------- ----------- ------------------------------------------------------- :----------: from(values, options) SkipList Create a skip list from an iterable. O(k log k) defaults object Default {less, compare, p, maxLevel, random} options. O(1)"
     },
     {
-      "id": 208,
+      "id": 212,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "Notes on properties and methods",
@@ -1679,7 +1711,7 @@
       "text": "All logarithmic bounds are expected (with high probability), not worst-case — the structure is randomized. The defaults (p = 0.5, maxLevel = 32) comfortably cover billions of elements. popFront() makes the skip list usable as a priority queue with unique priorities; unlike heap-based queues, the whole queue is iterable in order at any moment. getIterator({from, to}) and getNodeIterator({from, to}) yield elements in [from, to] (both bounds inclusive and optional) — a cheap ordered range scan that SplayTree does not offer. Reads (find, has, floor, ceil, iteration) never mutate the structure, making the skip list preferable to a splay tree for read-mostly workloads and shared data. A splay tree remains preferable when access patterns are highly skewed and its move-to-root locality pays off."
     },
     {
-      "id": 209,
+      "id": 213,
       "page": "SkipList",
       "title": "skip-list.js",
       "heading": "Exports",
@@ -1687,7 +1719,7 @@
       "text": "SkipList is the default export. SkipList and SkipListNode are also exported by name."
     },
     {
-      "id": 210,
+      "id": 214,
       "page": "Stack",
       "title": "stack.js",
       "heading": "stack.js",
@@ -1695,7 +1727,7 @@
       "text": "Stack>) adapter over any list. Legend for tables API value - the value to be stored in the stack values - an iterable that provides values iterator - an Iterator instance or an object with an iterator/iterable protocol Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the stack size O(k) - linear time proportional to the argument size"
     },
     {
-      "id": 211,
+      "id": 215,
       "page": "Stack",
       "title": "stack.js",
       "heading": "stack.js",
@@ -1703,7 +1735,7 @@
       "text": "Stack adapter; defaults to ValueList: import Stack from 'list-toolkit/stack.js'; const stack = new Stack();"
     },
     {
-      "id": 212,
+      "id": 216,
       "page": "Stack",
       "title": "stack.js",
       "heading": "Class Stack",
@@ -1711,7 +1743,7 @@
       "text": "Methods: Member Return type Description O ----------------------------------------- ----------------------- ------------------------------------------------------------ :----: constructor(UnderlyingList = ValueList) this constructs a new Stack O(1) isEmpty boolean checks if the stack is empty O(1) size number the stack's size O(1) list list the underlying list O(1) top value or undefined the stack's top element O(1) peek() value or undefined the stack's top element O(1) push(value) this push an element onto the stack O(1) pushFront(value) this an alias for push(value) O(1) pop() value or undefined remove and return the stack's top element O(1) pushValues(values) this push values onto the stack sequentially O(k) clear() this remove all elements from the stack O(1) Symbol.iterator iterator return the default iterator starting from the top element O(1) getReverseIterator() iterator or undefined return the reverse iterator starting from the bottom element O(1)"
     },
     {
-      "id": 213,
+      "id": 217,
       "page": "Stack",
       "title": "stack.js",
       "heading": "Notes on properties and methods",
@@ -1719,7 +1751,7 @@
       "text": "Constructor takes a list class (not instance); a new instance is created internally. top/peek() return front.value. For node-based lists, access the node directly via list.front. push()/pop() delegate to pushFront()/popFront(). For SLL, getReverseIterator() returns undefined."
     },
     {
-      "id": 214,
+      "id": 218,
       "page": "Stack",
       "title": "stack.js",
       "heading": "Exports",
@@ -1727,7 +1759,7 @@
       "text": "Stack is the default export."
     },
     {
-      "id": 215,
+      "id": 219,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "tree/splay-tree.js",
@@ -1735,7 +1767,7 @@
       "text": "Self-balancing binary search tree with amortized O(log n) operations. Recently accessed nodes are splayed to the root, providing a natural caching effect. Legend for tables API options - an object with optional properties: less and compare: - less(a, b) - a function prototyped as a"
     },
     {
-      "id": 216,
+      "id": 220,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "tree/splay-tree.js",
@@ -1743,7 +1775,7 @@
       "text": "Implementation of SplayTree. import SplayTree from 'list-toolkit/tree/splay-tree.js';"
     },
     {
-      "id": 217,
+      "id": 221,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "Class SplayTreeNode",
@@ -1751,7 +1783,7 @@
       "text": "Properties: value, left, right, parent. Methods: getMin(), getMax() (subtree extremes)."
     },
     {
-      "id": 218,
+      "id": 222,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "Class SplayTree",
@@ -1759,7 +1791,7 @@
       "text": "Methods: Member Return type Description O ------------------------- ------------------------- ------------------------------------------------------------------------------------------------ :--------: constructor(options) SplayTree Create a new splay tree. O(1) root SplayTreeNode \\ null The root of the splay tree. O(1) size number The number of nodes in the splay tree. O(1) compare function \\ null Comparator from options (or null if less was given instead). O(1) less function Less-than function (derived from compare if both are given). O(1) isEmpty truthy/falsy Checks if the splay tree is empty. O(1) length number The number of nodes in the splay tree. An alias of size. O(1) getMin() SplayTreeNode \\ null Minimum node, or null on empty tree. O(log n) getMax() SplayTreeNode \\ null Maximum node, or null on empty tree. O(log n) find(value) SplayTreeNode or null Find the node in the splay tree with the specified value. O(log n) promote(value) SplayTreeNode or null Find and promote the node in the splay tree with the specified value. O(log n) splay(node) this Splay the specified node in the splay tree to the top. O(log n) insert(value) this Insert the specified value into the splay tree. O(log n) remove(value) this Remove the specified value from the splay tree. O(log n) clear() this Clear the splay tree. O(1) splitMaxTree(value) SplayTree Split the splay tree at the maximum node with the specified value. O(log n) join(tree) this Join the specified splay tree with the splay tree. O(log n) joinMaxTreeUnsafe(tree) this Like join but skips the max-vs-min check; caller guarantees tree values exceed this's max. O(log n) Symbol.iterator iterator Get an iterator for the splay tree. O(1) getReverseIterator() iterator Get an iterator for the splay tree in reverse order. O(1) Static members: Member Return type Description O ----------------------- ----------- ---------------------------------------------------------- :----: from(values, options) SplayTree Create a splay tree from an iterable. O(k) defaults object Default {less, compare} used when options are omitted. O(1)"
     },
     {
-      "id": 219,
+      "id": 223,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "Notes on properties and methods",
@@ -1767,7 +1799,7 @@
       "text": "No strict balancing invariant — worst case is O(n), but amortized O(log n). splay(node) rotates the node to root. find() does not splay; promote() = find() + splay(). splitMaxTree(value) moves nodes with values greater than value into a new tree. join(tree) merges tree into this; most efficient when tree values exceed the current maximum. The argument tree is cleared."
     },
     {
-      "id": 220,
+      "id": 224,
       "page": "Trees:-SplayTree",
       "title": "tree/splay-tree.js",
       "heading": "Exports",
@@ -1775,7 +1807,7 @@
       "text": "SplayTree is the default export. SplayTreeNode is exported by name."
     },
     {
-      "id": 221,
+      "id": 225,
       "page": "Utilities:-NT-lists",
       "title": "nt-utils.js",
       "heading": "nt-utils.js",
@@ -1783,7 +1815,7 @@
       "text": "Utilities for inspecting null-terminated (NT) lists and converting between NT and circular formats. Works with both DLL and SLL. Legend for tables API options - an optional options object, which contains nextName and prevName link names with default values \"next\" and \"prev\". - Only doubly linked lists use prevName. head - the first node object of the list node - a node object in the list list - a returned object with two properties: head and tail. head is the first node of the list and tail is the last one. Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 222,
+      "id": 226,
       "page": "Utilities:-NT-lists",
       "title": "nt-utils.js",
       "heading": "nt-utils.js",
@@ -1791,7 +1823,7 @@
       "text": "Functions for null-terminated lists. import {makeSListFromNTList} from 'list-toolkit/nt-utils.js'; Exported functions: Function Return Value Description O ---------------------------------------- ------------ ------------------------------------------------ :----: isNTList(head, options) boolean Check if the list is an NT list. O(n) getNTListTail(head, options) node Get the last node of the NT list. O(n) getNTListHead(node, options) node Get the first node of the NT doubly linked list. O(n) getNTListLength(head, options) number Get the length of the NT list. O(n) makeListFromNTList(node, options) list Convert the NT list to a doubly linked list. O(n) makeSListFromNTList(head, options) list Convert the NT list to a singly linked list. O(n) makeNTListFromList(head, options) list Convert the DLL list to an NT list. O(1) makeNTListFromSListFast(head, options) list Convert the SLL list to a NT singly linked list. O(1) makeNTListFromSList(head, options) list Convert the SLL list to a NT singly linked list. O(n) isNTList() returns true if following next links reaches null; returns false if the traversal loops back (circular list). Works with DLL and SLL. getNTListTail() follows next links to the last node. getNTListHead() follows prev links to the first node (DLL only). getNTListLength() counts nodes. All makeXXX() functions modify nodes in place and return {head, tail}. makeXXXFromNTList() functions produce headless circular lists usable by ExtList / ExtSList, or convertible to hosted lists via List.fromExtList() / SList.fromExtList(). makeNTListFromXXX() functions convert headless circular lists to NT lists. They do not detach nodes from hosted lists — use releaseNTList() for that. makeNTListFromSListFast() is O(1) but rotates the list: the original head becomes the tail. makeNTListFromSList() preserves order in O(n)."
     },
     {
-      "id": 223,
+      "id": 227,
       "page": "Utilities:-lists",
       "title": "list-utils.js",
       "heading": "list-utils.js",
@@ -1799,7 +1831,7 @@
       "text": "Utilities for working with different list implementations. Legend for tables API options - options object, which contains nextName and prevName link names with default values \"next\" and \"prev\". - Only doubly linked lists use prevName. node - a node object in the list list - a list object ptr - a pointer to a node in the list value - a value values - an iterable that provides values condition - a function that accepts a node and returns a boolean adapter - a returned object with just enough properties to use as a list by some utilities Complexity O - complexity of an operation O(1) - constant time O(n) - linear time proportional to the list size O(k) - linear time proportional to the list/range argument size"
     },
     {
-      "id": 224,
+      "id": 228,
       "page": "Utilities:-lists",
       "title": "list-utils.js",
       "heading": "list-utils.js",
@@ -1807,7 +1839,7 @@
       "text": "Common list operations. import {pushValuesFront, pushValuesBack} from 'list-toolkit/list-utils.js'; Exported functions: Function Return value Description O ------------------------------------ -------------- ---------------------------------------------------------- :----: isValidList(list) boolean Check if the DLL list is valid. O(n) isValidSList(list) boolean Check if the SLL list is valid. O(n) pushValuesFront(list, values) list Add values to the front of the list sequentially. O(k) pushValuesBack(list, values) list Add values to the back of the list sequentially. O(k) appendValuesFront(list, values) list Add values to the front of the list in the given sequence. O(k) appendValuesBack(list, values) list Add values to the back of the list in the given sequence. O(k) addValuesBefore(ptr, values) ptr Add values before the pointer sequentially. O(k) addValuesAfter(ptr, values) ptr Add values after the pointer sequentially. O(k) insertValuesBefore(ptr, values) ptr Insert values before the pointer in the given sequence. O(k) insertValuesAfter(ptr, values) ptr Insert values after the pointer in the given sequence. O(k) findNodeBy(list, condition) node or null Find the first node that satisfies the condition. O(n) findPtrBy(list, condition) ptr or null Find the first pointer that satisfies the condition. O(n) removeNodeBy(list, condition) node or null Remove the first node that satisfies the condition. O(n) backPusher(ExtListClass, options) adapter Create a back pusher. O(1) frontPusher(ExtListClass, options) adapter Create a front pusher. O(1) isValidList() / isValidSList() traverse the list verifying link integrity. Return false on the first inconsistency. pushValuesFront() / pushValuesBack() push values sequentially. pushValuesFront() reverses order. appendValuesFront() / appendValuesBack() preserve iterable order (appendValuesFront() buffers into an array first). appendValuesBack() may be more efficient than pushValuesBack() when the list supports bulk append. addValuesBefore() / addValuesAfter() are pointer equivalents of pushValuesBack() / pushValuesFront(). insertValuesBefore() / insertValuesAfter() are pointer equivalents of appendValuesBack() / appendValuesFront(). findNodeBy() / findPtrBy() return the first node (or pointer) where condition(node) is true, or null. removeNodeBy() removes and returns that node. backPusher() / frontPusher() create adapter objects for building external headless lists using hosted-list push semantics. The returned object exposes: nextName, prevName (optional for SLL) releaseList() — returns the ExtListClass instance and clears the internal list pushBackNode(node) (back pusher) or pushFrontNode(node) (front pusher)"
     },
     {
-      "id": 225,
+      "id": 229,
       "page": "Utilities:-lists",
       "title": "list-utils.js",
       "heading": "Exports",
