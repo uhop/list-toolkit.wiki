@@ -308,7 +308,7 @@
       "title": "cache.js",
       "heading": "Class CacheLFU",
       "anchor": "class-cachelfu",
-      "text": "Same API as CacheLRU. Uses access counters and a heap internally. Node values are {key, value, counter}. find(key) increments the counter; has(key) does not. Iterators yield {key, value, counter} in no guaranteed order. Additional methods: Member Return type Description O --------------------------------- ----------- -------------- :----: resetCounters(initialValue = 1) this reset counters O(n) resetCounters() prevents counter overflow in long-running caches without clearing entries."
+      "text": "Same API as CacheLRU. Exact LFU built on ascending frequency buckets (lists of lists); all operations are O(1). Eviction removes the least recently used entry among the least frequently used. Node values are {key, value, counter}. find(key) increments the counter; has(key) does not. Iterators yield {key, value, counter} in ascending frequency order; the reverse iterator yields descending. Additional methods: Member Return type Description O --------------------------------- ----------- -------------- :----: resetCounters(initialValue = 1) this reset counters O(n) resetCounters() prevents counter overflow in long-running caches without clearing entries."
     },
     {
       "id": 38,

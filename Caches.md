@@ -113,9 +113,9 @@ const cache = new CacheLFU(100);
 
 ## Class `CacheLFU`
 
-Same API as `CacheLRU`. Uses access counters and a heap internally. Node values are `{key, value, counter}`. `find(key)` increments the counter; `has(key)` does not.
+Same API as `CacheLRU`. Exact LFU built on ascending frequency buckets (lists of lists); all operations are _O(1)_. Eviction removes the least recently used entry among the least frequently used. Node values are `{key, value, counter}`. `find(key)` increments the counter; `has(key)` does not.
 
-Iterators yield `{key, value, counter}` in no guaranteed order.
+Iterators yield `{key, value, counter}` in ascending frequency order; the reverse iterator yields descending.
 
 Additional methods:
 
