@@ -69,6 +69,7 @@ Efficient min/max tracking:
 - [MinHeap](./Heaps:-MinHeap) &mdash; an array-based min-heap. See [Wiki's Heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>) for more details.
 - [IndexedHeap](./Heaps:-IndexedHeap) &mdash; an array-based min-heap with intrusive element indices: O(1) membership, O(log n) update/remove by handle (decrease-key).
 - [LeftistHeap](./Heaps:-LeftistHeap) &mdash; a merge-based leftist heap. See [Wiki's Leftist tree](https://en.wikipedia.org/wiki/Leftist_tree) for more details.
+- [PairingHeap](./Heaps:-PairingHeap) &mdash; a merge-based pairing heap: O(1) push/merge, decrease-key by node handle. See [Wiki's Pairing heap](https://en.wikipedia.org/wiki/Pairing_heap) for more details.
 - [SkewHeap](./Heaps:-SkewHeap) &mdash; a merge-based skew heap. See [Wiki's Skew heap](https://en.wikipedia.org/wiki/Skew_heap) for more details.
 
 ## Queue, Stack, and Deque
@@ -138,6 +139,7 @@ List-backed adapters:
   - [heap/min-heap.js](./Heaps:-MinHeap#heapmin-heapjs) &mdash; the MinHeap implementation.
   - [heap/indexed-heap.js](./Heaps:-IndexedHeap#heapindexed-heapjs) &mdash; the IndexedHeap implementation.
   - [heap/leftist-heap.js](./Heaps:-LeftistHeap#heapleftist-heapjs) &mdash; the LeftistHeap implementation.
+  - [heap/pairing-heap.js](./Heaps:-PairingHeap#heappairing-heapjs) &mdash; the PairingHeap implementation.
   - [heap/skew-heap.js](./Heaps:-SkewHeap#heapskew-heapjs) &mdash; the SkewHeap implementation.
 - Queue:
   - [queue.js](./Queue#queuejs) &mdash; the main user-facing module for queues.
@@ -189,6 +191,7 @@ List-backed adapters:
   - [MinHeap](./Heaps:-MinHeap#class-minheap) &mdash; the array-based min heap class.
   - [IndexedHeap](./Heaps:-IndexedHeap#class-indexedheap) &mdash; the indexed min heap class.
   - [LeftistHeap](./Heaps:-LeftistHeap#class-leftistheap) &mdash; the merge-based leftist heap class.
+  - [PairingHeap](./Heaps:-PairingHeap#class-pairingheap) &mdash; the merge-based pairing heap class.
   - [SkewHeap](./Heaps:-SkewHeap#class-skewheap) &mdash; the merge-based skew heap class.
 - Queues:
   - [Queue](./Queue#class-queue) &mdash; the queue adapter class.

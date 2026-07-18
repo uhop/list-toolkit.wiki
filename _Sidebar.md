@@ -44,6 +44,7 @@
 - [MinHeap](Heaps:-MinHeap)
 - [IndexedHeap](Heaps:-IndexedHeap)
 - [LeftistHeap](Heaps:-LeftistHeap)
+- [PairingHeap](Heaps:-PairingHeap)
 - [SkewHeap](Heaps:-SkewHeap)
 
 **Queue, Stack, and Deque**
