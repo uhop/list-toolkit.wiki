@@ -62,6 +62,8 @@ Optional `options`: `less` (default `(a, b) => a < b`), `compare` (standard comp
 
 `pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls.
 
+The merge recursion is bounded by the leftist rank — _O(log n)_ stack. `clone()` recurses over the whole tree: _O(height)_ stack, worst _O(n)_ on deep left spines.
+
 ### Static methods
 
 | Member                             | Return type   | Description                    |     _O_      |

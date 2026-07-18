@@ -82,7 +82,7 @@ Static members:
 
 **`rotate(n)`** follows Python's `deque.rotate` semantics. When the ring is physically full, rotation is just a head-index shift — _O(1)_; otherwise it moves at most `size / 2` elements.
 
-**RingBuffer vs [Deque](./Deque)** — same API, different trade: the ring is contiguous (cache-friendly, zero allocation at steady state, _O(1)_ `at()`), the list-backed deque keeps **stable node identity** (references into the sequence survive any mutation) and never moves elements on growth. Measured on `bench/bench-queues.js` (2026-07-17): steady-state churn at 1k elements — RingBuffer 135μs vs `Array` 687μs and Deque 694μs per 10k push+shift pairs (~5×); fill+drain 10k — 229μs vs 626–688μs (~3×). Popped slots are cleared, so the ring never pins dead references.
+**RingBuffer vs [Deque](./Deque)** — same API, different trade: the ring is contiguous (cache-friendly, zero allocation at steady state, _O(1)_ `at()`), the list-backed deque keeps **stable node identity** (references into the sequence survive any mutation) and never moves elements on growth. Measured on `bench/bench-queues.js` (2026-07-17): steady-state churn at 1k elements — RingBuffer 135μs vs `Array` 687μs and Deque 694μs per 10k push+shift pairs (~5×); fill+drain 10k — 229μs vs 626–688μs (~3×). Popped slots are cleared, so the ring never pins dead references. Growth transiently holds both the old and new backing arrays — _O(n)_ peak auxiliary space during a doubling.
 
 ## Exports
 

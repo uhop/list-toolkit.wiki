@@ -73,6 +73,8 @@ Methods:
 
 `merge()` melds each `PairingHeap` argument in _O(1)_ and drains it; iterables are pushed value by value. This is the cheapest merge in the family (leftist: _O(log n)_; skew: _O(log n)_ amortized).
 
+**Auxiliary space**: the two-pass pairing in `pop()` (and the re-pairing paths of `update()`/`remove()`) transiently allocates an array proportional to the affected node's child count — worst _O(n)_ for a single call (e.g. popping right after n pushes, when the root holds all other nodes as children); amortized it is small.
+
 Benchmarked (10k push+pop cycle, 2026-07-17, `bench/bench-heaps.js`): fastest of the node-based merge heaps — PairingHeap 2.75ms, SkewHeap 2.93ms, LeftistHeap 3.97ms; array-based MinHeap 0.98ms remains the general-purpose choice when merge and handles are not needed.
 
 ### Static methods

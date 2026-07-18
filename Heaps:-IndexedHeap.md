@@ -85,7 +85,7 @@ Static members:
 
 `update(value, isDecreased?)`: after mutating an element's priority, call `update` to restore the heap. Pass `isDecreased = true`/`false` when the direction is known (skips one comparison); omit it to auto-detect. This is the classic _decrease-key_ — the operation that turns a heap into a practical timer/priority queue with rescheduling (compare [MinHeap](./Heaps:-MinHeap)'s `updateByIndex`, which needs an _O(n)_ scan to locate the element first).
 
-`merge()` **drains** heap arguments — an element tracks exactly one position per index name, so elements _move_ rather than being shared. Arrays/iterables passed to `merge` are copied as element sources.
+`merge()` **drains** heap arguments — an element tracks exactly one position per index name, so elements _move_ rather than being shared. Arrays/iterables passed to `merge` are copied as element sources. The concatenation transiently duplicates the combined storage — _O(n + k)_ peak auxiliary space.
 
 There is deliberately **no `clone()`**: two heaps cannot both track the same elements under one index name.
 

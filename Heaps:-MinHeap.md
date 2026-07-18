@@ -70,7 +70,7 @@ Methods:
 
 Optional `options`: `less` (default `(a, b) => a < b`), `equal` (default `(a, b) => a === b`), `compare` (standard comparator; if specified, derives `less` and `equal`).
 
-`...args` in constructor/merge/make accept other heaps or arrays (_O(k log k)_; _O(1)_ without args).
+`...args` in constructor/merge/make accept other heaps or arrays (_O(k log k)_; _O(1)_ without args). `merge` concatenates before re-heapifying — it transiently duplicates the combined storage, _O(n + k)_ peak auxiliary space.
 
 `pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls:
 

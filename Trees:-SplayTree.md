@@ -51,7 +51,7 @@ Methods:
 | `insert(value)`           | `this`                    | Insert the specified value into the splay tree.                                                  | _O(log n)_ |
 | `remove(value)`           | `this`                    | Remove the specified value from the splay tree.                                                  | _O(log n)_ |
 | `clear()`                 | `this`                    | Clear the splay tree.                                                                            |   _O(1)_   |
-| `splitMaxTree(value)`     | `SplayTree`               | Split the splay tree at the maximum node with the specified value.                               | _O(log n)_ |
+| `splitMaxTree(value)`     | `SplayTree`               | Split the splay tree at the maximum node with the specified value.                               |   _O(n)_   |
 | `join(tree)`              | `this`                    | Join the specified splay tree with the splay tree.                                               | _O(log n)_ |
 | `joinMaxTreeUnsafe(tree)` | `this`                    | Like `join` but skips the max-vs-min check; caller guarantees `tree` values exceed `this`'s max. | _O(log n)_ |
 | `[Symbol.iterator]()`     | iterator                  | Get an iterator for the splay tree.                                                              |   _O(1)_   |
@@ -70,7 +70,7 @@ No strict balancing invariant — worst case is _O(n)_, but amortized _O(log n)_
 
 `splay(node)` rotates the node to root. `find()` does not splay; `promote()` = `find()` + `splay()`.
 
-`splitMaxTree(value)` moves nodes with values greater than `value` into a new tree. `join(tree)` merges `tree` into `this`; most efficient when `tree` values exceed the current maximum. The argument tree is cleared.
+`splitMaxTree(value)` moves nodes with values greater than `value` into a new tree — _O(n)_: subtree sizes are recomputed by a recursive walk, which is also _O(n)_ stack on degenerate (chain-shaped) trees. `join(tree)` merges `tree` into `this`; most efficient when `tree` values exceed the current maximum. The argument tree is cleared.
 
 ## Exports
 

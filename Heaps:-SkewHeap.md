@@ -60,6 +60,8 @@ Optional `options`: `less` (default `(a, b) => a < b`), `compare` (standard comp
 
 `pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls.
 
+The skew merge is recursive along the merge path with no structural bound: _O(log n)_ amortized stack, but worst _O(n)_ for a single operation (reached through `push`/`pop`/`pushPop`/`replaceTop` too — contrast [LeftistHeap](./Heaps:-LeftistHeap), whose rank bounds the recursion at _O(log n)_). `clone()` recurses over the whole tree: _O(height)_ stack, worst _O(n)_.
+
 ### Static methods
 
 | Member                          | Return type | Description                    |     _O_      |
