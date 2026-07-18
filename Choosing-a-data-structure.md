@@ -52,16 +52,17 @@ Headless (`Ext*`) variants are views into existing circular chains — reach for
 
 # Ordered containers
 
-|                             | [SplayTree](./Trees:-SplayTree) | [SkipList](./SkipList)        | sorted list     |
-| --------------------------- | ------------------------------- | ----------------------------- | --------------- |
-| find / insert / remove      | _O(log n)_ amortized            | _O(log n)_ expected           | _O(n)_          |
-| reads reshape the structure | via `promote()`                 | never                         | never           |
-| min / max                   | _O(log n)_                      | _O(1)_                        | _O(1)_          |
-| floor / ceil, range scans   | —                               | ✔                             | walk            |
-| split / join                | ✔                               | —                             | `mergeSorted` ✔ |
-| worst case per op           | _O(n)_ (amortized _O(log n)_)   | _O(n)_ (vanishingly unlikely) | _O(n)_          |
+|                                     | [SplayTree](./Trees:-SplayTree) | [SkipList](./SkipList)        | sorted list     |
+| ----------------------------------- | ------------------------------- | ----------------------------- | --------------- |
+| find / insert / remove              | _O(log n)_ amortized            | _O(log n)_ expected           | _O(n)_          |
+| reads reshape the structure         | via `promote()`                 | never                         | never           |
+| min / max                           | _O(log n)_                      | _O(1)_                        | _O(1)_          |
+| floor / ceil, range scans           | ✔                               | ✔                             | walk            |
+| order statistics (`at` / `indexOf`) | ✔ _O(log n)_                    | —                             | walk            |
+| split / join                        | ✔ _O(log n)_ amortized          | —                             | `mergeSorted` ✔ |
+| worst case per op                   | _O(n)_ (amortized _O(log n)_)   | _O(n)_ (vanishingly unlikely) | _O(n)_          |
 
-- **[SplayTree](./Trees:-SplayTree)** is _adaptive_: `promote()` moves hot items toward the root, so skewed access patterns beat the _O(log n)_ average — the property that earned it its place as a cache and an entropy reducer for compression ([Backgrounder § Origin](./Backgrounder#origin)). It also splits and joins cheaply. The trade: promoting reshapes the tree (a write on a logical read), and a degenerate shape can make a single operation _O(n)_.
+- **[SplayTree](./Trees:-SplayTree)** is _adaptive_: `promote()` moves hot items toward the root, so skewed access patterns beat the _O(log n)_ average — the property that earned it its place as a cache and an entropy reducer for compression ([Backgrounder § Origin](./Backgrounder#origin)). It splits and joins in amortized _O(log n)_ and serves order statistics (`at`/`indexOf`) from its subtree sizes. The trade: promoting reshapes the tree (a write on a logical read), and a degenerate shape can make a single operation _O(n)_.
 - **[SkipList](./SkipList)** is the _predictable_ one: expected _O(log n)_ regardless of access pattern, reads never mutate (safe to iterate and query concurrently with finds), _O(1)_ min/max, `floor`/`ceil`, bounded range iteration, and `popFront` for priority-queue duty with full ordered visibility. Default choice for read-mostly ordered data.
 - **Sorted lists** win when n is small, when data arrives in sorted batches (`mergeSorted` zips two sorted lists in _O(n + m)_, stable), or when you sort once and iterate — the natural merge sort is _O(n)_ on nearly-sorted input.
 

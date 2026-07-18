@@ -1,4 +1,4 @@
-Probabilistic ordered container with expected _O(log n)_ search, insert, and remove. A skip list is a stack of ever-sparser singly linked lanes over a doubly linked bottom lane: searches start at the top lane and drop down, skipping large runs of nodes. Unlike [SplayTree](./Trees:-SplayTree), reads do not mutate the structure and performance does not depend on access patterns.
+Probabilistic ordered container with expected _O(log n)_ search, insert, and remove. A skip list is a stack of ever-sparser singly linked lanes over a doubly linked bottom lane: searches start at the top lane and drop down, skipping large runs of nodes. Unlike [SplayTree](./Trees:-SplayTree), performance does not depend on access patterns: the expected bound holds without any adaptive restructuring.
 
 <p><details>
 <summary>Legend for tables</summary>
@@ -79,9 +79,9 @@ All logarithmic bounds are **expected** (with high probability), not worst-case 
 
 `popFront()` makes the skip list usable as a priority queue with unique priorities; unlike heap-based queues, the whole queue is iterable in order at any moment.
 
-`getIterator({from, to})` and `getNodeIterator({from, to})` yield elements in `[from, to]` (both bounds inclusive and optional) — a cheap ordered range scan that [SplayTree](./Trees:-SplayTree) does not offer.
+`getIterator({from, to})` and `getNodeIterator({from, to})` yield elements in `[from, to]` (both bounds inclusive and optional) — a cheap ordered range scan.
 
-Reads (`find`, `has`, `floor`, `ceil`, iteration) never mutate the structure, making the skip list preferable to a splay tree for read-mostly workloads and shared data. A splay tree remains preferable when access patterns are highly skewed and its move-to-root locality pays off.
+Reads (`find`, `has`, `floor`, `ceil`, iteration) never mutate the structure and keep the expected bound, making the skip list preferable to a splay tree for read-mostly workloads and shared data — a [SplayTree](./Trees:-SplayTree)'s read-only lookups don't splay, so they carry no amortized guarantee of their own. A splay tree remains preferable when access patterns are highly skewed and its move-to-root locality pays off.
 
 ## Exports
 
