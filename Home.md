@@ -96,6 +96,10 @@ List-backed adapters:
 
 - [TimerWheel](./TimerWheel) &mdash; a hashed timing wheel: O(1) schedule/cancel/reschedule, logical-time ticks. See [Wiki's Timing wheel](https://en.wikipedia.org/wiki/Timing_wheel) for more details.
 
+## Free list
+
+- [FreeList](./FreeList) &mdash; an intrusive object pool for recycling nodes (GC-pressure control). See [Wiki's Free list](https://en.wikipedia.org/wiki/Free_list) for more details.
+
 ## Release history
 
 - [Release notes](./Release-notes) &mdash; per-version release notes (canonical long-form; the README carries a cliff-notes summary).
@@ -165,6 +169,8 @@ List-backed adapters:
   - [skip-list.js](./SkipList#skip-listjs) &mdash; the SkipList implementation.
 - Timer wheels:
   - [timer-wheel.js](./TimerWheel#timer-wheeljs) &mdash; the TimerWheel implementation.
+- Free lists:
+  - [free-list.js](./FreeList#free-listjs) &mdash; the FreeList implementation.
 - Utilities:
   - [list-utils.js](./Utilities:-lists#list-utilsjs) &mdash; list utility functions.
   - [nt-utils.js](./Utilities:-NT-lists#nt-utilsjs) &mdash; null-terminated list utilities.
@@ -224,5 +230,7 @@ List-backed adapters:
   - [SkipListNode](./SkipList#class-skiplistnode) &mdash; the skip list node class.
 - Timer wheels:
   - [TimerWheel](./TimerWheel#class-timerwheel) &mdash; the hashed timing wheel class.
+- Free lists:
+  - [FreeList](./FreeList#class-freelist) &mdash; the object pool class.
 
 </details>
