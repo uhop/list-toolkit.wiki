@@ -26,7 +26,7 @@ Key/value caches that amortize expensive computations using various eviction heu
 User-facing module. Re-exports everything from `cache/cache-lru.js`; default export is `CacheLRU`. Also exports `cacheDecorator()` (defaults to `CacheLRU`).
 
 ```js
-import Cache, {cacheDecorator} from 'list-toolkit/cache.js';
+import {Cache, cacheDecorator} from 'list-toolkit/cache.js';
 
 class ComplexCalculations {
   static factorial(n) {
@@ -154,7 +154,7 @@ Additional methods:
 Helpers to decorate functions, methods, and getters with a cache:
 
 ```js
-import decorator, {decorateFn, decorateMethod, decorate, getCache} from 'list-toolkit/cache/decorator.js';
+import {decorateFn, decorateMethod, decorate, getCache} from 'list-toolkit/cache/decorator.js';
 ```
 
 Exported functions:

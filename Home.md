@@ -1,6 +1,17 @@
 # `list-toolkit`
 
+[![CI][ci-img]][ci-url] [![NPM version][npm-img]][npm-url]
+
+[ci-img]: https://github.com/uhop/list-toolkit/actions/workflows/tests.yml/badge.svg
+[ci-url]: https://github.com/uhop/list-toolkit/actions/workflows/tests.yml
+[npm-img]: https://img.shields.io/npm/v/list-toolkit.svg
+[npm-url]: https://npmjs.org/package/list-toolkit
+
 A toolkit for lists, related data structures, and their practical applications.
+
+# Search
+
+&#128269; **[Search this wiki](https://uhop.github.io/wiki-search/app/?wiki=uhop/list-toolkit)** &mdash; ranked, deep-linked search via [wiki-search](https://github.com/uhop/wiki-search); [install the bookmarklet](https://uhop.github.io/wiki-search/) to search in place. Fallback: [GitHub wiki search](https://github.com/search?q=repo%3Auhop%2Flist-toolkit&type=wikis).
 
 ## Concepts
 

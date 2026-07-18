@@ -106,10 +106,10 @@ Modelled after [Concepts: list API](./Concepts:-list-API).
 
 Modelled after [Concepts: list API](./Concepts:-list-API).
 
-| Method                                | Description                    | Complexity | ExtList | ExtSList |
-| ------------------------------------- | ------------------------------ | :--------: | :-----: | :------: |
-| `[Symbol.iterator]()`                 | get a default iterator         |   _O(1)_   |    ✔    |    ✔     |
-| `getIterator(range = {})`             | get an iterator                |   _O(1)_   |    ✔    |    ✔     |
+| Method                               | Description                    | Complexity | ExtList | ExtSList |
+| ------------------------------------ | ------------------------------ | :--------: | :-----: | :------: |
+| `[Symbol.iterator]()`                | get a default iterator         |   _O(1)_   |    ✔    |    ✔     |
+| `getIterator(range = {})`            | get an iterator                |   _O(1)_   |    ✔    |    ✔     |
 | `getNodeIterator(range = {})`        | get a node iterator            |   _O(1)_   |    ✔    |    ✔     |
 | `getPtrIterator(range = {})`         | get a pointer iterator         |   _O(1)_   |    ✔    |    ✔     |
 | `getReverseIterator(range = {})`     | get a reverse iterator         |   _O(1)_   |    ✔    |          |

@@ -1,0 +1,55 @@
+<!-- markdownlint-disable first-line-heading -->
+
+&#128269; [Search the wiki](Home#search)
+
+### [list-toolkit](Home)
+
+- [Backgrounder](Backgrounder)
+- [Release notes](Release-notes)
+
+**Concepts**
+
+- [Improving SLL](Concepts:-improving-SLL)
+- [List API](Concepts:-list-API)
+- [Pointers](Concepts:-pointers)
+- [Ranges](Concepts:-ranges)
+- [External list API](Concepts:-external-list-API)
+- [Value list API](Concepts:-value-list-API)
+
+**DLL: doubly linked lists**
+
+- [Foundation](DLL:-foundation)
+- [Lists](DLL:-lists)
+- [Pointers](DLL:-pointers)
+- [External lists](DLL:-external-lists)
+
+**SLL: singly linked lists**
+
+- [Foundation](SLL:-foundation)
+- [Lists](SLL:-lists)
+- [Pointers](SLL:-pointers)
+- [External lists](SLL:-external-lists)
+
+**List utilities**
+
+- [List utilities](Utilities:-lists)
+- [NT list utilities](Utilities:-NT-lists)
+
+**Caches**
+
+- [Caches](Caches)
+
+**Heaps**
+
+- [MinHeap](Heaps:-MinHeap)
+- [LeftistHeap](Heaps:-LeftistHeap)
+- [SkewHeap](Heaps:-SkewHeap)
+
+**Queue and Stack**
+
+- [Queue](Queue)
+- [Stack](Stack)
+
+**Trees**
+
+- [SplayTree](Trees:-SplayTree)

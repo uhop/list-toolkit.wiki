@@ -127,10 +127,10 @@ Some methods are aliases:
 
 # Iteration API
 
-| Method                                | Description                    | Complexity | List | SList |
-| ------------------------------------- | ------------------------------ | :--------: | :--: | :---: |
-| `[Symbol.iterator]()`                 | get a default iterator         |   _O(1)_   |  ✔   |   ✔   |
-| `getIterator(range = {})`             | get an iterator                |   _O(1)_   |  ✔   |   ✔   |
+| Method                               | Description                    | Complexity | List | SList |
+| ------------------------------------ | ------------------------------ | :--------: | :--: | :---: |
+| `[Symbol.iterator]()`                | get a default iterator         |   _O(1)_   |  ✔   |   ✔   |
+| `getIterator(range = {})`            | get an iterator                |   _O(1)_   |  ✔   |   ✔   |
 | `getNodeIterator(range = {})`        | get a node iterator            |   _O(1)_   |  ✔   |   ✔   |
 | `getPtrIterator(range = {})`         | get a pointer iterator         |   _O(1)_   |  ✔   |   ✔   |
 | `getReverseIterator(range = {})`     | get a reverse iterator         |   _O(1)_   |  ✔   |       |
