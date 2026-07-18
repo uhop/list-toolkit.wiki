@@ -73,34 +73,36 @@ All lists accept options specifying link property names (strings or symbols).
 
 `List` and `SList` work with nodes, not values. Value-specific methods alias their node counterparts. For container semantics use `ValueList`, `ValueSList`, or similar.
 
-| Method                     | Description                             |  Complexity  | List | SList |
-| -------------------------- | --------------------------------------- | :----------: | :--: | :---: |
-| `frontPtr`                 | get the front pointer                   |    _O(1)_    |  ✔   |   ✔   |
-| `backPtr`                  | get the back pointer                    |    _O(1)_    |  ✔   |       |
-| `makePtr(node)`            | create a new pointer from a node        |    _O(1)_    |  ✔   |  ✔\*  |
-| `pushFrontNode(node)`      | add a node to the front                 |    _O(1)_    |  ✔   |   ✔   |
-| `pushBackNode(node)`       | add a node to the back                  |    _O(1)_    |  ✔   |   ✔   |
-| `pushFront(value)`         | add a value to the front                |    _O(1)_    |  ✔   |   ✔   |
-| `pushBack(value)`          | add a value to the back                 |    _O(1)_    |  ✔   |   ✔   |
-| `popFrontNode()`           | remove and return the first node        |    _O(1)_    |  ✔   |   ✔   |
-| `popBackNode()`            | remove and return the last node         |    _O(1)_    |  ✔   |       |
-| `popFront()`               | remove and return the first value       |    _O(1)_    |  ✔   |   ✔   |
-| `popBack()`                | remove and return the last value        |    _O(1)_    |  ✔   |       |
-| `appendFront(list)`        | add a list to the front                 |    _O(1)_    |  ✔   |   ✔   |
-| `appendBack(list)`         | add a list to the back                  |    _O(1)_    |  ✔   |   ✔   |
-| `moveToFront(node)`        | move a node to the front                |    _O(1)_    |  ✔   |  ✔\*  |
-| `moveToBack(node)`         | move a node to the back                 |    _O(1)_    |  ✔   |  ✔\*  |
-| `clear()`                  | clear the list                          |    _O(1)_    |  ✔   |   ✔   |
-| `clear(true)`              | clear the list and isolate nodes        |    _O(n)_    |  ✔   |   ✔   |
-| `removeNode(node)`         | remove a node                           |    _O(1)_    |  ✔   |  ✔\*  |
-| `removeRange(range)`       | remove a range                          |    _O(1)_    |  ✔   |  ✔\*  |
-| `removeRange(range, true)` | remove a range and isolate nodes        |    _O(k)_    |  ✔   |  ✔\*  |
-| `extractRange(range)`      | extract a range                         |    _O(1)_    |  ✔   |  ✔\*  |
-| `extractBy(condition)`     | extract nodes by a condition            |    _O(n)_    |  ✔   |   ✔   |
-| `reverse()`                | reverse the list                        |    _O(n)_    |  ✔   |   ✔   |
-| `sort(lessFn)`             | sort the list                           | _O(n log n)_ |  ✔   |   ✔   |
-| `releaseRawList()`         | release the raw list                    |    _O(1)_    |  ✔   |   ✔   |
-| `releaseAsPtrRange()`      | release the raw list as a pointer range |    _O(1)_    |      |   ✔   |
+| Method                        | Description                             |  Complexity  | List | SList |
+| ----------------------------- | --------------------------------------- | :----------: | :--: | :---: |
+| `frontPtr`                    | get the front pointer                   |    _O(1)_    |  ✔   |   ✔   |
+| `backPtr`                     | get the back pointer                    |    _O(1)_    |  ✔   |       |
+| `makePtr(node)`               | create a new pointer from a node        |    _O(1)_    |  ✔   |  ✔\*  |
+| `pushFrontNode(node)`         | add a node to the front                 |    _O(1)_    |  ✔   |   ✔   |
+| `pushBackNode(node)`          | add a node to the back                  |    _O(1)_    |  ✔   |   ✔   |
+| `pushFront(value)`            | add a value to the front                |    _O(1)_    |  ✔   |   ✔   |
+| `pushBack(value)`             | add a value to the back                 |    _O(1)_    |  ✔   |   ✔   |
+| `popFrontNode()`              | remove and return the first node        |    _O(1)_    |  ✔   |   ✔   |
+| `popBackNode()`               | remove and return the last node         |    _O(1)_    |  ✔   |       |
+| `popFront()`                  | remove and return the first value       |    _O(1)_    |  ✔   |   ✔   |
+| `popBack()`                   | remove and return the last value        |    _O(1)_    |  ✔   |       |
+| `appendFront(list)`           | add a list to the front                 |    _O(1)_    |  ✔   |   ✔   |
+| `appendBack(list)`            | add a list to the back                  |    _O(1)_    |  ✔   |   ✔   |
+| `moveToFront(node)`           | move a node to the front                |    _O(1)_    |  ✔   |  ✔\*  |
+| `moveToBack(node)`            | move a node to the back                 |    _O(1)_    |  ✔   |  ✔\*  |
+| `clear()`                     | clear the list                          |    _O(1)_    |  ✔   |   ✔   |
+| `clear(true)`                 | clear the list and isolate nodes        |    _O(n)_    |  ✔   |   ✔   |
+| `removeNode(node)`            | remove a node                           |    _O(1)_    |  ✔   |  ✔\*  |
+| `removeRange(range)`          | remove a range                          |    _O(1)_    |  ✔   |  ✔\*  |
+| `removeRange(range, true)`    | remove a range and isolate nodes        |    _O(k)_    |  ✔   |  ✔\*  |
+| `extractRange(range)`         | extract a range                         |    _O(1)_    |  ✔   |  ✔\*  |
+| `extractBy(condition)`        | extract nodes by a condition            |    _O(n)_    |  ✔   |   ✔   |
+| `reverse()`                   | reverse the list                        |    _O(n)_    |  ✔   |   ✔   |
+| `sort(lessFn)`                | sort the list (stable)                  | _O(n log n)_ |  ✔   |   ✔   |
+| `insertSorted(value, lessFn)` | insert a value into a sorted list       |    _O(n)_    |  ✔   |   ✔   |
+| `mergeSorted(list, lessFn)`   | merge a sorted list into a sorted list  |  _O(n + m)_  |  ✔   |   ✔   |
+| `releaseRawList()`            | release the raw list                    |    _O(1)_    |  ✔   |   ✔   |
+| `releaseAsPtrRange()`         | release the raw list as a pointer range |    _O(1)_    |      |   ✔   |
 
 Some methods are aliases:
 

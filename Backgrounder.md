@@ -423,7 +423,8 @@ Hosted lists provide:
 - **Remove range** — _O(1)_ (optionally disconnect nodes in _O(k)_).
 - **Clear** — _O(1)_ (optionally disconnect all in _O(n)_).
 - **Reverse** — _O(n)_.
-- **Sort** — _O(n log n)_.
+- **Sort** — stable natural merge sort, _O(n log n)_ (_O(n)_ on already-sorted input).
+- **Insert sorted / merge sorted** — _O(n)_ insertion into a sorted list; _O(n + m)_ stable merge of two sorted lists.
 
 # Auxiliary classes
 
