@@ -45,6 +45,7 @@ Methods:
 | -------------------------------------- | ------------ | ----------------------------------------------------------------------- | :----------: |
 | `constructor(options = null, ...args)` | `this`       | create a new heap                                                       |              |
 | `length`                               | number       | the heap's size                                                         |    _O(1)_    |
+| `size`                                 | number       | an alias for `length`                                                   |    _O(1)_    |
 | `isEmpty`                              | truthy/falsy | checks if the heap is empty                                             |    _O(1)_    |
 | `top`                                  | any          | the heap's top element                                                  |    _O(1)_    |
 | `peek()`                               | any          | the heap's top element                                                  |    _O(1)_    |

@@ -64,6 +64,12 @@ Methods:
 | `[Symbol.iterator]()`                           | iterator                | return the default iterator starting from the first element      |      _O(1)_      |
 | `getReverseIterator()`                          | iterator or `undefined` | return the reverse iterator starting from the last element       |      _O(1)_      |
 
+Static members:
+
+| Member                          | Return type | Description                     |  _O_   |
+| ------------------------------- | ----------- | ------------------------------- | :----: |
+| `from(values, underlyingList?)` | `Deque`     | create a deque from an iterable | _O(k)_ |
+
 The constructor accepts a **list instance or a list class** — `new Deque(myList)` adopts, `new Deque(ValueList)` instantiates. The list must be DLL-based (both ends need _O(1)_): `ValueList` qualifies, `ValueSList` does not (`popBack` is _O(n)_ on an SLL). A non-empty list triggers _O(n)_ size initialization.
 
 `rotate(n)` follows Python's `deque.rotate` semantics: `rotate(1)` moves the last element to the front. It rotates in the cheaper direction, so the cost is at most `size / 2` node moves.

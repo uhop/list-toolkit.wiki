@@ -47,6 +47,7 @@ Methods:
 | `constructor(options, ...args)` | `IndexedHeap`          | Create a new heap merging in heaps/arrays/iterables.                   |    _O(k)_    |
 | `array`                         | array                  | The underlying array (a valid binary heap).                            |    _O(1)_    |
 | `length`                        | number                 | The number of elements.                                                |    _O(1)_    |
+| `size`                          | number                 | The number of elements. An alias of `length`.                          |    _O(1)_    |
 | `isEmpty`                       | truthy/falsy           | Checks if the heap is empty.                                           |    _O(1)_    |
 | `top`                           | element \| `undefined` | The minimum element.                                                   |    _O(1)_    |
 | `peek()`                        | element \| `undefined` | The minimum element. An alias of `top`.                                |    _O(1)_    |

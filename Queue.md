@@ -38,6 +38,7 @@ Methods:
 | `size`                                          | number                  | the queue's size                                            | _O(1)_ |
 | `list`                                          | list                    | the underlying list                                         | _O(1)_ |
 | `top`                                           | value or `undefined`    | the queue's top element                                     | _O(1)_ |
+| `front`                                         | value or `undefined`    | an alias for `top`                                          | _O(1)_ |
 | `peek()`                                        | value or `undefined`    | the queue's top element                                     | _O(1)_ |
 | `add(value)`                                    | `this`                  | add an element to the queue                                 | _O(1)_ |
 | `push(value)`                                   | `this`                  | an alias for `add(value)`                                   | _O(1)_ |
@@ -48,17 +49,24 @@ Methods:
 | `popFront()`                                    | value or `undefined`    | an alias for `remove()`                                     | _O(1)_ |
 | `dequeue()`                                     | value or `undefined`    | an alias for `remove()`                                     | _O(1)_ |
 | `addValues(values)`                             | `this`                  | add an array of elements to the queue                       | _O(k)_ |
+| `pushValues(values)`                            | `this`                  | an alias for `addValues(values)`                            | _O(k)_ |
 | `clear()`                                       | `this`                  | remove all elements from the queue                          | _O(1)_ |
 | `[Symbol.iterator]()`                           | iterator                | return the default iterator starting from the first element | _O(1)_ |
 | `getReverseIterator()`                          | iterator or `undefined` | return the reverse iterator starting from the last element  | _O(1)_ |
 
-Constructor accepts any list (DLL or SLL); a non-empty list triggers _O(n)_ size initialization.
+Static members:
+
+| Member                          | Return type | Description                     |  _O_   |
+| ------------------------------- | ----------- | ------------------------------- | :----: |
+| `from(values, underlyingList?)` | `Queue`     | create a queue from an iterable | _O(k)_ |
+
+Constructor accepts a list instance (DLL or SLL; adopted) or a list class (instantiated); a non-empty instance triggers _O(n)_ size initialization.
 
 `top`/`peek()` return `front.value`. For node-based lists, access the node directly via `list.front`.
 
 `add()`/`remove()` delegate to `pushBack()`/`popFront()`. For SLL, `getReverseIterator()` returns `undefined`.
 
-Alias families (zero-cost, not thunks): `add`/`remove`, `push`/`pop`, `pushBack`/`popFront`, `enqueue`/`dequeue`.
+Alias families (zero-cost, not thunks): `add`/`remove`, `push`/`pop`, `pushBack`/`popFront`, `enqueue`/`dequeue`. Naming follows the toolkit-wide [API conventions](./API-conventions): a queue's `push`/`pop` are its FIFO pipe ends (in at the back, out at the front).
 
 ## Exports
 

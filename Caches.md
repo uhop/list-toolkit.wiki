@@ -59,7 +59,7 @@ Base class for all caches. Methods:
 
 | Member                       | Return type          | Description                                                                            |  _O_   |
 | ---------------------------- | -------------------- | -------------------------------------------------------------------------------------- | :----: |
-| `constructor(capacity = 10)` | `this`               | create a new cache                                                                     | _O(1)_ |
+| `constructor(capacity = 10)` | `this`               | create a new cache; accepts a number or `{capacity}` options object                    | _O(1)_ |
 | `capacity`                   | `number`             | capacity of the cache                                                                  | _O(1)_ |
 | `isEmpty`                    | `boolean`            | true if the cache is empty                                                             | _O(1)_ |
 | `size`                       | `number`             | number of elements in the cache                                                        | _O(1)_ |
@@ -160,6 +160,7 @@ Additional methods:
 import CacheSLRU from 'list-toolkit/cache/cache-slru.js';
 
 const cache = new CacheSLRU(100, 80); // capacity, protected-segment capacity
+// or: new CacheSLRU({capacity: 100, protectedCapacity: 80})
 ```
 
 ## Class `CacheSLRU`

@@ -4,6 +4,7 @@
 
 ### [list-toolkit](Home)
 
+- [API conventions](API-conventions)
 - [Backgrounder](Backgrounder)
 - [Choosing a data structure](Choosing-a-data-structure)
 - [Release notes](Release-notes)

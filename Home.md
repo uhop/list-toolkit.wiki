@@ -21,6 +21,7 @@ Suggested reading order:
 - [Backgrounder](./Backgrounder) &mdash; general concepts, their analysis and design decisions. **A must read!**
   - [Improving SLL](./Concepts:-improving-SLL) &mdash; a visual representation of lists operations and analysis of ways to solve the potential problems.
 - [Choosing a data structure](./Choosing-a-data-structure) &mdash; when to reach for each structure, what it buys, and how it differs from its alternatives.
+- [API conventions](./API-conventions) &mdash; toolkit-wide naming rules: getters vs `getXXX()` methods, `size`/`length`, what `push`/`pop` mean per family, and the documented exceptions.
 - [Concepts: list API](./Concepts:-list-API) &mdash; a conceptual API for singly and doubly linked lists. **A must read!**
 - [Concepts: pointers](./Concepts:-pointers) &mdash; a concept of pointers to list nodes and why they are needed.
 - [Concepts: ranges](./Concepts:-ranges) &mdash; a concept of node ranges.
