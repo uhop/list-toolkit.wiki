@@ -146,10 +146,10 @@ Clear, remove, extract:
 
 Specialized in-place algorithms:
 
-| Member         | Return Value | Description                                                        |       _O_        |
-| -------------- | ------------ | ------------------------------------------------------------------ | :--------------: |
-| `reverse()`    | `this`       | Reverse the list.                                                  |      _O(n)_      |
-| `sort(lessFn)` | `this`       | Sort the list — stable natural merge sort, _O(n)_ on sorted input. | _O(n _ log(n))\* |
+| Member         | Return Value | Description                                                                                    |       _O_        |
+| -------------- | ------------ | ---------------------------------------------------------------------------------------------- | :--------------: |
+| `reverse()`    | `this`       | Reverse the list.                                                                              |      _O(n)_      |
+| `sort(lessFn)` | `this`       | Sort the list — stable natural merge sort, _O(n)_ on sorted input, _O(log n)_ auxiliary space. | _O(n _ log(n))\* |
 
 Iterators:
 

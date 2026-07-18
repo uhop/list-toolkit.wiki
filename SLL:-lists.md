@@ -135,12 +135,12 @@ Clear, remove, extract:
 
 Specialized in-place algorithms:
 
-| Member                        | Return Value | Description                                                             |       _O_        |
-| ----------------------------- | ------------ | ----------------------------------------------------------------------- | :--------------: |
-| `reverse()`                   | `this`       | Reverse the list.                                                       |      _O(n)_      |
-| `sort(lessFn)`                | `this`       | Sort the list — stable natural merge sort, _O(n)_ on sorted input.      | _O(n _ log(n))\* |
-| `insertSorted(value, lessFn)` | `Ptr`        | Insert a value into a sorted list at its position (after equal nodes).  |      _O(n)_      |
-| `mergeSorted(list, lessFn)`   | `this`       | Merge a sorted list into this sorted list; stable; drains the argument. |    _O(n + m)_    |
+| Member                        | Return Value | Description                                                                                    |       _O_        |
+| ----------------------------- | ------------ | ---------------------------------------------------------------------------------------------- | :--------------: |
+| `reverse()`                   | `this`       | Reverse the list.                                                                              |      _O(n)_      |
+| `sort(lessFn)`                | `this`       | Sort the list — stable natural merge sort, _O(n)_ on sorted input, _O(log n)_ auxiliary space. | _O(n _ log(n))\* |
+| `insertSorted(value, lessFn)` | `Ptr`        | Insert a value into a sorted list at its position (after equal nodes).                         |      _O(n)_      |
+| `mergeSorted(list, lessFn)`   | `this`       | Merge a sorted list into this sorted list; stable; drains the argument.                        |    _O(n + m)_    |
 
 Lists and ranges:
 
