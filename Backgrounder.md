@@ -1,5 +1,15 @@
 General concepts, analysis, and design decisions behind `list-toolkit`.
 
+# Origin
+
+`list-toolkit` was not designed on paper — it distills techniques repeatedly reinvented across earlier projects:
+
+- **Intrusive lists.** The founding realization: in JavaScript, `next`/`prev` links (or just `next`) can be embedded directly into existing objects, turning them into a list without any separate node objects. With configurable link names, the same object can belong to several lists at once. After serving in several projects, the technique was distilled into this package — it survives as the node-based list family with parametrized link names (see [Parametrization](#parametrization)).
+- **The advanced operations ad hoc lists never get.** Ad hoc list implementations stop at push/pop; the rarely implemented machinery — `pushBack()` on a singly linked list, pointers, ranges, in-place splicing — is exactly what makes lists powerful, so this toolkit implements it deliberately (see [Improving SLL](./Concepts:-improving-SLL)).
+- **`SplayTree`** earned its place in prior work as a cache and as an entropy reducer for custom compression: splaying keeps frequently encountered nodes near the root, so their encoded paths stay short.
+- **`MinHeap`** was born as the priority queue for [time-queues](https://github.com/uhop/time-queues). No existing implementation fit; interim versions used a linear search, then a binary search, until a proper heap was implemented and moved here — `time-queues` now consumes it as its only runtime dependency.
+- The remaining containers (caches, `Queue`/`Stack`, more heaps) were added as concrete needs arose — the toolkit grew by extraction from real use, not by checklist.
+
 # Concepts
 
 Lists are linear data structures storing an ordered sequence of nodes. See [Lists](<https://en.wikipedia.org/wiki/List_(abstract_data_type)>).
