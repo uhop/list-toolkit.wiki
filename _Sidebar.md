@@ -42,6 +42,7 @@
 **Heaps**
 
 - [MinHeap](Heaps:-MinHeap)
+- [IndexedHeap](Heaps:-IndexedHeap)
 - [LeftistHeap](Heaps:-LeftistHeap)
 - [SkewHeap](Heaps:-SkewHeap)
 

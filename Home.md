@@ -67,6 +67,7 @@ Also provides a [cache decorator](./Caches#cachedecoratorjs) for function/method
 Efficient min/max tracking:
 
 - [MinHeap](./Heaps:-MinHeap) &mdash; an array-based min-heap. See [Wiki's Heap](<https://en.wikipedia.org/wiki/Heap_(data_structure)>) for more details.
+- [IndexedHeap](./Heaps:-IndexedHeap) &mdash; an array-based min-heap with intrusive element indices: O(1) membership, O(log n) update/remove by handle (decrease-key).
 - [LeftistHeap](./Heaps:-LeftistHeap) &mdash; a merge-based leftist heap. See [Wiki's Leftist tree](https://en.wikipedia.org/wiki/Leftist_tree) for more details.
 - [SkewHeap](./Heaps:-SkewHeap) &mdash; a merge-based skew heap. See [Wiki's Skew heap](https://en.wikipedia.org/wiki/Skew_heap) for more details.
 
@@ -134,6 +135,7 @@ List-backed adapters:
 - Heaps:
   - [heap.js](./Heaps:-MinHeap#heapjs) &mdash; the main user-facing module for heaps.
   - [heap/min-heap.js](./Heaps:-MinHeap#heapmin-heapjs) &mdash; the MinHeap implementation.
+  - [heap/indexed-heap.js](./Heaps:-IndexedHeap#heapindexed-heapjs) &mdash; the IndexedHeap implementation.
   - [heap/leftist-heap.js](./Heaps:-LeftistHeap#heapleftist-heapjs) &mdash; the LeftistHeap implementation.
   - [heap/skew-heap.js](./Heaps:-SkewHeap#heapskew-heapjs) &mdash; the SkewHeap implementation.
 - Queue:
@@ -182,6 +184,7 @@ List-backed adapters:
   - [Ptr](./SLL:-pointers#class-ptr) &mdash; the pointer class used by hosted SLL.
 - Heaps:
   - [MinHeap](./Heaps:-MinHeap#class-minheap) &mdash; the array-based min heap class.
+  - [IndexedHeap](./Heaps:-IndexedHeap#class-indexedheap) &mdash; the indexed min heap class.
   - [LeftistHeap](./Heaps:-LeftistHeap#class-leftistheap) &mdash; the merge-based leftist heap class.
   - [SkewHeap](./Heaps:-SkewHeap#class-skewheap) &mdash; the merge-based skew heap class.
 - Queues:
