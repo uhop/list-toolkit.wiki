@@ -53,3 +53,7 @@
 **Trees**
 
 - [SplayTree](Trees:-SplayTree)
+
+**Skip list**
+
+- [SkipList](SkipList)

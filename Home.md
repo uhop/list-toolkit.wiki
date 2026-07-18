@@ -81,6 +81,10 @@ List-backed adapters:
 
 - [SplayTree](./Trees:-SplayTree) &mdash; a splay tree. See [Wiki's Splay tree](https://en.wikipedia.org/wiki/Splay_tree) for more details.
 
+## Skip list
+
+- [SkipList](./SkipList) &mdash; a probabilistic ordered container with expected _O(log n)_ operations and range scans. See [Wiki's Skip list](https://en.wikipedia.org/wiki/Skip_list) for more details.
+
 ## Release history
 
 - [Release notes](./Release-notes) &mdash; per-version release notes (canonical long-form; the README carries a cliff-notes summary).
@@ -138,6 +142,8 @@ List-backed adapters:
   - [stack.js](./Stack#stackjs) &mdash; the main user-facing module for stacks.
 - Trees:
   - [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
+- Skip lists:
+  - [skip-list.js](./SkipList#skip-listjs) &mdash; the SkipList implementation.
 - Utilities:
   - [list-utils.js](./Utilities:-lists#list-utilsjs) &mdash; list utility functions.
   - [nt-utils.js](./Utilities:-NT-lists#nt-utilsjs) &mdash; null-terminated list utilities.
@@ -185,5 +191,8 @@ List-backed adapters:
 - Trees:
   - [SplayTree](./Trees:-SplayTree#class-splaytree) &mdash; the splay tree class.
   - [SplayTreeNode](./Trees:-SplayTree#class-splaytreenode) &mdash; the splay tree node class.
+- Skip lists:
+  - [SkipList](./SkipList#class-skiplist) &mdash; the skip list class.
+  - [SkipListNode](./SkipList#class-skiplistnode) &mdash; the skip list node class.
 
 </details>
