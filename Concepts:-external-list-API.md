@@ -92,7 +92,7 @@ Modelled after [Concepts: list API](./Concepts:-list-API).
 | `extractRange(range)`      | extract a range                  |    _O(1)_    |    ✔    |   ✔\*    |
 | `extractBy(condition)`     | extract nodes by a condition     |    _O(n)_    |    ✔    |    ✔     |
 | `reverse()`                | reverse the list                 |    _O(n)_    |    ✔    |    ✔     |
-| `sort(lessFn)`             | sort the list                    | _O(n log n)_ |    ✔    |    ✔     |
+| `sort(lessFn)`             | sort the list (stable)           | _O(n log n)_ |    ✔    |    ✔     |
 
 `ExtSList` implements some methods with a different signature (marked with an asterisk) — SLL needs the previous node, which a pointer carries but a bare node doesn't:
 

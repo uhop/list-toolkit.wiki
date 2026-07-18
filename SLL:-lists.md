@@ -190,7 +190,7 @@ Nodes are modified in place — never copied. Existing pointers continue to refe
 - `makeFromRange(range)` — creates a new list by moving a node range from its source. Requires `range.list` (SLL has no back-pointer; the source list is walked to derive `prevFrom`).
 - `SList.fromPtrRange(ptrRange, options)` — static counterpart that takes a pointer range; the Ptr's `prevNode` removes the need for a walk.
 - `SList.fromRange(range, options)` — static counterpart that takes a node range with `range.list`.
-- `SList.fromExtList(extList)` — creates a hosted list from a headless circular list; source is cleared.
+- `SList.fromExtList(extList)` — creates a hosted list from a headless circular list; source is cleared. **By contract the result is rotated by one** — it starts at the headless list's `head.next` and the old head lands last: that is what makes the conversion _O(1)_ (an order-faithful copy would need an _O(n)_ walk to find the ring's back — use `getBack()` when order matters, as `ExtSList.sort()` does).
 
 ## Exports
 
