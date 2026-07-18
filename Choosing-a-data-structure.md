@@ -27,7 +27,9 @@ Headless (`Ext*`) variants are views into existing circular chains — reach for
 
 [Queue](./Queue), [Stack](./Stack), and [Deque](./Deque) are thin adapters over `ValueList`. **Reach for them when** the collection is large or long-lived — a list-backed queue never pays `Array.prototype.shift`'s _O(n)_, and never reallocates. [Deque](./Deque) adds _O(1)_ operations at both ends, Array-parity aliases (`push`/`pop`/`shift`/`unshift`), and Python-style `rotate(n)` — the natural fit for sliding windows and round-robin scheduling.
 
-**Honest baseline**: for short-lived queues under a few hundred elements, a plain array with `push`/`shift` is simpler and fast enough; the adapters take over as size and lifetime grow.
+**[RingBuffer](./RingBuffer) is the throughput pick.** It shares the Deque API on a circular array — contiguous, allocation-free at steady state — and measured ~5× faster than both a plain `Array` and the list-backed deque on steady-state queue churn (`bench/bench-queues.js`: 135μs vs ~690μs per 10k push+shift pairs at size 1k). It adds _O(1)_ `at(index)` random access and a bounded `{capacity: N}` mode that evicts from the opposite end — a ready-made "keep the last N" sliding window. Choose the list-backed [Deque](./Deque) instead when node identity matters (references into the sequence must survive mutations) or when you splice lists in and out; choose the ring for raw queue/deque work.
+
+**Honest baseline**: for short-lived queues under a few hundred elements, a plain array with `push`/`shift` is simpler and fast enough; the structures above take over as size and lifetime grow.
 
 # Priority queues: the heap family
 

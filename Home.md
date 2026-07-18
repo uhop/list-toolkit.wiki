@@ -80,6 +80,7 @@ List-backed adapters:
 - [Queue](./Queue) &mdash; a FIFO queue adapter. See [Wiki's Queue](<https://en.wikipedia.org/wiki/Queue_(abstract_data_type)>) for more details.
 - [Stack](./Stack) &mdash; a LIFO stack adapter. See [Wiki's Stack](<https://en.wikipedia.org/wiki/Stack_(abstract_data_type)>) for more details.
 - [Deque](./Deque) &mdash; a double-ended queue adapter with `rotate()`. See [Wiki's Deque](https://en.wikipedia.org/wiki/Double-ended_queue) for more details.
+- [RingBuffer](./RingBuffer) &mdash; an array-backed deque on a circular buffer: contiguous, allocation-free at steady state, optional keep-last-N bounded mode. See [Wiki's Circular buffer](https://en.wikipedia.org/wiki/Circular_buffer) for more details.
 
 ## Trees
 
@@ -148,6 +149,8 @@ List-backed adapters:
   - [stack.js](./Stack#stackjs) &mdash; the main user-facing module for stacks.
 - Deque:
   - [deque.js](./Deque#dequejs) &mdash; the main user-facing module for deques.
+- Ring buffer:
+  - [ring-buffer.js](./RingBuffer#ring-bufferjs) &mdash; the main user-facing module for ring buffers.
 - Trees:
   - [tree/splay-tree.js](./Trees:-SplayTree#treesplay-treejs) &mdash; the SplayTree implementation.
 - Skip lists:
@@ -200,6 +203,7 @@ List-backed adapters:
   - [Stack](./Stack#class-stack) &mdash; the stack adapter class.
 - Deques:
   - [Deque](./Deque#class-deque) &mdash; the deque adapter class.
+  - [RingBuffer](./RingBuffer#class-ringbuffer) &mdash; the array-backed deque class.
 - Trees:
   - [SplayTree](./Trees:-SplayTree#class-splaytree) &mdash; the splay tree class.
   - [SplayTreeNode](./Trees:-SplayTree#class-splaytreenode) &mdash; the splay tree node class.

@@ -1,5 +1,7 @@
 [Double-ended queue](https://en.wikipedia.org/wiki/Double-ended_queue) adapter over a doubly linked value list — O(1) push/pop/peek at both ends, plus Python-style `rotate()`.
 
+See also: [RingBuffer](./RingBuffer) — the array-backed sibling with the same API; faster on raw throughput, while the list-backed deque keeps stable node identity.
+
 <p><details>
 <summary>Legend for tables</summary>
 

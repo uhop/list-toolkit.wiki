@@ -53,6 +53,7 @@
 - [Queue](Queue)
 - [Stack](Stack)
 - [Deque](Deque)
+- [RingBuffer](RingBuffer)
 
 **Trees**
 
