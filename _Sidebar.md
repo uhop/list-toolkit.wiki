@@ -5,6 +5,7 @@
 ### [list-toolkit](Home)
 
 - [Backgrounder](Backgrounder)
+- [Choosing a data structure](Choosing-a-data-structure)
 - [Release notes](Release-notes)
 
 **Concepts**
