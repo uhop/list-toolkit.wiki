@@ -73,6 +73,8 @@ Optional `options`: `less` (default `(a, b) => a < b`), `equal` (default `(a, b)
 
 `...args` in constructor/merge/make accept other heaps or arrays (_O(k log k)_; _O(1)_ without args). `merge` concatenates before re-heapifying — it transiently duplicates the combined storage, _O(n + k)_ peak auxiliary space.
 
+A 4-ary variant was measured and rejected (2026-07-18, `bench/bench-heap4.js`, kept as the archived experiment): 0–18% faster depending on workload and element-type mix, never slower — but in JavaScript comparator calls dominate, so the shallower tree does not deliver the decisive win it does in systems languages, and a faithful 4-ary is a full parallel implementation (the instance methods delegate to the hand-inlined binary statics). Binary stays.
+
 `pushPop(value)` = push then pop; `replaceTop(value)` = pop then push. Both more efficient than separate calls:
 
 ```js
