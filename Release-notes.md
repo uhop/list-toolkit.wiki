@@ -1,5 +1,12 @@
 # The current version: 2.x
 
+## 2.4.1 (2026-07-18)
+
+A focused follow-up to 2.4.0, all internal to the `meta-utils` module — the data-structure API is unchanged:
+
+- **Descriptor factories fixed** — `fromGetter()`, `fromSetter()`, and `fromAccessors()` crashed with a `ReferenceError` when called without an explicit base descriptor: the parameter shadowed the `defaultDescriptor` constant, so the default initializer read its own binding inside the temporal dead zone. They now default to `defaultDescriptor` as intended, match `meta-toolkit`'s canonical parameter shape, and are covered by tests.
+- **Iterator helpers modernized** (synced with `meta-toolkit`) — `mapIterator()` and `filterIterator()` accept bare iterators as well as iterables and return a lazy, **single-use** iterable iterator that forwards `return()` to the source, so an early exit (e.g. `break` in `for...of`) closes the source iterator. They delegate to native `Iterator.prototype.map()`/`filter()` when available. _Behavior change:_ previously they returned a re-iterable wrapper — to iterate a mapped/filtered result more than once, materialize it with `Array.from()` first.
+
 ## 2.4.0 (2026-07-18)
 
 The largest release since 2.0 — ten new data structures, all zero-dependency `.js` + `.d.ts` pairs:
